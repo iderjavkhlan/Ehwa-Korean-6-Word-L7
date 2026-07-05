@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>이화한국어 6급 어휘 — 제7과</title>
+<meta name="theme-color" content="#e11d48">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="6급 어휘">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f0f4f8;--surf:#ffffff;--surf2:#f8fafc;--surf3:#edf2f7;
+  --brd:#d1dbe8;--brd2:#a0b4cc;
+  --acc:#2563eb;--acc2:#e11d48;--acc3:#dc2626;--acc4:#d97706;--acc5:#7c3aed;
+  --txt:#1e293b;--muted:#64748b;--muted2:#94a3b8;
+  --r:14px;--r2:10px;
+  --shadow:0 2px 8px rgba(0,0,0,0.08);--shadow2:0 4px 16px rgba(0,0,0,0.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);font-family:'Noto Sans KR',sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:var(--surf);border-bottom:1px solid var(--brd);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:var(--shadow)}
+.logo{font-size:14px;font-weight:700;color:var(--acc)}
+.logo span{color:var(--muted);font-size:11px;font-weight:400;display:block;margin-top:1px}
+.prog-wrap{display:flex;align-items:center;gap:8px}
+.prog-txt{font-size:11px;color:var(--muted);white-space:nowrap}
+.pbar{width:72px;height:3px;background:var(--brd);border-radius:2px;overflow:hidden}
+.pfill{height:100%;background:var(--acc);border-radius:2px;transition:width .4s}
+.tabs{background:var(--surf);border-bottom:1px solid var(--brd);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 8px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:12px 14px;font-size:12px;font-weight:500;color:var(--muted);border:none;background:transparent;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;font-family:inherit}
+.tab.on{color:var(--acc);border-bottom-color:var(--acc);font-weight:700}
+.stats{display:flex;background:var(--surf);border-bottom:1px solid var(--brd)}
+.st{flex:1;text-align:center;padding:9px 4px;border-right:1px solid var(--brd)}
+.st:last-child{border:none}
+.sn{font-size:17px;font-weight:700}
+.sl{font-size:10px;color:var(--muted);margin-top:1px}
+.main{flex:1;padding:16px;display:flex;flex-direction:column;align-items:center}
+/* FLASHCARD */
+#pg-card{width:100%;max-width:460px}
+.fc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.fc-cnt-wrap{display:flex;align-items:center;gap:6px}
+#fc-num-input{width:54px;padding:5px 8px;font-size:13px;font-weight:600;border:1.5px solid var(--brd);border-radius:8px;background:var(--surf2);color:var(--acc);font-family:inherit;text-align:center;outline:none;-moz-appearance:textfield;box-shadow:var(--shadow)}
+#fc-num-input::-webkit-outer-spin-button,#fc-num-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#fc-num-input:focus{border-color:var(--acc)}
+.fc-cnt{font-size:12px;color:var(--muted)}
+.fc-filters{display:flex;gap:5px;flex-wrap:wrap}
+.fc-set{font-size:11px;padding:5px 12px;border-radius:14px;border:1.5px solid var(--brd);background:var(--surf);color:var(--muted);font-family:inherit;cursor:pointer;transition:all .15s;font-weight:500}
+.fc-set.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.fc-search-wrap{position:relative;width:100%;margin-bottom:14px}
+.fc-search{width:100%;padding:10px 36px 10px 14px;font-size:14px;border:1.5px solid var(--brd);border-radius:var(--r2);background:var(--surf);color:var(--txt);font-family:inherit;outline:none;box-shadow:var(--shadow)}
+.fc-search:focus{border-color:var(--acc)}
+.fc-search-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:none;background:transparent;color:var(--muted2);font-size:18px;cursor:pointer;line-height:1;padding:2px 6px;display:none}
+.fc-search-clear.on{display:block}
+.fc-empty-msg{text-align:center;padding:40px 20px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.fc-empty-ico{font-size:48px}
+.fc-empty-txt{font-size:16px;font-weight:600;color:var(--muted)}
+.fc-empty-sub{font-size:12px;color:var(--muted2)}
+.scene{width:100%;perspective:1200px;margin-bottom:16px}
+.card{width:100%;min-height:320px;position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1);cursor:pointer;border-radius:var(--r)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;border:1.5px solid var(--brd);box-shadow:var(--shadow2)}
+.front{background:linear-gradient(145deg,#ffffff,#f0f6ff);border-color:#bdd4f0}
+.back{background:linear-gradient(145deg,#f0fdf8,#e8f5f0);border-color:#a0dcc8;transform:rotateY(180deg)}
+.fc-hint{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;font-weight:600}
+.fc-word{font-family:'Noto Serif KR',serif;font-size:34px;font-weight:600;color:var(--acc);text-align:center;line-height:1.3;margin-bottom:6px}
+.fc-pos{font-size:12px;color:var(--muted);margin-bottom:4px}
+.spk{border:none;background:transparent;cursor:pointer;font-size:14px;line-height:1;padding:3px 5px;border-radius:7px;color:var(--acc);transition:background .15s;vertical-align:middle}
+.spk:hover{background:var(--surf3)}
+.spk:active{transform:scale(.9)}
+.spk-lg{font-size:22px;padding:6px 10px;border:1.5px solid var(--brd);background:var(--surf);box-shadow:var(--shadow);margin-top:10px}
+.spk-lg:hover{background:#fff1f2;border-color:var(--acc)}
+.fill-spk{font-size:12px;font-weight:600;border:1.5px solid var(--brd);background:var(--surf2);padding:7px 12px;border-radius:8px;margin-bottom:10px}
+.fill-spk:hover{background:#fff1f2;border-color:var(--acc)}
+.fc-tap{font-size:11px;color:var(--muted2);margin-top:18px}
+.bk-mong{font-size:19px;font-weight:700;color:var(--acc2);text-align:center;margin-bottom:10px;line-height:1.4}
+.bk-hanja{font-size:12px;color:var(--muted);margin-bottom:8px;text-align:left;line-height:2;padding:8px 12px;background:var(--surf3);border-radius:8px;width:100%;border:1px solid var(--brd)}
+.bk-kdef{font-size:12px;color:var(--acc);text-align:center;margin-bottom:8px;font-weight:500}
+.bk-ex{font-size:12px;color:var(--muted);text-align:left;line-height:1.0;border-top:1px solid var(--brd);padding-top:10px;margin-top:6px;width:100%;display:flex;flex-direction:column;gap:8px}
+.ex-sent-item{display:flex;gap:7px;align-items:flex-start;font-style:italic;line-height:1.65}
+.ex-sent-num{font-size:10px;font-weight:700;color:var(--acc4);flex-shrink:0;margin-top:3px;letter-spacing:.03em}
+.ex-sent-txt{font-size:12px;color:var(--muted);line-height:1.65}
+.ex-sent-txt .hl{color:var(--acc);font-weight:700;font-style:normal;background:rgba(37,99,235,0.08);padding:1px 3px;border-radius:3px}
+.fc-btns{display:flex;gap:10px;width:100%;justify-content:center;margin-bottom:12px}
+.ab{flex:1;max-width:130px;padding:12px;border-radius:var(--r2);border:none;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .15s;box-shadow:var(--shadow)}
+.ab:active{transform:scale(.96)}
+.ab sub{font-size:10px;opacity:.7;font-weight:400}
+.a-no{background:#fef2f2;color:var(--acc3);border:1.5px solid #fca5a5}
+.a-sk{background:var(--surf2);color:var(--muted);border:1.5px solid var(--brd);max-width:72px}
+.a-ok{background:#f0fdf4;color:var(--acc2);border:1.5px solid #86efac}
+.fc-nav{display:flex;gap:8px;justify-content:center}
+.nb{padding:8px 18px;border-radius:8px;border:1.5px solid var(--brd);background:var(--surf);color:var(--txt);font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s;font-weight:500;box-shadow:var(--shadow)}
+.nb:hover{background:var(--surf3);border-color:var(--brd2)}
+.nb:disabled{opacity:.35;cursor:default}
+/* MC QUIZ */
+#pg-quiz{width:100%;max-width:460px}
+.qpbar{width:100%;height:4px;background:var(--brd);border-radius:2px;margin-bottom:14px;overflow:hidden}
+.qpfill{height:100%;background:var(--acc5);border-radius:2px;transition:width .3s}
+.qbox{background:var(--surf);border:1.5px solid var(--brd);border-radius:var(--r);padding:20px;margin-bottom:12px;text-align:center;box-shadow:var(--shadow)}
+.qlbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;font-weight:600}
+.qword{font-family:'Noto Serif KR',serif;font-size:26px;font-weight:600;color:var(--acc);margin-bottom:4px;line-height:1.35}
+.qpos{font-size:12px;color:var(--muted)}
+.qopts{display:flex;flex-direction:column;gap:8px}
+.qopt{padding:13px 16px;border-radius:var(--r2);border:1.5px solid var(--brd);background:var(--surf);color:var(--txt);font-size:13px;font-family:inherit;cursor:pointer;text-align:left;transition:all .15s;line-height:1.4;box-shadow:var(--shadow)}
+.qopt:hover:not(:disabled){border-color:var(--acc);background:#fff1f2}
+.qopt.ok{background:#f0fdf4;border-color:var(--acc2);color:var(--acc2);font-weight:600}
+.qopt.no{background:#fef2f2;border-color:var(--acc3);color:var(--acc3)}
+.qopt:disabled{cursor:default}
+.qexpl{margin-top:10px;padding:12px;background:var(--surf2);border-radius:10px;font-size:11px;color:var(--muted);line-height:1.7;display:none;border:1px solid var(--brd)}
+.qexpl.on{display:block}
+.qnext{margin-top:12px;width:100%;padding:12px;border-radius:var(--r2);background:var(--acc);border:none;color:#fff;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;display:none;box-shadow:var(--shadow)}
+.qnext.on{display:block}
+/* FILL QUIZ */
+#pg-fill{width:100%;max-width:520px}
+.fill-prow{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.fill-ptxt{font-size:12px;color:var(--muted)}
+.fill-score{font-size:12px;color:var(--acc2);font-weight:700}
+.fill-q{background:var(--surf);border:1.5px solid var(--brd);border-radius:var(--r);padding:18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.fill-meta{display:flex;align-items:center;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.fill-pos{font-size:11px;color:var(--acc);padding:3px 9px;border-radius:10px;border:1.5px solid #bdd4f0;background:#fff1f2;font-weight:600}
+.fill-cat-badge{font-size:11px;color:var(--acc4);padding:3px 9px;border-radius:10px;border:1.5px solid #fde68a;background:#fffbeb;font-weight:500}
+.fill-num{font-size:11px;color:var(--muted);margin-left:auto}
+.fill-sent{font-size:14px;line-height:2;color:var(--txt);margin-bottom:14px;word-break:keep-all}
+.fill-sent .blank{display:inline-block;min-width:70px;padding:2px 10px;border-bottom:2.5px solid var(--acc);color:var(--acc);font-weight:700;border-radius:4px 4px 0 0;transition:all .2s}
+.fill-sent .blank.rev{border-color:var(--acc2);color:var(--acc2);background:#f0fdf4}
+.fill-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.fill-ch{padding:10px 12px;border-radius:var(--r2);border:1.5px solid var(--brd);background:var(--surf2);color:var(--txt);font-size:12px;font-family:inherit;cursor:pointer;text-align:center;transition:all .15s;line-height:1.4;font-weight:500}
+.fill-ch:hover:not(:disabled){border-color:var(--acc);background:#fff1f2}
+.fill-ch.ok{background:#f0fdf4;border-color:var(--acc2);color:var(--acc2);font-weight:700}
+.fill-ch.no{background:#fef2f2;border-color:var(--acc3);color:var(--acc3)}
+.fill-ch:disabled{cursor:default}
+.fill-hint{font-size:11px;color:var(--muted);padding:9px 12px;background:var(--surf2);border-radius:8px;margin-bottom:8px;line-height:1.65;display:none;border:1px solid var(--brd)}
+.fill-hint.on{display:block}
+.fill-nav{display:flex;gap:8px}
+.btn-hint{flex:1;padding:11px;border-radius:var(--r2);background:var(--surf2);color:var(--muted);border:1.5px solid var(--brd);font-size:12px;font-family:inherit;cursor:pointer;font-weight:500}
+.btn-hint:hover{background:var(--surf3)}
+.btn-fnext{flex:1;padding:11px;border-radius:var(--r2);background:var(--acc);color:#fff;border:none;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;display:none;box-shadow:var(--shadow)}
+.btn-fnext.on{display:block}
+.fill-restart{width:100%;padding:12px;border-radius:var(--r2);background:var(--surf2);color:var(--txt);border:1.5px solid var(--brd);font-size:13px;font-family:inherit;cursor:pointer;margin-top:10px;display:none;font-weight:500}
+.fill-restart.on{display:block}
+/* LIST */
+#pg-list{width:100%;max-width:520px}
+.srch{width:100%;padding:10px 14px;font-size:14px;border:1.5px solid var(--brd);border-radius:var(--r2);background:var(--surf);color:var(--txt);font-family:inherit;margin-bottom:10px;outline:none;box-shadow:var(--shadow)}
+.srch:focus{border-color:var(--acc)}
+.frow{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.fb{padding:5px 12px;border-radius:14px;border:1.5px solid var(--brd);background:var(--surf);color:var(--muted);font-size:11px;font-family:inherit;cursor:pointer;transition:all .15s;font-weight:500}
+.fb.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+.wlist{display:flex;flex-direction:column;gap:7px}
+.wi{background:var(--surf);border:1.5px solid var(--brd);border-radius:var(--r);overflow:hidden;transition:all .15s;box-shadow:var(--shadow)}
+.wi:hover{border-color:var(--brd2)}
+.wi.known{border-left:4px solid var(--acc2)}
+.wi.unknown{border-left:4px solid var(--acc3)}
+.wi-head{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;cursor:pointer}
+.wi-wc{min-width:90px;flex-shrink:0}
+.wi-word{font-family:'Noto Serif KR',serif;font-size:15px;font-weight:600;color:var(--acc);line-height:1.35}
+.wi-pos{font-size:10px;color:var(--muted);margin-top:2px;font-weight:500}
+.wi-ic{flex:1}
+.wi-mong{font-size:13px;color:var(--acc2);font-weight:600;line-height:1.4}
+.wi-kdef{font-size:11px;color:var(--muted);margin-top:2px}
+.wi-st{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--brd);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-top:2px;cursor:pointer;transition:all .15s;font-weight:700}
+.wi-st.known{background:#f0fdf4;border-color:var(--acc2);color:var(--acc2)}
+.wi-st.unknown{background:#fef2f2;border-color:var(--acc3);color:var(--acc3)}
+.wi-body{display:none;padding:0 14px 14px}
+.wi.open .wi-body{display:block}
+.wi-hanja{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:2;padding:9px 12px;background:var(--surf2);border-radius:8px;border:1px solid var(--brd)}
+.ex-list{display:flex;flex-direction:column;gap:7px}
+.ex-item{background:var(--surf2);border-radius:8px;padding:10px 12px;border-left:3px solid var(--acc4)}
+.ex-num{font-size:10px;color:var(--acc4);font-weight:700;margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em}
+.ex-sent{font-size:12px;color:var(--txt);line-height:1.7}
+/* DONE */
+.done{display:none;flex-direction:column;align-items:center;padding:40px 20px;text-align:center;gap:14px;width:100%}
+.done.on{display:flex}
+.done-ico{font-size:60px}
+.done-t{font-size:22px;font-weight:700;color:var(--acc2)}
+.done-s{font-size:13px;color:var(--muted);line-height:1.6;max-width:320px}
+.done-btn{padding:12px 32px;border-radius:var(--r2);background:var(--acc);border:none;color:#fff;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:var(--shadow)}
+.hidden{display:none!important}
+
+/* ===== DARK MODE ===== */
+html[data-theme="dark"]{
+  --bg:#0f172a;--surf:#1e293b;--surf2:#273549;--surf3:#334155;
+  --brd:#334155;--brd2:#475569;--txt:#e2e8f0;--muted:#94a3b8;--muted2:#64748b;
+  --shadow:0 2px 8px rgba(0,0,0,0.4);--shadow2:0 4px 16px rgba(0,0,0,0.5);
+}
+html[data-theme="dark"] .front{background:linear-gradient(145deg,#1e293b,#243449);border-color:#3b5573}
+html[data-theme="dark"] .back{background:linear-gradient(145deg,#1f2e2b,#22322c);border-color:#2f5d4d}
+html[data-theme="dark"] .a-no{background:#3a1d22;color:#fca5a5;border-color:#7f3a42}
+html[data-theme="dark"] .a-ok{background:#16311f;color:#86efac;border-color:#3a7a4e}
+html[data-theme="dark"] .a-sk{background:var(--surf2);color:var(--muted)}
+html[data-theme="dark"] .qopt.ok,html[data-theme="dark"] .fill-ch.ok{background:#16311f;border-color:#3a7a4e;color:#86efac}
+html[data-theme="dark"] .qopt.no,html[data-theme="dark"] .fill-ch.no{background:#3a1d22;border-color:#7f3a42;color:#fca5a5}
+html[data-theme="dark"] .qopt:hover:not(:disabled),html[data-theme="dark"] .fill-ch:hover:not(:disabled),html[data-theme="dark"] .spk-lg:hover{background:#2a1f22;border-color:var(--acc2)}
+html[data-theme="dark"] .fill-pos{background:#2a1f22;border-color:#5b2a34}
+html[data-theme="dark"] .fill-cat-badge{background:#2c2410;border-color:#6b571f}
+html[data-theme="dark"] .ex-sent-txt .hl{background:rgba(225,29,72,0.18)}
+html[data-theme="dark"] .fill-sent .blank.rev{background:#16311f}
+html[data-theme="dark"] #langSel option{background:#1e293b;color:#e2e8f0}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div><div class="logo">이화한국어 6급 제7과<span>72 үг · 216 жишээ өгүүлбэр · 6급 어휘</span></div></div>
+  <div class="prog-wrap">
+    <select id="langSel" onchange="setLang(this.value)" aria-label="language" style="font-size:11px;font-family:inherit;font-weight:600;color:var(--txt);background:var(--surf2);border:1.5px solid var(--brd);border-radius:10px;padding:4px 6px;cursor:pointer;outline:none;max-width:110px"><option value="mn">Монгол</option><option value="en">English</option><option value="de">Deutsch</option><option value="zh">中文(简体)</option><option value="zht">中文(繁體)</option><option value="yue">廣東話</option><option value="vi">Tiếng Việt</option></select>
+    <button id="darkBtn" onclick="toggleDark()" aria-label="dark mode" style="font-size:15px;line-height:1;background:var(--surf2);border:1.5px solid var(--brd);border-radius:10px;padding:4px 8px;cursor:pointer">🌙</button>
+    <button id="installBtn" onclick="doInstall()" style="display:none;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#fff;background:var(--acc);border:none;border-radius:12px;padding:5px 10px;cursor:pointer;font-family:inherit">⬇ <span data-i18n="install">Суулгах</span></button>
+    <span class="prog-txt" id="prog-txt">0/72</span><div class="pbar"><div class="pfill" id="pfill" style="width:0%"></div></div>
+  </div>
+</div>
+<div class="tabs">
+  <button class="tab on" onclick="goTab('card',this)">🃏 <span data-i18n="tab_card">Карт</span></button>
+  <button class="tab" onclick="goTab('quiz',this)">📝 <span data-i18n="tab_quiz">MC тест</span></button>
+  <button class="tab" onclick="goTab('fill',this)">✍️ <span data-i18n="tab_fill">TOPIK тест</span></button>
+  <button class="tab" onclick="goTab('list',this)">📋 <span data-i18n="tab_list">Жагсаалт</span></button>
+</div>
+<div class="stats">
+  <div class="st"><div class="sn" style="color:var(--acc)" id="s-all">72</div><div class="sl" data-i18n="stat_all">Нийт</div></div>
+  <div class="st"><div class="sn" style="color:var(--acc2)" id="s-kn">0</div><div class="sl" data-i18n="stat_known">Мэдэх</div></div>
+  <div class="st"><div class="sn" style="color:var(--acc3)" id="s-uk">0</div><div class="sl" data-i18n="stat_unknown">Мэдэхгүй</div></div>
+  <div class="st"><div class="sn" style="color:var(--acc4)" id="s-pct">0%</div><div class="sl" data-i18n="stat_prog">Явц</div></div>
+</div>
+<div class="main">
+<!-- CARD -->
+<div id="pg-card">
+  <div class="fc-top">
+    <div class="fc-cnt-wrap">
+      <input type="number" id="fc-num-input" min="1" placeholder="1" oninput="jumpToCard(this.value)">
+      <span class="fc-cnt" id="fc-cnt">/ 72</span>
+    </div>
+    <div class="fc-filters">
+      <button class="fc-set on" onclick="setDeck('all',this)"><span data-i18n="fc_all">Бүгд</span></button>
+      <button class="fc-set" onclick="setDeck('s1',this)">어휘 ①</button>
+      <button class="fc-set" onclick="setDeck('s2',this)">어휘 ②</button>
+      <button class="fc-set" onclick="setDeck('uk',this)"><span data-i18n="fc_unknown">Мэдэхгүй</span></button>
+    </div>
+  </div>
+  <div class="fc-search-wrap">
+    <input class="fc-search" type="text" id="fc-search" data-i18n-ph="fc_srch_ph" placeholder="🔍 Картаас үг хайх..." oninput="fcSearch(this.value)">
+    <button class="fc-search-clear" id="fc-search-clear" onclick="clearFcSearch()">✕</button>
+  </div>
+  <div id="fc-empty" class="fc-empty-msg" style="display:none">
+    <div class="fc-empty-ico">📭</div>
+    <div class="fc-empty-txt" id="fc-empty-txt">Үг олдсонгүй</div>
+    <div class="fc-empty-sub">Шүүлтүүр эсвэл хайлтаа өөрчилнө үү</div>
+  </div>
+  <div class="scene"><div class="card" id="fc-card" onclick="flipCard()">
+    <div class="face front"><div class="fc-hint" data-i18n="fc_front">Солонгос үг</div><div class="fc-word" id="fc-w"></div><div class="fc-pos" id="fc-p"></div><button class="spk spk-lg" id="fc-spk" onclick="speakWord(event)" aria-label="дуудлага сонсох">🔊</button><div class="fc-tap" data-i18n="fc_tap">👆 дарж орчуулга харах</div></div>
+    <div class="face back"><div class="fc-hint" data-i18n="fc_back">Орчуулга</div><div class="bk-mong" id="bk-m"></div><div class="bk-hanja" id="bk-h"></div><div class="bk-kdef" id="bk-k"></div><div class="bk-ex" id="bk-e"></div></div>
+  </div></div>
+  <div class="fc-btns" id="fc-btns" style="display:none">
+    <button class="ab a-no" onclick="markFC(false)">✗<sub data-i18n="ab_no">Мэдэхгүй</sub></button>
+    <button class="ab a-sk" onclick="nextFC()">→<sub data-i18n="ab_skip">Алгасах</sub></button>
+    <button class="ab a-ok" onclick="markFC(true)">✓<sub data-i18n="ab_ok">Мэдэх</sub></button>
+  </div>
+  <div class="fc-nav" id="fc-nav">
+    <button class="nb" id="fc-prev" onclick="prevFC()"><span data-i18n="nav_prev">‹ Өмнөх</span></button>
+    <button class="nb" onclick="shuffleFC()"><span data-i18n="nav_shuffle">⇄ Холих</span></button>
+    <button class="nb" id="fc-next" onclick="nextFC()"><span data-i18n="nav_next">Дараах ›</span></button>
+  </div>
+  <div class="done" id="fc-done"><div class="done-ico">🎉</div><div class="done-t" data-i18n="done_fc_t">Дууслаа!</div><div class="done-s" id="fc-done-s"></div><button class="done-btn" onclick="restartFC()"><span data-i18n="done_restart">Дахин эхлэх</span></button></div>
+</div>
+<!-- MC QUIZ -->
+<div id="pg-quiz" class="hidden">
+  <div class="qpbar"><div class="qpfill" id="qpf" style="width:0%"></div></div>
+  <div class="qbox" id="qbox"><div class="qlbl" data-i18n="quiz_prompt">Монгол орчуулгыг сонго</div><div class="qword" id="q-w"></div><div class="qpos" id="q-p"></div><button class="spk spk-lg" onclick="speakQWord(event)" aria-label="дуудлага сонсох">🔊</button></div>
+  <div class="qopts" id="q-opts"></div>
+  <div class="qexpl" id="q-expl"></div>
+  <button class="qnext" id="q-next" onclick="qNext()"><span data-i18n="q_next">Дараах →</span></button>
+  <div class="done" id="q-done"><div class="done-ico">🏆</div><div class="done-t" data-i18n="q_done_t">MC тест дууслаа!</div><div class="done-s" id="q-done-s"></div><button class="done-btn" onclick="startQ()"><span data-i18n="q_done_restart">Дахин тест өгөх</span></button></div>
+</div>
+<!-- FILL QUIZ -->
+<div id="pg-fill" class="hidden">
+  <div class="fill-prow"><span class="fill-ptxt" id="fill-ptxt">1 / 30</span><span class="fill-score" id="fill-sc">✓ 0 / 0</span></div>
+  <div class="fill-q" id="fill-q">
+    <div class="fill-meta" id="fill-meta"></div>
+    <button class="spk fill-spk" onclick="speakFillSent(event)" aria-label="өгүүлбэр сонсох"><span data-i18n="fill_spk">🔊 Өгүүлбэр сонсох</span></button>
+    <div class="fill-sent" id="fill-sent"></div>
+    <div class="fill-choices" id="fill-ch"></div>
+    <div class="fill-hint" id="fill-hint"></div>
+    <div class="fill-nav">
+      <button class="btn-hint" onclick="showHint()"><span data-i18n="fill_hint_btn">💡 Тайлбар харах</span></button>
+      <button class="btn-fnext" id="fill-next" onclick="nextFill()" style="display:none"><span data-i18n="fill_next">Дараах →</span></button>
+    </div>
+  </div>
+  <button class="fill-restart" id="fill-restart" onclick="startFill()"><span data-i18n="fill_restart">🔄 Дахин эхлэх</span></button>
+  <div class="done" id="fill-done"><div class="done-ico">🌟</div><div class="done-t" data-i18n="fill_done_t">TOPIK тест дууслаа!</div><div class="done-s" id="fill-done-s"></div><button class="done-btn" onclick="startFill()"><span data-i18n="q_done_restart">Дахин тест өгөх</span></button></div>
+</div>
+<!-- LIST -->
+<div id="pg-list" class="hidden">
+  <input class="srch" type="text" data-i18n-ph="srch_ph" placeholder="Үг хайх..." oninput="onSrch(this.value)">
+  <div class="frow">
+    <button class="fb on" onclick="listFilt('all',this)"><span data-i18n="lf_all">Бүгд</span> (72)</button>
+    <button class="fb" onclick="listFilt('known',this)"><span data-i18n="lf_known">Мэдэх</span></button>
+    <button class="fb" onclick="listFilt('unknown',this)"><span data-i18n="lf_unknown">Мэдэхгүй</span></button>
+    <button class="fb" onclick="listFilt('new',this)"><span data-i18n="lf_new">Шинэ</span></button>
+    <button class="fb" onclick="listFilt('s1',this)">어휘 ①</button>
+    <button class="fb" onclick="listFilt('s2',this)">어휘 ②</button>
+  </div>
+  <div class="wlist" id="wlist"></div>
+  <button onclick="resetProgress()" style="width:100%;margin-top:16px;padding:11px;border-radius:var(--r2);background:var(--surf2);color:var(--acc3);border:1.5px solid #fca5a5;font-size:12px;font-family:inherit;font-weight:600;cursor:pointer"><span data-i18n="reset">🗑 Бүх дэвшлийг цэвэрлэх</span></button>
+</div>
+</div>
+<script>
+const VOCAB=[{"word": "냉랭하다", "pos": "(형용사)", "hanja": "冷(찰 랭)=хүйтэн\n冷(찰 랭)=хүйтэн", "mongolian": "хүйтэн хөндий, дулаангүй (харьцаа)", "korean_def": "태도가 정답지 않고 매우 차갑다", "example": "그는 냉랭한 말투로 대답했다.", "set": 3}, {"word": "훈계조", "pos": "(명사)", "hanja": "訓(가르칠 훈)=сургах\n戒(경계할 계)=сануулах\n調(고를 조)=өнгө аяс", "mongolian": "сургамжилсан, зэмлэсэн өнгө аяс", "korean_def": "가르치고 타이르는 듯한 말투", "example": "훈계조로 말해서 듣기 거북했다.", "set": 3}, {"word": "으스대다", "pos": "(동사)", "hanja": "고유어", "mongolian": "онгирох, сайрхах, бардамнах", "korean_def": "잘난 체하며 뽐내다", "example": "상을 받고 으스대고 다녔다.", "set": 3}, {"word": "중병", "pos": "(명사)", "hanja": "重(무거울 중)=хүнд\n病(병 병)=өвчин", "mongolian": "хүнд өвчин, ноцтой өвчин", "korean_def": "목숨이 위태로울 만큼 크게 앓는 병", "example": "그는 중병에 걸려 오래 앓았다.", "set": 3}, {"word": "엄살", "pos": "(명사)", "hanja": "고유어", "mongolian": "өвдсөн/зовсон дүр эсгэх, хэтрүүлэх", "korean_def": "아프거나 힘든 것을 일부러 부풀려 나타냄", "example": "조금 아픈데도 엄살을 부린다.", "set": 3}, {"word": "헐레벌떡", "pos": "(부사)", "hanja": "고유어", "mongolian": "амьсгаа даран, яаран сандран", "korean_def": "숨을 몰아쉬며 매우 급하게 서두르는 모양", "example": "지각할까 봐 헐레벌떡 뛰어왔다.", "set": 3}, {"word": "허둥지둥", "pos": "(부사)", "hanja": "고유어", "mongolian": "сандран балмагдан, яаран сандран", "korean_def": "정신을 못 차리고 매우 급하게 서두르는 모양", "example": "늦잠을 자서 허둥지둥 준비했다.", "set": 3}, {"word": "어질러지다", "pos": "(동사)", "hanja": "고유어", "mongolian": "эмх замбараагаа алдах, тарай бутрай болох", "korean_def": "물건이 여기저기 흩어져 어수선해지다", "example": "방이 온통 어질러지고 말았다.", "set": 3}, {"word": "흉", "pos": "(명사)", "hanja": "고유어", "mongolian": "согог, дутагдал; сорви; муу зан", "korean_def": "남에게 비웃음을 살 만한 점이나 흠", "example": "남의 흉을 보는 것은 좋지 않다.", "set": 3}, {"word": "삼가다", "pos": "(동사)", "hanja": "고유어", "mongolian": "болгоомжлох, цээрлэх, хойш тавих", "korean_def": "말이나 행동을 조심하고 절제하다", "example": "장례식장에서는 말을 삼가는 것이 예의다.", "set": 3}, {"word": "산모", "pos": "(명사)", "hanja": "産(낳을 산)=төрөх\n母(어미 모)=эх", "mongolian": "төрсөн эх, амаржсан эх", "korean_def": "아기를 갓 낳은 어머니", "example": "산모와 아기 모두 건강하다.", "set": 3}, {"word": "배냇저고리", "pos": "(명사)", "hanja": "고유어", "mongolian": "нярай хүүхдийн анхны хувцас", "korean_def": "갓난아이에게 처음 입히는 옷", "example": "배냇저고리를 정성껏 지었다.", "set": 3}, {"word": "부기", "pos": "(명사)", "hanja": "浮(뜰 부)=хөвөх\n氣(기운 기)=хий", "mongolian": "хаван, хавагнал", "korean_def": "살가죽이 부어오른 상태", "example": "출산 후 부기가 좀처럼 빠지지 않았다.", "set": 3}, {"word": "겹", "pos": "(명사)", "hanja": "고유어", "mongolian": "давхарга, давхар (нугалаа)", "korean_def": "여러 층으로 포개진 것을 세는 단위나 그 층", "example": "이불을 겹으로 덮어 따뜻했다.", "set": 3}, {"word": "금줄", "pos": "(명사)", "hanja": "禁(금할 금)=хориглох  (+줄=олс)", "mongolian": "хүүхэд төрсний дараа хаалганд татдаг ариун олс (муугаас хамгаалах)", "korean_def": "아기를 낳은 뒤 부정을 막으려고 대문에 걸던 줄", "example": "대문에 금줄을 쳐 두었다.", "set": 3}, {"word": "부정하다", "pos": "(형용사)", "hanja": "不(아닐 부)=биш\n淨(깨끗할 정)=цэвэр  ※'부정(否定/不正)'과 다름", "mongolian": "бузартсан, цэвэр биш, ариун бус", "korean_def": "깨끗하지 못하고 더럽다", "example": "상중에는 부정한 것을 멀리했다.", "set": 3}, {"word": "관혼상제", "pos": "(사자성어)", "hanja": "冠(갓 관)=нас\n婚(혼인 혼)=хурим\n喪(잃을 상)=оршуулга\n祭(제사 제)=тахилга", "mongolian": "насанд хүрэх/хурим/оршуулга/тахилгын дөрвөн ёслол", "korean_def": "관례·혼례·상례·제례의 네 가지 예식", "example": "관혼상제는 우리의 중요한 전통이다.", "set": 3}, {"word": "상갓집", "pos": "(명사)", "hanja": "喪(잃을 상)=гашуудал  (+갓집=айл)", "mongolian": "гашуудалтай айл, оршуулга хийж буй айл", "korean_def": "초상을 치르는 집", "example": "상갓집에 문상을 다녀왔다.", "set": 3}, {"word": "태아", "pos": "(명사)", "hanja": "胎(아이밸 태)=умай\n兒(아이 아)=хүүхэд", "mongolian": "ураг, умайд буй хүүхэд", "korean_def": "어머니 배 속에 있는 아기", "example": "태아의 심장 소리를 들었다.", "set": 3}, {"word": "삼칠일", "pos": "(명사)", "hanja": "三(석 삼)=гурав\n七(일곱 칠)=долоо\n日(날 일)=өдөр", "mongolian": "хүүхэд төрснөөс хойш 21 дэх өдөр", "korean_def": "아기가 태어난 지 스무하루째 되는 날", "example": "삼칠일이 지나 금줄을 내렸다.", "set": 3}, {"word": "숯", "pos": "(명사)", "hanja": "고유어", "mongolian": "нүүрс (модны), түлш", "korean_def": "나무를 태워 만든 검은 연료", "example": "금줄에 숯을 끼워 걸었다.", "set": 3}, {"word": "영정", "pos": "(명사)", "hanja": "影(그림자 영)=дүрс\n幀(그림 정)=зураг", "mongolian": "талийгаачийн хөрөг зураг (оршуулга/тахилгад)", "korean_def": "제사나 장례 때 모시는 고인의 사진이나 그림", "example": "영정 앞에 국화를 놓았다.", "set": 3}, {"word": "조문객", "pos": "(명사)", "hanja": "弔(조상할 조)=эмгэнэл\n問(물을 문)=эргэх\n客(손 객)=зочин", "mongolian": "эмгэнэл илэрхийлэхээр ирсэн зочин", "korean_def": "죽은 사람을 애도하러 온 손님", "example": "조문객이 끊이지 않고 찾아왔다.", "set": 3}, {"word": "빈소", "pos": "(명사)", "hanja": "殯(빈소 빈)=шарил\n所(바 소)=газар", "mongolian": "чандар/шарилын өрөө, гашуудлын танхим", "korean_def": "상을 치르는 동안 관과 위패를 모셔 두는 곳", "example": "병원 장례식장에 빈소가 마련됐다.", "set": 3}, {"word": "묵념", "pos": "(명사)", "hanja": "默(잠잠할 묵)=чимээгүй\n念(생각할 념)=дурсах", "mongolian": "чимээгүй дурсан хүндэтгэл (толгой бөхийлгөх)", "korean_def": "말없이 고개를 숙여 고인을 생각함", "example": "고인을 위해 잠시 묵념을 올렸다.", "set": 3}, {"word": "고인", "pos": "(명사)", "hanja": "故(연고 고)=нас барсан\n人(사람 인)=хүн", "mongolian": "талийгаач, нас барсан хүн", "korean_def": "죽은 사람", "example": "고인의 명복을 빌었다.", "set": 3}, {"word": "매장", "pos": "(명사)", "hanja": "埋(묻을 매)=булах\n葬(장사지낼 장)=оршуулах", "mongolian": "газарт булах оршуулга", "korean_def": "시신을 땅에 묻어 장사 지냄", "example": "고인을 선산에 매장했다.", "set": 3}, {"word": "화장", "pos": "(명사)", "hanja": "火(불 화)=гал\n葬(장사지낼 장)=оршуулах  ※'화장(化粧, будалт)'과 다름", "mongolian": "чандарлах оршуулга", "korean_def": "시신을 불에 태워 장사 지냄", "example": "고인의 뜻에 따라 화장을 했다.", "set": 3}, {"word": "장묘", "pos": "(명사)", "hanja": "葬(장사지낼 장)=оршуулах\n墓(무덤 묘)=булш", "mongolian": "оршуулга ба булш зохион байгуулах", "korean_def": "장사를 지내고 무덤을 마련하는 일", "example": "장묘 문화가 많이 바뀌었다.", "set": 3}, {"word": "수목장", "pos": "(명사)", "hanja": "樹(나무 수)=мод\n木(나무 목)=мод\n葬(장사지낼 장)=оршуулах", "mongolian": "модны дор чандар булах байгальлаг оршуулга", "korean_def": "유골을 나무 밑에 묻는 자연 장례", "example": "그는 수목장을 원한다고 했다.", "set": 3}, {"word": "기리다", "pos": "(동사)", "hanja": "고유어", "mongolian": "дурсан хүндлэх, магтан дурсах", "korean_def": "훌륭한 사람이나 일을 칭송하며 기억하다", "example": "해마다 그의 뜻을 기리고 있다.", "set": 3}, {"word": "애통하다", "pos": "(형용사)", "hanja": "哀(슬플 애)=гашуудал\n痛(아플 통)=өвдөх", "mongolian": "гашуудан гунигтай, зүрх шимшрэм", "korean_def": "몹시 슬프고 마음이 아프다", "example": "이른 죽음에 모두가 애통해했다.", "set": 3}, {"word": "종말", "pos": "(명사)", "hanja": "終(마칠 종)=төгсгөл\n末(끝 말)=эцэс", "mongolian": "төгсгөл, эцсийн үе, сүйрэл", "korean_def": "계속되던 것이 아주 끝이 남", "example": "모든 생명은 언젠가 종말을 맞는다.", "set": 3}, {"word": "심다", "pos": "(동사)", "hanja": "고유어", "mongolian": "тарих, суулгах (мод, үр)", "korean_def": "씨나 모종을 땅에 묻어 자라게 하다", "example": "묘 곁에 나무를 한 그루 심었다.", "set": 3}, {"word": "간병하다", "pos": "(동사)", "hanja": "看(볼 간)=харах\n病(병 병)=өвчин", "mongolian": "өвчтэй хүнийг асрах, сувилах", "korean_def": "아픈 사람을 곁에서 보살피다", "example": "오랫동안 아버지를 간병했다.", "set": 3}, {"word": "비웃음", "pos": "(명사)", "hanja": "고유어", "mongolian": "тохуурхал, элэглэл, доог", "korean_def": "남을 얕보고 흉보듯 웃는 웃음", "example": "실패했다고 비웃음을 사지는 않았다.", "set": 3}, {"word": "뇌물", "pos": "(명사)", "hanja": "賂(뇌물 뢰)=хээл хахууль\n物(물건 물)=эд зүйл", "mongolian": "хээл хахууль", "korean_def": "부정한 청탁을 위해 몰래 주는 돈이나 물건", "example": "그는 뇌물을 받은 혐의로 조사받았다.", "set": 3}, {"word": "성사시키다", "pos": "(동사)", "hanja": "成(이룰 성)=бүтээх\n事(일 사)=хэрэг", "mongolian": "хэрэг явдлыг бүтээх, амжилттай болгох", "korean_def": "어떤 일이 이루어지게 하다", "example": "어렵게 계약을 성사시키고 안도했다.", "set": 4}, {"word": "의가 상하다", "pos": "(관용구)", "hanja": "고유어 (관용구)", "mongolian": "эвдрэлцэх, харилцаа муудах", "korean_def": "사이가 나빠지다", "example": "사소한 오해로 친구와 의가 상하고 말았다.", "set": 4}, {"word": "낙제하다", "pos": "(동사)", "hanja": "落(떨어질 락)=унах\n第(차례 제)=шалгалт", "mongolian": "шалгалтад унах, тэнцэхгүй байх", "korean_def": "시험이나 학년을 통과하지 못하다", "example": "한 과목에서 낙제하고 재시험을 봤다.", "set": 4}, {"word": "거리끼다", "pos": "(동사)", "hanja": "고유어", "mongolian": "эргэлзэх, санаа зовних, тээнэгэлзэх", "korean_def": "마음에 걸려 꺼려지다", "example": "양심에 거리끼는 일은 하지 않았다.", "set": 4}, {"word": "꾸리다", "pos": "(동사)", "hanja": "고유어", "mongolian": "аж амьдралаа авч явах; ачаа боох", "korean_def": "살림이나 일을 알뜰히 이끌어 가다; 짐을 싸다", "example": "혼자 힘으로 살림을 꾸리고 아이를 키웠다.", "set": 4}, {"word": "수석", "pos": "(명사)", "hanja": "首(머리 수)=тэргүүн\n席(자리 석)=суудал", "mongolian": "тэргүүн байр, нэгдүгээр байр (шалгалт/албан тушаал)", "korean_def": "성적이나 지위가 첫째임. 또는 그런 사람", "example": "그는 시험에서 수석을 차지했다.", "set": 4}, {"word": "마다하다", "pos": "(동사)", "hanja": "고유어", "mongolian": "татгалзах, дургүйцэн зөвшөөрөхгүй", "korean_def": "싫다고 거절하다", "example": "궂은일도 마다하지 않고 나섰다.", "set": 4}, {"word": "의뢰인", "pos": "(명사)", "hanja": "依(의지할 의)=түшиг\n賴(의뢰할 뢰)=даалгах\n人(사람 인)=хүн", "mongolian": "үйлчлүүлэгч, даалгагч (өмгөөлөгчид хандсан хүн)", "korean_def": "일을 맡기는 사람. 변호사 등에게 사건을 맡긴 사람", "example": "변호사는 의뢰인의 이야기를 들었다.", "set": 4}, {"word": "전전하다", "pos": "(동사)", "hanja": "轉(구를 전)=эргэх\n轉(구를 전)=эргэх", "mongolian": "нэг газраас нөгөөд тэнүүчлэх, тогтвор суурьшилгүй явах", "korean_def": "정착하지 못하고 이곳저곳 옮겨 다니다", "example": "일자리를 찾아 여러 도시를 전전했다.", "set": 4}, {"word": "사법연수원", "pos": "(명사)", "hanja": "司(맡을 사)=хууль\n法(법 법)=хууль\n硏(갈 연)=судлах\n修(닦을 수)=суралцах\n院(집 원)=байгууллага", "mongolian": "хуульчийн дадлага сургалтын төв (Солонгосын)", "korean_def": "법조인이 되기 위한 실무를 익히던 교육 기관", "example": "그는 사법연수원을 우수하게 마쳤다.", "set": 4}, {"word": "야학", "pos": "(명사)", "hanja": "夜(밤 야)=шөнө\n學(배울 학)=сурах", "mongolian": "үдшийн сургууль, шөнийн хичээл", "korean_def": "밤에 공부하는 학교나 모임", "example": "낮에 일하고 밤에는 야학에 다녔다.", "set": 4}, {"word": "파란만장하다", "pos": "(형용사)", "hanja": "波(물결 파)=давалгаа\n瀾(물결 란)=давалгаа\n萬(일만 만)=түм\n丈(길 장)=алд", "mongolian": "олон бэрхшээл, өгсөх уруудахаар дүүрэн (амьдрал)", "korean_def": "삶이나 일에 변화와 굴곡이 매우 심하다", "example": "그는 파란만장한 삶을 살았다.", "set": 4}, {"word": "낙방하다", "pos": "(동사)", "hanja": "落(떨어질 락)=унах\n榜(방붙일 방)=жагсаалт", "mongolian": "шалгалтад унах, тэнцэхгүй байх", "korean_def": "시험에 떨어지다", "example": "여러 번 낙방하고도 포기하지 않았다.", "set": 4}, {"word": "여의다", "pos": "(동사)", "hanja": "고유어", "mongolian": "(эцэг эх, хайртай хүнээ) нас барж алдах", "korean_def": "부모나 사랑하는 이를 죽음으로 잃다", "example": "그는 어려서 부모를 여의었다.", "set": 4}, {"word": "고달프다", "pos": "(형용사)", "hanja": "고유어", "mongolian": "ядарч туйлдсан, зүдэрсэн, хүнд хэцүү", "korean_def": "몸이나 처지가 몹시 지치고 힘들다", "example": "타향살이가 몹시 고달프고 외로웠다.", "set": 4}, {"word": "굴곡이 있다", "pos": "(관용구)", "hanja": "屈(굽을 굴)=нугарах\n曲(굽을 곡)=матигар", "mongolian": "өгсөх уруудахтай, амжилт бүтэлгүйтэлтэй (амьдрал)", "korean_def": "인생이나 일에 좋고 나쁜 변화가 있다", "example": "그의 인생에는 굴곡이 있었다.", "set": 4}, {"word": "사법 시험", "pos": "(명사)", "hanja": "司(맡을 사)=хууль\n法(법 법)=хууль\n試(시험 시)=шалгалт\n驗(시험 험)=шалгах", "mongolian": "хуульчийн улсын шалгалт (Bar exam)", "korean_def": "법조인 자격을 얻기 위해 치르던 국가시험", "example": "그는 사법 시험을 준비하며 야학을 다녔다.", "set": 4}, {"word": "펄펄", "pos": "(부사)", "hanja": "고유어", "mongolian": "буцлан (ус); халуу буцалж (халуурах); цас шамрах", "korean_def": "물이 몹시 끓거나 열이 몹시 나는 모양; 눈이 흩날리는 모양", "example": "주전자의 물이 펄펄 끓었다.", "set": 4}, {"word": "열망하다", "pos": "(동사)", "hanja": "熱(더울 열)=халуун\n望(바랄 망)=хүсэх", "mongolian": "халуун хүсэх, тэмүүлэх, ихэд эрмэлзэх", "korean_def": "무엇을 몹시 간절히 바라다", "example": "그는 법조인이 되기를 열망했다.", "set": 4}, {"word": "글로벌", "pos": "(명사)", "hanja": "외래어 (global)", "mongolian": "дэлхийн, даяар ертөнцийн (глобал)", "korean_def": "세계를 무대로 하는 것. 세계적", "example": "글로벌 기업으로 성장하는 것이 목표다.", "set": 4}, {"word": "라운지", "pos": "(명사)", "hanja": "외래어 (lounge)", "mongolian": "амралтын танхим (нисэх онгоцны буудал, зочид буудал)", "korean_def": "공항이나 호텔에서 쉬거나 기다리는 공간", "example": "공항 라운지에서 비행기를 기다렸다.", "set": 4}, {"word": "응하다", "pos": "(동사)", "hanja": "應(응할 응)=хариулах", "mongolian": "хариу өгөх, зөвшөөрөх, дуулгавартай хандах", "korean_def": "요구나 물음에 답하여 따르다", "example": "그는 인터뷰 요청에 흔쾌히 응했다.", "set": 4}, {"word": "전업", "pos": "(명사)", "hanja": "轉(구를 전)=шилжих\n業(업 업)=ажил  ※'전업(專業, мэргэжлийн)'과 다름", "mongolian": "мэргэжил/ажлаа солих", "korean_def": "직업을 바꿈. 또는 바꾼 그 직업", "example": "그는 뒤늦게 법조인으로 전업했다.", "set": 4}, {"word": "모색하다", "pos": "(동사)", "hanja": "摸(더듬을 모)=тэмтрэх\n索(찾을 색)=хайх", "mongolian": "арга зам хайх, эрэлхийлэх", "korean_def": "방법이나 길을 이리저리 찾아보다", "example": "해결책을 모색하기 위해 머리를 맞댔다.", "set": 4}, {"word": "눈에 흙이 들어가다", "pos": "(관용구)", "hanja": "고유어 (관용구)", "mongolian": "нүдэнд шороо орох — үхэж газарт орох (‘үхэх’ гэсэн санаа)", "korean_def": "죽어서 땅에 묻히다. (‘죽다’를 이르는 말)", "example": "내 눈에 흙이 들어가기 전에는 안 된다.", "set": 4}, {"word": "목숨을 끊다", "pos": "(관용구)", "hanja": "고유어 (관용구)", "mongolian": "амь таслах — амиа алдах/хорооход хамаарах хэллэг", "korean_def": "생명을 잃게 하다. ‘죽다·죽이다’를 이르는 말", "example": "전쟁은 수많은 사람의 목숨을 끊었다.", "set": 4}, {"word": "숨이 멎다", "pos": "(관용구)", "hanja": "고유어 (관용구)", "mongolian": "амьсгаа тасрах — үхэх; эсвэл ихэд гайхах", "korean_def": "숨이 멈추다. ‘죽다’ 또는 몹시 놀람을 이르는 말", "example": "그는 조용히 숨이 멎고 눈을 감았다.", "set": 4}, {"word": "최후를 맞다", "pos": "(관용구)", "hanja": "最(가장 최)=хамгийн\n後(뒤 후)=сүүл  (+맞다)", "mongolian": "эцсийн мөчөө угтах, амьдралаа дуусгах (үхэх)", "korean_def": "생의 마지막 순간을 맞이하다. 죽다", "example": "그는 고향에서 조용히 최후를 맞았다.", "set": 4}, {"word": "한 줌의 재가 되다", "pos": "(관용구)", "hanja": "고유어 (관용구)", "mongolian": "нэг атга үнс болох — шатаж үнс болох (үхэж чандарлагдах)", "korean_def": "불에 타 재만 남다. 죽어 화장되다", "example": "결국 그는 한 줌의 재가 되어 돌아왔다.", "set": 4}, {"word": "대기만성", "pos": "(사자성어)", "hanja": "大(큰 대)=том\n器(그릇 기)=сав\n晩(늦을 만)=орой\n成(이룰 성)=бүтэх", "mongolian": "том сав орой бүтдэг — агуу хүн орой амжилтад хүрдэг", "korean_def": "큰 그릇은 늦게 이루어짐. 크게 될 사람은 늦게 성공함", "example": "그는 대기만성으로 늦게 빛을 보았다.", "set": 4}, {"word": "전화위복", "pos": "(사자성어)", "hanja": "轉(구를 전)=эргэх\n禍(재앙 화)=гай\n爲(할 위)=болгох\n福(복 복)=хишиг", "mongolian": "гай зовлон эргээд аз жаргал болох", "korean_def": "화가 도리어 복이 됨", "example": "실패가 전화위복이 되어 더 잘됐다.", "set": 4}, {"word": "파란만장", "pos": "(사자성어)", "hanja": "波(물결 파)=давалгаа\n瀾(물결 란)=давалгаа\n萬(일만 만)=түм\n丈(길 장)=алд", "mongolian": "олон бэрхшээл, өгсөх уруудахаар дүүрэн явдал", "korean_def": "사람의 생활이나 일의 진행에 변화와 굴곡이 심함", "example": "그의 일생은 파란만장 그 자체였다.", "set": 4}, {"word": "고진감래", "pos": "(사자성어)", "hanja": "苦(쓸 고)=гашуун\n盡(다할 진)=дуусах\n甘(달 감)=чихэрлэг\n來(올 래)=ирэх", "mongolian": "гашуун барагдвал амтат ирнэ — зовлонгийн эцэст жаргал", "korean_def": "쓴 것이 다하면 단 것이 옴. 고생 끝에 낙이 옴", "example": "고진감래라더니 마침내 결실을 보았다.", "set": 4}, {"word": "백년해로", "pos": "(사자성어)", "hanja": "百(일백 백)=зуу\n年(해 년)=жил\n偕(함께 해)=хамт\n老(늙을 로)=хөгших  ※원래 목록의 '백년해오'를 '백년해로'로 추정", "mongolian": "эхнэр нөхөр зуун жил хамт хөгшрөх — эв найртай насаараа хамт", "korean_def": "부부가 화목하게 함께 늙어 감", "example": "두 사람은 백년해로를 약속했다.", "set": 4}, {"word": "자수성가", "pos": "(사자성어)", "hanja": "自(스스로 자)=өөрөө\n手(손 수)=гар\n成(이룰 성)=босгох\n家(집 가)=гэр  ※원래 목록의 '자수성사'를 '자수성가'로 추정", "mongolian": "өөрийн хүчээр амжилтад хүрэх, өөрөө бүтэх", "korean_def": "물려받은 재산 없이 스스로의 힘으로 성공함", "example": "그는 맨손으로 자수성가한 사업가다.", "set": 4}];
+const SENTS={"냉랭하다": ["그는 냉랭한 말투로 대답했다.", "분위기가 냉랭하게 가라앉았다.", "냉랭한 반응에 마음이 상했다."], "훈계조": ["훈계조로 말해서 듣기 거북했다.", "그의 훈계조가 잔소리처럼 들렸다.", "훈계조 말투를 조금 누그러뜨렸다."], "으스대다": ["상을 받고 으스대고 다녔다.", "조금 안다고 으스대는 모습이 얄미웠다.", "그는 실력을 으스대며 자랑했다."], "중병": ["그는 중병에 걸려 오래 앓았다.", "중병을 이겨 내고 건강을 되찾았다.", "중병으로 자리에 눕고 말았다."], "엄살": ["조금 아픈데도 엄살을 부린다.", "엄살이 심해 정말 아픈지 알기 어렵다.", "엄살 좀 그만 부리고 힘내자."], "헐레벌떡": ["지각할까 봐 헐레벌떡 뛰어왔다.", "헐레벌떡 도착해 숨을 골랐다.", "소식을 듣고 헐레벌떡 달려갔다."], "허둥지둥": ["늦잠을 자서 허둥지둥 준비했다.", "허둥지둥 나오다 물건을 두고 왔다.", "갑작스러운 일에 허둥지둥했다."], "어질러지다": ["방이 온통 어질러지고 말았다.", "아이들이 놀고 나면 거실이 어질러지곤 한다.", "순식간에 책상이 어질러지는 일이 잦다."], "흉": ["남의 흉을 보는 것은 좋지 않다.", "작은 흉도 감싸 주는 사이였다.", "넘어져서 무릎에 흉이 남았다."], "삼가다": ["장례식장에서는 말을 삼가는 것이 예의다.", "건강을 위해 술을 삼가고 있다.", "경솔한 행동을 삼가야 한다."], "산모": ["산모와 아기 모두 건강하다.", "산모는 충분히 쉬어야 한다.", "산모에게 미역국을 끓여 주었다."], "배냇저고리": ["배냇저고리를 정성껏 지었다.", "아기에게 하얀 배냇저고리를 입혔다.", "배냇저고리를 기념으로 보관했다."], "부기": ["출산 후 부기가 좀처럼 빠지지 않았다.", "얼굴의 부기가 서서히 가라앉았다.", "부기를 빼려고 찜질을 했다."], "겹": ["이불을 겹으로 덮어 따뜻했다.", "종이를 여러 겹으로 접었다.", "옷을 겹겹이 껴입었다."], "금줄": ["대문에 금줄을 쳐 두었다.", "금줄을 보고 아기가 태어난 줄 알았다.", "옛날에는 금줄로 외부인을 막았다."], "부정하다": ["상중에는 부정한 것을 멀리했다.", "부정한 곳에 들지 않으려 조심했다.", "제사 전에는 부정하지 않게 몸을 씻었다."], "관혼상제": ["관혼상제는 우리의 중요한 전통이다.", "관혼상제 예법을 배웠다.", "관혼상제에 따른 절차가 까다롭다."], "상갓집": ["상갓집에 문상을 다녀왔다.", "상갓집 분위기는 무겁고 조용했다.", "이웃이 상갓집 일을 도왔다."], "태아": ["태아의 심장 소리를 들었다.", "태아가 건강하게 자라고 있다.", "임신부는 태아를 위해 조심한다."], "삼칠일": ["삼칠일이 지나 금줄을 내렸다.", "삼칠일까지는 외부인을 들이지 않았다.", "삼칠일을 맞아 조촐히 상을 차렸다."], "숯": ["금줄에 숯을 끼워 걸었다.", "숯으로 고기를 구웠다.", "숯은 냄새를 없애는 데도 쓰인다."], "영정": ["영정 앞에 국화를 놓았다.", "영정 속 고인이 온화하게 웃고 있었다.", "영정을 모시고 장례를 치렀다."], "조문객": ["조문객이 끊이지 않고 찾아왔다.", "조문객을 정중히 맞이했다.", "조문객들이 고인을 애도했다."], "빈소": ["병원 장례식장에 빈소가 마련됐다.", "빈소를 지키며 밤을 새웠다.", "빈소에 조화가 가득했다."], "묵념": ["고인을 위해 잠시 묵념을 올렸다.", "다 함께 묵념을 하며 애도했다.", "묵념 후 헌화가 이어졌다."], "고인": ["고인의 명복을 빌었다.", "고인은 생전에 인자한 분이었다.", "고인을 기리는 자리가 마련됐다."], "매장": ["고인을 선산에 매장했다.", "요즘은 매장보다 화장을 많이 한다.", "매장할 자리를 미리 마련했다."], "화장": ["고인의 뜻에 따라 화장을 했다.", "화장 후 유골을 모셨다.", "화장이 점점 보편화되고 있다."], "장묘": ["장묘 문화가 많이 바뀌었다.", "친환경 장묘 방식이 늘고 있다.", "장묘 절차를 미리 알아보았다."], "수목장": ["그는 수목장을 원한다고 했다.", "수목장으로 자연으로 돌아갔다.", "수목장이 친환경적이라 인기다."], "기리다": ["해마다 그의 뜻을 기리고 있다.", "공을 기리는 비석을 세웠다.", "고인을 기리는 행사가 열렸다."], "애통하다": ["이른 죽음에 모두가 애통해했다.", "애통한 마음으로 조사를 읽었다.", "유족의 애통한 울음이 이어졌다."], "종말": ["모든 생명은 언젠가 종말을 맞는다.", "한 시대의 종말을 지켜보았다.", "전쟁의 종말을 간절히 바랐다."], "심다": ["묘 곁에 나무를 한 그루 심었다.", "봄이 되어 꽃을 심고 가꿨다.", "기념으로 나무를 심기로 했다."], "간병하다": ["오랫동안 아버지를 간병했다.", "간병하느라 잠을 제대로 못 잤다.", "가족이 번갈아 환자를 간병하고 있다."], "비웃음": ["실패했다고 비웃음을 사지는 않았다.", "남의 비웃음에도 굴하지 않았다.", "비웃음을 견디며 끝까지 해냈다."], "뇌물": ["그는 뇌물을 받은 혐의로 조사받았다.", "뇌물을 거절하고 원칙을 지켰다.", "뇌물이 오간 정황이 드러났다."], "성사시키다": ["어렵게 계약을 성사시키고 안도했다.", "협상을 성사시키는 데 큰 역할을 했다.", "거래를 성사시키기 위해 애썼다."], "의가 상하다": ["사소한 오해로 친구와 의가 상하고 말았다.", "돈 문제로 형제간에 의가 상했다.", "의가 상하지 않게 조심히 말했다."], "낙제하다": ["한 과목에서 낙제하고 재시험을 봤다.", "낙제하지 않으려고 밤새 공부했다.", "낙제한 뒤 마음을 다잡았다."], "거리끼다": ["양심에 거리끼는 일은 하지 않았다.", "남의 눈치를 거리끼지 않고 도왔다.", "조금도 거리끼는 기색이 없었다."], "꾸리다": ["혼자 힘으로 살림을 꾸리고 아이를 키웠다.", "적은 돈으로 알뜰히 살림을 꾸리는 솜씨가 좋다.", "짐을 꾸리고 길을 나섰다."], "수석": ["그는 시험에서 수석을 차지했다.", "수석으로 졸업해 주목을 받았다.", "수석 자리를 놓치지 않으려 애썼다."], "마다하다": ["궂은일도 마다하지 않고 나섰다.", "도움을 마다하고 혼자 해냈다.", "좋은 제안을 굳이 마다했다."], "의뢰인": ["변호사는 의뢰인의 이야기를 들었다.", "의뢰인의 이익을 최우선으로 삼았다.", "의뢰인과 상담 일정을 잡았다."], "전전하다": ["일자리를 찾아 여러 도시를 전전했다.", "셋방을 전전하며 힘겹게 살았다.", "여기저기 전전하다 겨우 자리를 잡았다."], "사법연수원": ["그는 사법연수원을 우수하게 마쳤다.", "사법연수원에서 실무를 익혔다.", "사법연수원 동기들과 인연을 이어 갔다."], "야학": ["낮에 일하고 밤에는 야학에 다녔다.", "야학에서 뒤늦게 글을 배웠다.", "야학 선생님의 도움이 컸다."], "파란만장하다": ["그는 파란만장한 삶을 살았다.", "파란만장했던 지난날을 회고했다.", "이야기는 파란만장하게 펼쳐졌다."], "낙방하다": ["여러 번 낙방하고도 포기하지 않았다.", "시험에 낙방하여 크게 낙담했다.", "낙방한 뒤 마음을 다잡고 다시 도전했다."], "여의다": ["그는 어려서 부모를 여의었다.", "일찍 아버지를 여의고 고생했다.", "사랑하는 이를 여의고 오래 슬퍼했다."], "고달프다": ["타향살이가 몹시 고달프고 외로웠다.", "하루하루가 참 고달프다.", "몸은 고달프지만 마음은 뿌듯했다."], "굴곡이 있다": ["그의 인생에는 굴곡이 있었다.", "굴곡이 있었지만 잘 이겨 냈다.", "누구의 삶에나 굴곡이 있는 법이다."], "사법 시험": ["그는 사법 시험을 준비하며 야학을 다녔다.", "사법 시험에 합격해 법조인이 되었다.", "사법 시험은 매우 어렵기로 유명했다."], "펄펄": ["주전자의 물이 펄펄 끓었다.", "아이가 열이 펄펄 나서 병원에 갔다.", "함박눈이 펄펄 내렸다."], "열망하다": ["그는 법조인이 되기를 열망했다.", "자유를 열망하는 사람들이 모였다.", "성공을 열망하며 밤낮으로 노력했다."], "글로벌": ["글로벌 기업으로 성장하는 것이 목표다.", "글로벌 시장을 겨냥한 제품이다.", "글로벌 인재를 키우는 교육이 필요하다."], "라운지": ["공항 라운지에서 비행기를 기다렸다.", "호텔 라운지에서 차를 마셨다.", "라운지에서 편히 쉬며 대기했다."], "응하다": ["그는 인터뷰 요청에 흔쾌히 응했다.", "면담 제안에 기꺼이 응하기로 했다.", "도움 요청에 선뜻 응해 주었다."], "전업": ["그는 뒤늦게 법조인으로 전업했다.", "안정된 직장을 떠나 전업을 결심했다.", "전업 후 새로운 분야에서 자리 잡았다."], "모색하다": ["해결책을 모색하기 위해 머리를 맞댔다.", "새로운 길을 모색하는 중이다.", "협력 방안을 함께 모색했다."], "눈에 흙이 들어가다": ["내 눈에 흙이 들어가기 전에는 안 된다.", "눈에 흙이 들어가도 그 약속은 못 잊는다.", "눈에 흙이 들어가는 날까지 지키겠다고 했다."], "목숨을 끊다": ["전쟁은 수많은 사람의 목숨을 끊었다.", "사고가 끝내 그의 목숨을 끊고 말았다.", "병마가 젊은 목숨을 끊는 일이 안타깝다."], "숨이 멎다": ["그는 조용히 숨이 멎고 눈을 감았다.", "놀라운 광경에 숨이 멎는 듯했다.", "숨이 멎기 직전까지 가족을 걱정했다."], "최후를 맞다": ["그는 고향에서 조용히 최후를 맞았다.", "영웅은 전장에서 최후를 맞았다.", "편안하게 최후를 맞기를 바랐다."], "한 줌의 재가 되다": ["결국 그는 한 줌의 재가 되어 돌아왔다.", "화려했던 삶도 한 줌의 재가 되었다.", "한 줌의 재가 되어 자연으로 돌아갔다."], "대기만성": ["그는 대기만성으로 늦게 빛을 보았다.", "대기만성이라더니 마흔에 성공했다.", "조급해 말라, 대기만성일 수도 있다."], "전화위복": ["실패가 전화위복이 되어 더 잘됐다.", "위기를 전화위복의 기회로 삼았다.", "전화위복이라고 오히려 더 성장했다."], "파란만장": ["그의 일생은 파란만장 그 자체였다.", "파란만장의 세월을 담담히 회고했다.", "소설은 파란만장의 이야기를 그렸다."], "고진감래": ["고진감래라더니 마침내 결실을 보았다.", "고생 끝에 고진감래를 맛보았다.", "포기하지 않으면 고진감래가 온다."], "백년해로": ["두 사람은 백년해로를 약속했다.", "백년해로하며 행복하게 살기를 빌었다.", "노부부는 백년해로의 본보기였다."], "자수성가": ["그는 맨손으로 자수성가한 사업가다.", "자수성가하여 큰 회사를 일구었다.", "자수성가의 과정은 결코 쉽지 않았다."]};
+const FILL_RAW=[{"w": "냉랭하다", "p": "(형용사)", "cat": "adj", "m": "хүйтэн хөндий, дулаангүй (харьцаа)", "k": "태도가 정답지 않고 매우 차갑다", "s": "그는 냉랭한 말투로 대답했다.", "n": 1, "d": ["부정하다", "애통하다", "파란만장하다"]}, {"w": "냉랭하다", "p": "(형용사)", "cat": "adj", "m": "хүйтэн хөндий, дулаангүй (харьцаа)", "k": "태도가 정답지 않고 매우 차갑다", "s": "분위기가 냉랭하게 가라앉았다.", "n": 2, "d": ["부정하다", "애통하다", "파란만장하다"]}, {"w": "냉랭하다", "p": "(형용사)", "cat": "adj", "m": "хүйтэн хөндий, дулаангүй (харьцаа)", "k": "태도가 정답지 않고 매우 차갑다", "s": "냉랭한 반응에 마음이 상했다.", "n": 3, "d": ["부정하다", "애통하다", "파란만장하다"]}, {"w": "훈계조", "p": "(명사)", "cat": "noun", "m": "сургамжилсан, зэмлэсэн өнгө аяс", "k": "가르치고 타이르는 듯한 말투", "s": "훈계조로 말해서 듣기 거북했다.", "n": 1, "d": ["엄살", "흉", "산모"]}, {"w": "훈계조", "p": "(명사)", "cat": "noun", "m": "сургамжилсан, зэмлэсэн өнгө аяс", "k": "가르치고 타이르는 듯한 말투", "s": "그의 훈계조가 잔소리처럼 들렸다.", "n": 2, "d": ["엄살", "흉", "산모"]}, {"w": "훈계조", "p": "(명사)", "cat": "noun", "m": "сургамжилсан, зэмлэсэн өнгө аяс", "k": "가르치고 타이르는 듯한 말투", "s": "훈계조 말투를 조금 누그러뜨렸다.", "n": 3, "d": ["엄살", "흉", "산모"]}, {"w": "으스대다", "p": "(동사)", "cat": "verb", "m": "онгирох, сайрхах, бардамнах", "k": "잘난 체하며 뽐내다", "s": "상을 받고 으스대고 다녔다.", "n": 1, "d": ["기리다", "심다", "간병하다"]}, {"w": "으스대다", "p": "(동사)", "cat": "verb", "m": "онгирох, сайрхах, бардамнах", "k": "잘난 체하며 뽐내다", "s": "조금 안다고 으스대는 모습이 얄미웠다.", "n": 2, "d": ["기리다", "심다", "간병하다"]}, {"w": "으스대다", "p": "(동사)", "cat": "verb", "m": "онгирох, сайрхах, бардамнах", "k": "잘난 체하며 뽐내다", "s": "그는 실력을 으스대며 자랑했다.", "n": 3, "d": ["기리다", "심다", "간병하다"]}, {"w": "중병", "p": "(명사)", "cat": "noun", "m": "хүнд өвчин, ноцтой өвчин", "k": "목숨이 위태로울 만큼 크게 앓는 병", "s": "그는 중병에 걸려 오래 앓았다.", "n": 1, "d": ["산모", "배냇저고리", "부기"]}, {"w": "중병", "p": "(명사)", "cat": "noun", "m": "хүнд өвчин, ноцтой өвчин", "k": "목숨이 위태로울 만큼 크게 앓는 병", "s": "중병을 이겨 내고 건강을 되찾았다.", "n": 2, "d": ["산모", "배냇저고리", "부기"]}, {"w": "중병", "p": "(명사)", "cat": "noun", "m": "хүнд өвчин, ноцтой өвчин", "k": "목숨이 위태로울 만큼 크게 앓는 병", "s": "중병으로 자리에 눕고 말았다.", "n": 3, "d": ["산모", "배냇저고리", "부기"]}, {"w": "엄살", "p": "(명사)", "cat": "noun", "m": "өвдсөн/зовсон дүр эсгэх, хэтрүүлэх", "k": "아프거나 힘든 것을 일부러 부풀려 나타냄", "s": "조금 아픈데도 엄살을 부린다.", "n": 1, "d": ["배냇저고리", "부기", "겹"]}, {"w": "엄살", "p": "(명사)", "cat": "noun", "m": "өвдсөн/зовсон дүр эсгэх, хэтрүүлэх", "k": "아프거나 힘든 것을 일부러 부풀려 나타냄", "s": "엄살이 심해 정말 아픈지 알기 어렵다.", "n": 2, "d": ["배냇저고리", "부기", "겹"]}, {"w": "엄살", "p": "(명사)", "cat": "noun", "m": "өвдсөн/зовсон дүр эсгэх, хэтрүүлэх", "k": "아프거나 힘든 것을 일부러 부풀려 나타냄", "s": "엄살 좀 그만 부리고 힘내자.", "n": 3, "d": ["배냇저고리", "부기", "겹"]}, {"w": "헐레벌떡", "p": "(부사)", "cat": "adv", "m": "амьсгаа даран, яаран сандран", "k": "숨을 몰아쉬며 매우 급하게 서두르는 모양", "s": "지각할까 봐 헐레벌떡 뛰어왔다.", "n": 1, "d": ["중병", "엄살", "어질러지다"]}, {"w": "헐레벌떡", "p": "(부사)", "cat": "adv", "m": "амьсгаа даран, яаран сандран", "k": "숨을 몰아쉬며 매우 급하게 서두르는 모양", "s": "헐레벌떡 도착해 숨을 골랐다.", "n": 2, "d": ["중병", "엄살", "어질러지다"]}, {"w": "헐레벌떡", "p": "(부사)", "cat": "adv", "m": "амьсгаа даран, яаран сандран", "k": "숨을 몰아쉬며 매우 급하게 서두르는 모양", "s": "소식을 듣고 헐레벌떡 달려갔다.", "n": 3, "d": ["중병", "엄살", "어질러지다"]}, {"w": "허둥지둥", "p": "(부사)", "cat": "adv", "m": "сандран балмагдан, яаран сандран", "k": "정신을 못 차리고 매우 급하게 서두르는 모양", "s": "늦잠을 자서 허둥지둥 준비했다.", "n": 1, "d": ["엄살", "어질러지다", "흉"]}, {"w": "허둥지둥", "p": "(부사)", "cat": "adv", "m": "сандран балмагдан, яаран сандран", "k": "정신을 못 차리고 매우 급하게 서두르는 모양", "s": "허둥지둥 나오다 물건을 두고 왔다.", "n": 2, "d": ["엄살", "어질러지다", "흉"]}, {"w": "허둥지둥", "p": "(부사)", "cat": "adv", "m": "сандран балмагдан, яаран сандран", "k": "정신을 못 차리고 매우 급하게 서두르는 모양", "s": "갑작스러운 일에 허둥지둥했다.", "n": 3, "d": ["엄살", "어질러지다", "흉"]}, {"w": "어질러지다", "p": "(동사)", "cat": "verb", "m": "эмх замбараагаа алдах, тарай бутрай болох", "k": "물건이 여기저기 흩어져 어수선해지다", "s": "방이 온통 어질러지고 말았다.", "n": 1, "d": ["낙제하다", "거리끼다", "꾸리다"]}, {"w": "어질러지다", "p": "(동사)", "cat": "verb", "m": "эмх замбараагаа алдах, тарай бутрай болох", "k": "물건이 여기저기 흩어져 어수선해지다", "s": "아이들이 놀고 나면 거실이 어질러지곤 한다.", "n": 2, "d": ["낙제하다", "거리끼다", "꾸리다"]}, {"w": "어질러지다", "p": "(동사)", "cat": "verb", "m": "эмх замбараагаа алдах, тарай бутрай болох", "k": "물건이 여기저기 흩어져 어수선해지다", "s": "순식간에 책상이 어질러지는 일이 잦다.", "n": 3, "d": ["낙제하다", "거리끼다", "꾸리다"]}, {"w": "흉", "p": "(명사)", "cat": "noun", "m": "согог, дутагдал; сорви; муу зан", "k": "남에게 비웃음을 살 만한 점이나 흠", "s": "남의 흉을 보는 것은 좋지 않다.", "n": 1, "d": ["관혼상제", "상갓집", "태아"]}, {"w": "흉", "p": "(명사)", "cat": "noun", "m": "согог, дутагдал; сорви; муу зан", "k": "남에게 비웃음을 살 만한 점이나 흠", "s": "작은 흉도 감싸 주는 사이였다.", "n": 2, "d": ["관혼상제", "상갓집", "태아"]}, {"w": "흉", "p": "(명사)", "cat": "noun", "m": "согог, дутагдал; сорви; муу зан", "k": "남에게 비웃음을 살 만한 점이나 흠", "s": "넘어져서 무릎에 흉이 남았다.", "n": 3, "d": ["관혼상제", "상갓집", "태아"]}, {"w": "삼가다", "p": "(동사)", "cat": "verb", "m": "болгоомжлох, цээрлэх, хойш тавих", "k": "말이나 행동을 조심하고 절제하다", "s": "장례식장에서는 말을 삼가는 것이 예의다.", "n": 1, "d": ["꾸리다", "마다하다", "전전하다"]}, {"w": "삼가다", "p": "(동사)", "cat": "verb", "m": "болгоомжлох, цээрлэх, хойш тавих", "k": "말이나 행동을 조심하고 절제하다", "s": "건강을 위해 술을 삼가고 있다.", "n": 2, "d": ["꾸리다", "마다하다", "전전하다"]}, {"w": "삼가다", "p": "(동사)", "cat": "verb", "m": "болгоомжлох, цээрлэх, хойш тавих", "k": "말이나 행동을 조심하고 절제하다", "s": "경솔한 행동을 삼가야 한다.", "n": 3, "d": ["꾸리다", "마다하다", "전전하다"]}, {"w": "산모", "p": "(명사)", "cat": "noun", "m": "төрсөн эх, амаржсан эх", "k": "아기를 갓 낳은 어머니", "s": "산모와 아기 모두 건강하다.", "n": 1, "d": ["태아", "삼칠일", "숯"]}, {"w": "산모", "p": "(명사)", "cat": "noun", "m": "төрсөн эх, амаржсан эх", "k": "아기를 갓 낳은 어머니", "s": "산모는 충분히 쉬어야 한다.", "n": 2, "d": ["태아", "삼칠일", "숯"]}, {"w": "산모", "p": "(명사)", "cat": "noun", "m": "төрсөн эх, амаржсан эх", "k": "아기를 갓 낳은 어머니", "s": "산모에게 미역국을 끓여 주었다.", "n": 3, "d": ["태아", "삼칠일", "숯"]}, {"w": "배냇저고리", "p": "(명사)", "cat": "noun", "m": "нярай хүүхдийн анхны хувцас", "k": "갓난아이에게 처음 입히는 옷", "s": "배냇저고리를 정성껏 지었다.", "n": 1, "d": ["삼칠일", "숯", "영정"]}, {"w": "배냇저고리", "p": "(명사)", "cat": "noun", "m": "нярай хүүхдийн анхны хувцас", "k": "갓난아이에게 처음 입히는 옷", "s": "아기에게 하얀 배냇저고리를 입혔다.", "n": 2, "d": ["삼칠일", "숯", "영정"]}, {"w": "배냇저고리", "p": "(명사)", "cat": "noun", "m": "нярай хүүхдийн анхны хувцас", "k": "갓난아이에게 처음 입히는 옷", "s": "배냇저고리를 기념으로 보관했다.", "n": 3, "d": ["삼칠일", "숯", "영정"]}, {"w": "부기", "p": "(명사)", "cat": "noun", "m": "хаван, хавагнал", "k": "살가죽이 부어오른 상태", "s": "출산 후 부기가 좀처럼 빠지지 않았다.", "n": 1, "d": ["숯", "영정", "조문객"]}, {"w": "부기", "p": "(명사)", "cat": "noun", "m": "хаван, хавагнал", "k": "살가죽이 부어오른 상태", "s": "얼굴의 부기가 서서히 가라앉았다.", "n": 2, "d": ["숯", "영정", "조문객"]}, {"w": "부기", "p": "(명사)", "cat": "noun", "m": "хаван, хавагнал", "k": "살가죽이 부어오른 상태", "s": "부기를 빼려고 찜질을 했다.", "n": 3, "d": ["숯", "영정", "조문객"]}, {"w": "겹", "p": "(명사)", "cat": "noun", "m": "давхарга, давхар (нугалаа)", "k": "여러 층으로 포개진 것을 세는 단위나 그 층", "s": "이불을 겹으로 덮어 따뜻했다.", "n": 1, "d": ["영정", "조문객", "빈소"]}, {"w": "겹", "p": "(명사)", "cat": "noun", "m": "давхарга, давхар (нугалаа)", "k": "여러 층으로 포개진 것을 세는 단위나 그 층", "s": "종이를 여러 겹으로 접었다.", "n": 2, "d": ["영정", "조문객", "빈소"]}, {"w": "겹", "p": "(명사)", "cat": "noun", "m": "давхарга, давхар (нугалаа)", "k": "여러 층으로 포개진 것을 세는 단위나 그 층", "s": "옷을 겹겹이 껴입었다.", "n": 3, "d": ["영정", "조문객", "빈소"]}, {"w": "금줄", "p": "(명사)", "cat": "noun", "m": "хүүхэд төрсний дараа хаалганд татдаг ариун олс (муугаас хамгаалах)", "k": "아기를 낳은 뒤 부정을 막으려고 대문에 걸던 줄", "s": "대문에 금줄을 쳐 두었다.", "n": 1, "d": ["조문객", "빈소", "묵념"]}, {"w": "금줄", "p": "(명사)", "cat": "noun", "m": "хүүхэд төрсний дараа хаалганд татдаг ариун олс (муугаас хамгаалах)", "k": "아기를 낳은 뒤 부정을 막으려고 대문에 걸던 줄", "s": "금줄을 보고 아기가 태어난 줄 알았다.", "n": 2, "d": ["조문객", "빈소", "묵념"]}, {"w": "금줄", "p": "(명사)", "cat": "noun", "m": "хүүхэд төрсний дараа хаалганд татдаг ариун олс (муугаас хамгаалах)", "k": "아기를 낳은 뒤 부정을 막으려고 대문에 걸던 줄", "s": "옛날에는 금줄로 외부인을 막았다.", "n": 3, "d": ["조문객", "빈소", "묵념"]}, {"w": "부정하다", "p": "(형용사)", "cat": "adj", "m": "бузартсан, цэвэр биш, ариун бус", "k": "깨끗하지 못하고 더럽다", "s": "상중에는 부정한 것을 멀리했다.", "n": 1, "d": ["고달프다", "냉랭하다", "애통하다"]}, {"w": "부정하다", "p": "(형용사)", "cat": "adj", "m": "бузартсан, цэвэр биш, ариун бус", "k": "깨끗하지 못하고 더럽다", "s": "부정한 곳에 들지 않으려 조심했다.", "n": 2, "d": ["고달프다", "냉랭하다", "애통하다"]}, {"w": "부정하다", "p": "(형용사)", "cat": "adj", "m": "бузартсан, цэвэр биш, ариун бус", "k": "깨끗하지 못하고 더럽다", "s": "제사 전에는 부정하지 않게 몸을 씻었다.", "n": 3, "d": ["고달프다", "냉랭하다", "애통하다"]}, {"w": "관혼상제", "p": "(사자성어)", "cat": "noun", "m": "насанд хүрэх/хурим/оршуулга/тахилгын дөрвөн ёслол", "k": "관례·혼례·상례·제례의 네 가지 예식", "s": "관혼상제는 우리의 중요한 전통이다.", "n": 1, "d": ["묵념", "고인", "매장"]}, {"w": "관혼상제", "p": "(사자성어)", "cat": "noun", "m": "насанд хүрэх/хурим/оршуулга/тахилгын дөрвөн ёслол", "k": "관례·혼례·상례·제례의 네 가지 예식", "s": "관혼상제 예법을 배웠다.", "n": 2, "d": ["묵념", "고인", "매장"]}, {"w": "관혼상제", "p": "(사자성어)", "cat": "noun", "m": "насанд хүрэх/хурим/оршуулга/тахилгын дөрвөн ёслол", "k": "관례·혼례·상례·제례의 네 가지 예식", "s": "관혼상제에 따른 절차가 까다롭다.", "n": 3, "d": ["묵념", "고인", "매장"]}, {"w": "상갓집", "p": "(명사)", "cat": "noun", "m": "гашуудалтай айл, оршуулга хийж буй айл", "k": "초상을 치르는 집", "s": "상갓집에 문상을 다녀왔다.", "n": 1, "d": ["고인", "매장", "화장"]}, {"w": "상갓집", "p": "(명사)", "cat": "noun", "m": "гашуудалтай айл, оршуулга хийж буй айл", "k": "초상을 치르는 집", "s": "상갓집 분위기는 무겁고 조용했다.", "n": 2, "d": ["고인", "매장", "화장"]}, {"w": "상갓집", "p": "(명사)", "cat": "noun", "m": "гашуудалтай айл, оршуулга хийж буй айл", "k": "초상을 치르는 집", "s": "이웃이 상갓집 일을 도왔다.", "n": 3, "d": ["고인", "매장", "화장"]}, {"w": "태아", "p": "(명사)", "cat": "noun", "m": "ураг, умайд буй хүүхэд", "k": "어머니 배 속에 있는 아기", "s": "태아의 심장 소리를 들었다.", "n": 1, "d": ["매장", "화장", "장묘"]}, {"w": "태아", "p": "(명사)", "cat": "noun", "m": "ураг, умайд буй хүүхэд", "k": "어머니 배 속에 있는 아기", "s": "태아가 건강하게 자라고 있다.", "n": 2, "d": ["매장", "화장", "장묘"]}, {"w": "태아", "p": "(명사)", "cat": "noun", "m": "ураг, умайд буй хүүхэд", "k": "어머니 배 속에 있는 아기", "s": "임신부는 태아를 위해 조심한다.", "n": 3, "d": ["매장", "화장", "장묘"]}, {"w": "삼칠일", "p": "(명사)", "cat": "noun", "m": "хүүхэд төрснөөс хойш 21 дэх өдөр", "k": "아기가 태어난 지 스무하루째 되는 날", "s": "삼칠일이 지나 금줄을 내렸다.", "n": 1, "d": ["화장", "장묘", "수목장"]}, {"w": "삼칠일", "p": "(명사)", "cat": "noun", "m": "хүүхэд төрснөөс хойш 21 дэх өдөр", "k": "아기가 태어난 지 스무하루째 되는 날", "s": "삼칠일까지는 외부인을 들이지 않았다.", "n": 2, "d": ["화장", "장묘", "수목장"]}, {"w": "삼칠일", "p": "(명사)", "cat": "noun", "m": "хүүхэд төрснөөс хойш 21 дэх өдөр", "k": "아기가 태어난 지 스무하루째 되는 날", "s": "삼칠일을 맞아 조촐히 상을 차렸다.", "n": 3, "d": ["화장", "장묘", "수목장"]}, {"w": "숯", "p": "(명사)", "cat": "noun", "m": "нүүрс (модны), түлш", "k": "나무를 태워 만든 검은 연료", "s": "금줄에 숯을 끼워 걸었다.", "n": 1, "d": ["장묘", "수목장", "종말"]}, {"w": "숯", "p": "(명사)", "cat": "noun", "m": "нүүрс (модны), түлш", "k": "나무를 태워 만든 검은 연료", "s": "숯으로 고기를 구웠다.", "n": 2, "d": ["장묘", "수목장", "종말"]}, {"w": "숯", "p": "(명사)", "cat": "noun", "m": "нүүрс (модны), түлш", "k": "나무를 태워 만든 검은 연료", "s": "숯은 냄새를 없애는 데도 쓰인다.", "n": 3, "d": ["장묘", "수목장", "종말"]}, {"w": "영정", "p": "(명사)", "cat": "noun", "m": "талийгаачийн хөрөг зураг (оршуулга/тахилгад)", "k": "제사나 장례 때 모시는 고인의 사진이나 그림", "s": "영정 앞에 국화를 놓았다.", "n": 1, "d": ["수목장", "종말", "비웃음"]}, {"w": "영정", "p": "(명사)", "cat": "noun", "m": "талийгаачийн хөрөг зураг (оршуулга/тахилгад)", "k": "제사나 장례 때 모시는 고인의 사진이나 그림", "s": "영정 속 고인이 온화하게 웃고 있었다.", "n": 2, "d": ["수목장", "종말", "비웃음"]}, {"w": "영정", "p": "(명사)", "cat": "noun", "m": "талийгаачийн хөрөг зураг (оршуулга/тахилгад)", "k": "제사나 장례 때 모시는 고인의 사진이나 그림", "s": "영정을 모시고 장례를 치렀다.", "n": 3, "d": ["수목장", "종말", "비웃음"]}, {"w": "조문객", "p": "(명사)", "cat": "noun", "m": "эмгэнэл илэрхийлэхээр ирсэн зочин", "k": "죽은 사람을 애도하러 온 손님", "s": "조문객이 끊이지 않고 찾아왔다.", "n": 1, "d": ["종말", "비웃음", "뇌물"]}, {"w": "조문객", "p": "(명사)", "cat": "noun", "m": "эмгэнэл илэрхийлэхээр ирсэн зочин", "k": "죽은 사람을 애도하러 온 손님", "s": "조문객을 정중히 맞이했다.", "n": 2, "d": ["종말", "비웃음", "뇌물"]}, {"w": "조문객", "p": "(명사)", "cat": "noun", "m": "эмгэнэл илэрхийлэхээр ирсэн зочин", "k": "죽은 사람을 애도하러 온 손님", "s": "조문객들이 고인을 애도했다.", "n": 3, "d": ["종말", "비웃음", "뇌물"]}, {"w": "빈소", "p": "(명사)", "cat": "noun", "m": "чандар/шарилын өрөө, гашуудлын танхим", "k": "상을 치르는 동안 관과 위패를 모셔 두는 곳", "s": "병원 장례식장에 빈소가 마련됐다.", "n": 1, "d": ["비웃음", "뇌물", "수석"]}, {"w": "빈소", "p": "(명사)", "cat": "noun", "m": "чандар/шарилын өрөө, гашуудлын танхим", "k": "상을 치르는 동안 관과 위패를 모셔 두는 곳", "s": "빈소를 지키며 밤을 새웠다.", "n": 2, "d": ["비웃음", "뇌물", "수석"]}, {"w": "빈소", "p": "(명사)", "cat": "noun", "m": "чандар/шарилын өрөө, гашуудлын танхим", "k": "상을 치르는 동안 관과 위패를 모셔 두는 곳", "s": "빈소에 조화가 가득했다.", "n": 3, "d": ["비웃음", "뇌물", "수석"]}, {"w": "묵념", "p": "(명사)", "cat": "noun", "m": "чимээгүй дурсан хүндэтгэл (толгой бөхийлгөх)", "k": "말없이 고개를 숙여 고인을 생각함", "s": "고인을 위해 잠시 묵념을 올렸다.", "n": 1, "d": ["뇌물", "수석", "의뢰인"]}, {"w": "묵념", "p": "(명사)", "cat": "noun", "m": "чимээгүй дурсан хүндэтгэл (толгой бөхийлгөх)", "k": "말없이 고개를 숙여 고인을 생각함", "s": "다 함께 묵념을 하며 애도했다.", "n": 2, "d": ["뇌물", "수석", "의뢰인"]}, {"w": "묵념", "p": "(명사)", "cat": "noun", "m": "чимээгүй дурсан хүндэтгэл (толгой бөхийлгөх)", "k": "말없이 고개를 숙여 고인을 생각함", "s": "묵념 후 헌화가 이어졌다.", "n": 3, "d": ["뇌물", "수석", "의뢰인"]}, {"w": "고인", "p": "(명사)", "cat": "noun", "m": "талийгаач, нас барсан хүн", "k": "죽은 사람", "s": "고인의 명복을 빌었다.", "n": 1, "d": ["수석", "의뢰인", "사법연수원"]}, {"w": "고인", "p": "(명사)", "cat": "noun", "m": "талийгаач, нас барсан хүн", "k": "죽은 사람", "s": "고인은 생전에 인자한 분이었다.", "n": 2, "d": ["수석", "의뢰인", "사법연수원"]}, {"w": "고인", "p": "(명사)", "cat": "noun", "m": "талийгаач, нас барсан хүн", "k": "죽은 사람", "s": "고인을 기리는 자리가 마련됐다.", "n": 3, "d": ["수석", "의뢰인", "사법연수원"]}, {"w": "매장", "p": "(명사)", "cat": "noun", "m": "газарт булах оршуулга", "k": "시신을 땅에 묻어 장사 지냄", "s": "고인을 선산에 매장했다.", "n": 1, "d": ["의뢰인", "사법연수원", "야학"]}, {"w": "매장", "p": "(명사)", "cat": "noun", "m": "газарт булах оршуулга", "k": "시신을 땅에 묻어 장사 지냄", "s": "요즘은 매장보다 화장을 많이 한다.", "n": 2, "d": ["의뢰인", "사법연수원", "야학"]}, {"w": "매장", "p": "(명사)", "cat": "noun", "m": "газарт булах оршуулга", "k": "시신을 땅에 묻어 장사 지냄", "s": "매장할 자리를 미리 마련했다.", "n": 3, "d": ["의뢰인", "사법연수원", "야학"]}, {"w": "화장", "p": "(명사)", "cat": "noun", "m": "чандарлах оршуулга", "k": "시신을 불에 태워 장사 지냄", "s": "고인의 뜻에 따라 화장을 했다.", "n": 1, "d": ["사법연수원", "야학", "사법 시험"]}, {"w": "화장", "p": "(명사)", "cat": "noun", "m": "чандарлах оршуулга", "k": "시신을 불에 태워 장사 지냄", "s": "화장 후 유골을 모셨다.", "n": 2, "d": ["사법연수원", "야학", "사법 시험"]}, {"w": "화장", "p": "(명사)", "cat": "noun", "m": "чандарлах оршуулга", "k": "시신을 불에 태워 장사 지냄", "s": "화장이 점점 보편화되고 있다.", "n": 3, "d": ["사법연수원", "야학", "사법 시험"]}, {"w": "장묘", "p": "(명사)", "cat": "noun", "m": "оршуулга ба булш зохион байгуулах", "k": "장사를 지내고 무덤을 마련하는 일", "s": "장묘 문화가 많이 바뀌었다.", "n": 1, "d": ["야학", "사법 시험", "글로벌"]}, {"w": "장묘", "p": "(명사)", "cat": "noun", "m": "оршуулга ба булш зохион байгуулах", "k": "장사를 지내고 무덤을 마련하는 일", "s": "친환경 장묘 방식이 늘고 있다.", "n": 2, "d": ["야학", "사법 시험", "글로벌"]}, {"w": "장묘", "p": "(명사)", "cat": "noun", "m": "оршуулга ба булш зохион байгуулах", "k": "장사를 지내고 무덤을 마련하는 일", "s": "장묘 절차를 미리 알아보았다.", "n": 3, "d": ["야학", "사법 시험", "글로벌"]}, {"w": "수목장", "p": "(명사)", "cat": "noun", "m": "модны дор чандар булах байгальлаг оршуулга", "k": "유골을 나무 밑에 묻는 자연 장례", "s": "그는 수목장을 원한다고 했다.", "n": 1, "d": ["사법 시험", "글로벌", "라운지"]}, {"w": "수목장", "p": "(명사)", "cat": "noun", "m": "модны дор чандар булах байгальлаг оршуулга", "k": "유골을 나무 밑에 묻는 자연 장례", "s": "수목장으로 자연으로 돌아갔다.", "n": 2, "d": ["사법 시험", "글로벌", "라운지"]}, {"w": "수목장", "p": "(명사)", "cat": "noun", "m": "модны дор чандар булах байгальлаг оршуулга", "k": "유골을 나무 밑에 묻는 자연 장례", "s": "수목장이 친환경적이라 인기다.", "n": 3, "d": ["사법 시험", "글로벌", "라운지"]}, {"w": "기리다", "p": "(동사)", "cat": "verb", "m": "дурсан хүндлэх, магтан дурсах", "k": "훌륭한 사람이나 일을 칭송하며 기억하다", "s": "해마다 그의 뜻을 기리고 있다.", "n": 1, "d": ["낙제하다", "거리끼다", "꾸리다"]}, {"w": "기리다", "p": "(동사)", "cat": "verb", "m": "дурсан хүндлэх, магтан дурсах", "k": "훌륭한 사람이나 일을 칭송하며 기억하다", "s": "공을 기리는 비석을 세웠다.", "n": 2, "d": ["낙제하다", "거리끼다", "꾸리다"]}, {"w": "기리다", "p": "(동사)", "cat": "verb", "m": "дурсан хүндлэх, магтан дурсах", "k": "훌륭한 사람이나 일을 칭송하며 기억하다", "s": "고인을 기리는 행사가 열렸다.", "n": 3, "d": ["낙제하다", "거리끼다", "꾸리다"]}, {"w": "애통하다", "p": "(형용사)", "cat": "adj", "m": "гашуудан гунигтай, зүрх шимшрэм", "k": "몹시 슬프고 마음이 아프다", "s": "이른 죽음에 모두가 애통해했다.", "n": 1, "d": ["고달프다", "냉랭하다", "부정하다"]}, {"w": "애통하다", "p": "(형용사)", "cat": "adj", "m": "гашуудан гунигтай, зүрх шимшрэм", "k": "몹시 슬프고 마음이 아프다", "s": "애통한 마음으로 조사를 읽었다.", "n": 2, "d": ["고달프다", "냉랭하다", "부정하다"]}, {"w": "애통하다", "p": "(형용사)", "cat": "adj", "m": "гашуудан гунигтай, зүрх шимшрэм", "k": "몹시 슬프고 마음이 아프다", "s": "유족의 애통한 울음이 이어졌다.", "n": 3, "d": ["고달프다", "냉랭하다", "부정하다"]}, {"w": "종말", "p": "(명사)", "cat": "noun", "m": "төгсгөл, эцсийн үе, сүйрэл", "k": "계속되던 것이 아주 끝이 남", "s": "모든 생명은 언젠가 종말을 맞는다.", "n": 1, "d": ["전업", "대기만성", "전화위복"]}, {"w": "종말", "p": "(명사)", "cat": "noun", "m": "төгсгөл, эцсийн үе, сүйрэл", "k": "계속되던 것이 아주 끝이 남", "s": "한 시대의 종말을 지켜보았다.", "n": 2, "d": ["전업", "대기만성", "전화위복"]}, {"w": "종말", "p": "(명사)", "cat": "noun", "m": "төгсгөл, эцсийн үе, сүйрэл", "k": "계속되던 것이 아주 끝이 남", "s": "전쟁의 종말을 간절히 바랐다.", "n": 3, "d": ["전업", "대기만성", "전화위복"]}, {"w": "심다", "p": "(동사)", "cat": "verb", "m": "тарих, суулгах (мод, үр)", "k": "씨나 모종을 땅에 묻어 자라게 하다", "s": "묘 곁에 나무를 한 그루 심었다.", "n": 1, "d": ["마다하다", "전전하다", "낙방하다"]}, {"w": "심다", "p": "(동사)", "cat": "verb", "m": "тарих, суулгах (мод, үр)", "k": "씨나 모종을 땅에 묻어 자라게 하다", "s": "봄이 되어 꽃을 심고 가꿨다.", "n": 2, "d": ["마다하다", "전전하다", "낙방하다"]}, {"w": "심다", "p": "(동사)", "cat": "verb", "m": "тарих, суулгах (мод, үр)", "k": "씨나 모종을 땅에 묻어 자라게 하다", "s": "기념으로 나무를 심기로 했다.", "n": 3, "d": ["마다하다", "전전하다", "낙방하다"]}, {"w": "간병하다", "p": "(동사)", "cat": "verb", "m": "өвчтэй хүнийг асрах, сувилах", "k": "아픈 사람을 곁에서 보살피다", "s": "오랫동안 아버지를 간병했다.", "n": 1, "d": ["전전하다", "낙방하다", "여의다"]}, {"w": "간병하다", "p": "(동사)", "cat": "verb", "m": "өвчтэй хүнийг асрах, сувилах", "k": "아픈 사람을 곁에서 보살피다", "s": "간병하느라 잠을 제대로 못 잤다.", "n": 2, "d": ["전전하다", "낙방하다", "여의다"]}, {"w": "간병하다", "p": "(동사)", "cat": "verb", "m": "өвчтэй хүнийг асрах, сувилах", "k": "아픈 사람을 곁에서 보살피다", "s": "가족이 번갈아 환자를 간병하고 있다.", "n": 3, "d": ["전전하다", "낙방하다", "여의다"]}, {"w": "비웃음", "p": "(명사)", "cat": "noun", "m": "тохуурхал, элэглэл, доог", "k": "남을 얕보고 흉보듯 웃는 웃음", "s": "실패했다고 비웃음을 사지는 않았다.", "n": 1, "d": ["파란만장", "고진감래", "백년해로"]}, {"w": "비웃음", "p": "(명사)", "cat": "noun", "m": "тохуурхал, элэглэл, доог", "k": "남을 얕보고 흉보듯 웃는 웃음", "s": "남의 비웃음에도 굴하지 않았다.", "n": 2, "d": ["파란만장", "고진감래", "백년해로"]}, {"w": "비웃음", "p": "(명사)", "cat": "noun", "m": "тохуурхал, элэглэл, доог", "k": "남을 얕보고 흉보듯 웃는 웃음", "s": "비웃음을 견디며 끝까지 해냈다.", "n": 3, "d": ["파란만장", "고진감래", "백년해로"]}, {"w": "뇌물", "p": "(명사)", "cat": "noun", "m": "хээл хахууль", "k": "부정한 청탁을 위해 몰래 주는 돈이나 물건", "s": "그는 뇌물을 받은 혐의로 조사받았다.", "n": 1, "d": ["고진감래", "백년해로", "자수성가"]}, {"w": "뇌물", "p": "(명사)", "cat": "noun", "m": "хээл хахууль", "k": "부정한 청탁을 위해 몰래 주는 돈이나 물건", "s": "뇌물을 거절하고 원칙을 지켰다.", "n": 2, "d": ["고진감래", "백년해로", "자수성가"]}, {"w": "뇌물", "p": "(명사)", "cat": "noun", "m": "хээл хахууль", "k": "부정한 청탁을 위해 몰래 주는 돈이나 물건", "s": "뇌물이 오간 정황이 드러났다.", "n": 3, "d": ["고진감래", "백년해로", "자수성가"]}, {"w": "성사시키다", "p": "(동사)", "cat": "verb", "m": "хэрэг явдлыг бүтээх, амжилттай болгох", "k": "어떤 일이 이루어지게 하다", "s": "어렵게 계약을 성사시키고 안도했다.", "n": 1, "d": ["굴곡이 있다", "열망하다", "응하다"]}, {"w": "성사시키다", "p": "(동사)", "cat": "verb", "m": "хэрэг явдлыг бүтээх, амжилттай болгох", "k": "어떤 일이 이루어지게 하다", "s": "협상을 성사시키는 데 큰 역할을 했다.", "n": 2, "d": ["굴곡이 있다", "열망하다", "응하다"]}, {"w": "성사시키다", "p": "(동사)", "cat": "verb", "m": "хэрэг явдлыг бүтээх, амжилттай болгох", "k": "어떤 일이 이루어지게 하다", "s": "거래를 성사시키기 위해 애썼다.", "n": 3, "d": ["굴곡이 있다", "열망하다", "응하다"]}, {"w": "의가 상하다", "p": "(관용구)", "cat": "verb", "m": "эвдрэлцэх, харилцаа муудах", "k": "사이가 나빠지다", "s": "사소한 오해로 친구와 의가 상하고 말았다.", "n": 1, "d": ["열망하다", "응하다", "모색하다"]}, {"w": "의가 상하다", "p": "(관용구)", "cat": "verb", "m": "эвдрэлцэх, харилцаа муудах", "k": "사이가 나빠지다", "s": "돈 문제로 형제간에 의가 상했다.", "n": 2, "d": ["열망하다", "응하다", "모색하다"]}, {"w": "의가 상하다", "p": "(관용구)", "cat": "verb", "m": "эвдрэлцэх, харилцаа муудах", "k": "사이가 나빠지다", "s": "의가 상하지 않게 조심히 말했다.", "n": 3, "d": ["열망하다", "응하다", "모색하다"]}, {"w": "낙제하다", "p": "(동사)", "cat": "verb", "m": "шалгалтад унах, тэнцэхгүй байх", "k": "시험이나 학년을 통과하지 못하다", "s": "한 과목에서 낙제하고 재시험을 봤다.", "n": 1, "d": ["응하다", "모색하다", "눈에 흙이 들어가다"]}, {"w": "낙제하다", "p": "(동사)", "cat": "verb", "m": "шалгалтад унах, тэнцэхгүй байх", "k": "시험이나 학년을 통과하지 못하다", "s": "낙제하지 않으려고 밤새 공부했다.", "n": 2, "d": ["응하다", "모색하다", "눈에 흙이 들어가다"]}, {"w": "낙제하다", "p": "(동사)", "cat": "verb", "m": "шалгалтад унах, тэнцэхгүй байх", "k": "시험이나 학년을 통과하지 못하다", "s": "낙제한 뒤 마음을 다잡았다.", "n": 3, "d": ["응하다", "모색하다", "눈에 흙이 들어가다"]}, {"w": "거리끼다", "p": "(동사)", "cat": "verb", "m": "эргэлзэх, санаа зовних, тээнэгэлзэх", "k": "마음에 걸려 꺼려지다", "s": "양심에 거리끼는 일은 하지 않았다.", "n": 1, "d": ["모색하다", "눈에 흙이 들어가다", "목숨을 끊다"]}, {"w": "거리끼다", "p": "(동사)", "cat": "verb", "m": "эргэлзэх, санаа зовних, тээнэгэлзэх", "k": "마음에 걸려 꺼려지다", "s": "남의 눈치를 거리끼지 않고 도왔다.", "n": 2, "d": ["모색하다", "눈에 흙이 들어가다", "목숨을 끊다"]}, {"w": "거리끼다", "p": "(동사)", "cat": "verb", "m": "эргэлзэх, санаа зовних, тээнэгэлзэх", "k": "마음에 걸려 꺼려지다", "s": "조금도 거리끼는 기색이 없었다.", "n": 3, "d": ["모색하다", "눈에 흙이 들어가다", "목숨을 끊다"]}, {"w": "꾸리다", "p": "(동사)", "cat": "verb", "m": "аж амьдралаа авч явах; ачаа боох", "k": "살림이나 일을 알뜰히 이끌어 가다; 짐을 싸다", "s": "혼자 힘으로 살림을 꾸리고 아이를 키웠다.", "n": 1, "d": ["눈에 흙이 들어가다", "목숨을 끊다", "숨이 멎다"]}, {"w": "꾸리다", "p": "(동사)", "cat": "verb", "m": "аж амьдралаа авч явах; ачаа боох", "k": "살림이나 일을 알뜰히 이끌어 가다; 짐을 싸다", "s": "적은 돈으로 알뜰히 살림을 꾸리는 솜씨가 좋다.", "n": 2, "d": ["눈에 흙이 들어가다", "목숨을 끊다", "숨이 멎다"]}, {"w": "꾸리다", "p": "(동사)", "cat": "verb", "m": "аж амьдралаа авч явах; ачаа боох", "k": "살림이나 일을 알뜰히 이끌어 가다; 짐을 싸다", "s": "짐을 꾸리고 길을 나섰다.", "n": 3, "d": ["눈에 흙이 들어가다", "목숨을 끊다", "숨이 멎다"]}, {"w": "수석", "p": "(명사)", "cat": "noun", "m": "тэргүүн байр, нэгдүгээр байр (шалгалт/албан тушаал)", "k": "성적이나 지위가 첫째임. 또는 그런 사람", "s": "그는 시험에서 수석을 차지했다.", "n": 1, "d": ["흉", "산모", "배냇저고리"]}, {"w": "수석", "p": "(명사)", "cat": "noun", "m": "тэргүүн байр, нэгдүгээр байр (шалгалт/албан тушаал)", "k": "성적이나 지위가 첫째임. 또는 그런 사람", "s": "수석으로 졸업해 주목을 받았다.", "n": 2, "d": ["흉", "산모", "배냇저고리"]}, {"w": "수석", "p": "(명사)", "cat": "noun", "m": "тэргүүн байр, нэгдүгээр байр (шалгалт/албан тушаал)", "k": "성적이나 지위가 첫째임. 또는 그런 사람", "s": "수석 자리를 놓치지 않으려 애썼다.", "n": 3, "d": ["흉", "산모", "배냇저고리"]}, {"w": "마다하다", "p": "(동사)", "cat": "verb", "m": "татгалзах, дургүйцэн зөвшөөрөхгүй", "k": "싫다고 거절하다", "s": "궂은일도 마다하지 않고 나섰다.", "n": 1, "d": ["숨이 멎다", "최후를 맞다", "한 줌의 재가 되다"]}, {"w": "마다하다", "p": "(동사)", "cat": "verb", "m": "татгалзах, дургүйцэн зөвшөөрөхгүй", "k": "싫다고 거절하다", "s": "도움을 마다하고 혼자 해냈다.", "n": 2, "d": ["숨이 멎다", "최후를 맞다", "한 줌의 재가 되다"]}, {"w": "마다하다", "p": "(동사)", "cat": "verb", "m": "татгалзах, дургүйцэн зөвшөөрөхгүй", "k": "싫다고 거절하다", "s": "좋은 제안을 굳이 마다했다.", "n": 3, "d": ["숨이 멎다", "최후를 맞다", "한 줌의 재가 되다"]}, {"w": "의뢰인", "p": "(명사)", "cat": "noun", "m": "үйлчлүүлэгч, даалгагч (өмгөөлөгчид хандсан хүн)", "k": "일을 맡기는 사람. 변호사 등에게 사건을 맡긴 사람", "s": "변호사는 의뢰인의 이야기를 들었다.", "n": 1, "d": ["배냇저고리", "부기", "겹"]}, {"w": "의뢰인", "p": "(명사)", "cat": "noun", "m": "үйлчлүүлэгч, даалгагч (өмгөөлөгчид хандсан хүн)", "k": "일을 맡기는 사람. 변호사 등에게 사건을 맡긴 사람", "s": "의뢰인의 이익을 최우선으로 삼았다.", "n": 2, "d": ["배냇저고리", "부기", "겹"]}, {"w": "의뢰인", "p": "(명사)", "cat": "noun", "m": "үйлчлүүлэгч, даалгагч (өмгөөлөгчид хандсан хүн)", "k": "일을 맡기는 사람. 변호사 등에게 사건을 맡긴 사람", "s": "의뢰인과 상담 일정을 잡았다.", "n": 3, "d": ["배냇저고리", "부기", "겹"]}, {"w": "전전하다", "p": "(동사)", "cat": "verb", "m": "нэг газраас нөгөөд тэнүүчлэх, тогтвор суурьшилгүй явах", "k": "정착하지 못하고 이곳저곳 옮겨 다니다", "s": "일자리를 찾아 여러 도시를 전전했다.", "n": 1, "d": ["한 줌의 재가 되다", "으스대다", "어질러지다"]}, {"w": "전전하다", "p": "(동사)", "cat": "verb", "m": "нэг газраас нөгөөд тэнүүчлэх, тогтвор суурьшилгүй явах", "k": "정착하지 못하고 이곳저곳 옮겨 다니다", "s": "셋방을 전전하며 힘겹게 살았다.", "n": 2, "d": ["한 줌의 재가 되다", "으스대다", "어질러지다"]}, {"w": "전전하다", "p": "(동사)", "cat": "verb", "m": "нэг газраас нөгөөд тэнүүчлэх, тогтвор суурьшилгүй явах", "k": "정착하지 못하고 이곳저곳 옮겨 다니다", "s": "여기저기 전전하다 겨우 자리를 잡았다.", "n": 3, "d": ["한 줌의 재가 되다", "으스대다", "어질러지다"]}, {"w": "사법연수원", "p": "(명사)", "cat": "noun", "m": "хуульчийн дадлага сургалтын төв (Солонгосын)", "k": "법조인이 되기 위한 실무를 익히던 교육 기관", "s": "그는 사법연수원을 우수하게 마쳤다.", "n": 1, "d": ["겹", "금줄", "관혼상제"]}, {"w": "사법연수원", "p": "(명사)", "cat": "noun", "m": "хуульчийн дадлага сургалтын төв (Солонгосын)", "k": "법조인이 되기 위한 실무를 익히던 교육 기관", "s": "사법연수원에서 실무를 익혔다.", "n": 2, "d": ["겹", "금줄", "관혼상제"]}, {"w": "사법연수원", "p": "(명사)", "cat": "noun", "m": "хуульчийн дадлага сургалтын төв (Солонгосын)", "k": "법조인이 되기 위한 실무를 익히던 교육 기관", "s": "사법연수원 동기들과 인연을 이어 갔다.", "n": 3, "d": ["겹", "금줄", "관혼상제"]}, {"w": "야학", "p": "(명사)", "cat": "noun", "m": "үдшийн сургууль, шөнийн хичээл", "k": "밤에 공부하는 학교나 모임", "s": "낮에 일하고 밤에는 야학에 다녔다.", "n": 1, "d": ["금줄", "관혼상제", "상갓집"]}, {"w": "야학", "p": "(명사)", "cat": "noun", "m": "үдшийн сургууль, шөнийн хичээл", "k": "밤에 공부하는 학교나 모임", "s": "야학에서 뒤늦게 글을 배웠다.", "n": 2, "d": ["금줄", "관혼상제", "상갓집"]}, {"w": "야학", "p": "(명사)", "cat": "noun", "m": "үдшийн сургууль, шөнийн хичээл", "k": "밤에 공부하는 학교나 모임", "s": "야학 선생님의 도움이 컸다.", "n": 3, "d": ["금줄", "관혼상제", "상갓집"]}, {"w": "파란만장하다", "p": "(형용사)", "cat": "adj", "m": "олон бэрхшээл, өгсөх уруудахаар дүүрэн (амьдрал)", "k": "삶이나 일에 변화와 굴곡이 매우 심하다", "s": "그는 파란만장한 삶을 살았다.", "n": 1, "d": ["냉랭하다", "부정하다", "애통하다"]}, {"w": "파란만장하다", "p": "(형용사)", "cat": "adj", "m": "олон бэрхшээл, өгсөх уруудахаар дүүрэн (амьдрал)", "k": "삶이나 일에 변화와 굴곡이 매우 심하다", "s": "파란만장했던 지난날을 회고했다.", "n": 2, "d": ["냉랭하다", "부정하다", "애통하다"]}, {"w": "파란만장하다", "p": "(형용사)", "cat": "adj", "m": "олон бэрхшээл, өгсөх уруудахаар дүүрэн (амьдрал)", "k": "삶이나 일에 변화와 굴곡이 매우 심하다", "s": "이야기는 파란만장하게 펼쳐졌다.", "n": 3, "d": ["냉랭하다", "부정하다", "애통하다"]}, {"w": "낙방하다", "p": "(동사)", "cat": "verb", "m": "шалгалтад унах, тэнцэхгүй байх", "k": "시험에 떨어지다", "s": "여러 번 낙방하고도 포기하지 않았다.", "n": 1, "d": ["기리다", "심다", "간병하다"]}, {"w": "낙방하다", "p": "(동사)", "cat": "verb", "m": "шалгалтад унах, тэнцэхгүй байх", "k": "시험에 떨어지다", "s": "시험에 낙방하여 크게 낙담했다.", "n": 2, "d": ["기리다", "심다", "간병하다"]}, {"w": "낙방하다", "p": "(동사)", "cat": "verb", "m": "шалгалтад унах, тэнцэхгүй байх", "k": "시험에 떨어지다", "s": "낙방한 뒤 마음을 다잡고 다시 도전했다.", "n": 3, "d": ["기리다", "심다", "간병하다"]}, {"w": "여의다", "p": "(동사)", "cat": "verb", "m": "(эцэг эх, хайртай хүнээ) нас барж алдах", "k": "부모나 사랑하는 이를 죽음으로 잃다", "s": "그는 어려서 부모를 여의었다.", "n": 1, "d": ["심다", "간병하다", "성사시키다"]}, {"w": "여의다", "p": "(동사)", "cat": "verb", "m": "(эцэг эх, хайртай хүнээ) нас барж алдах", "k": "부모나 사랑하는 이를 죽음으로 잃다", "s": "일찍 아버지를 여의고 고생했다.", "n": 2, "d": ["심다", "간병하다", "성사시키다"]}, {"w": "여의다", "p": "(동사)", "cat": "verb", "m": "(эцэг эх, хайртай хүнээ) нас барж алдах", "k": "부모나 사랑하는 이를 죽음으로 잃다", "s": "사랑하는 이를 여의고 오래 슬퍼했다.", "n": 3, "d": ["심다", "간병하다", "성사시키다"]}, {"w": "고달프다", "p": "(형용사)", "cat": "adj", "m": "ядарч туйлдсан, зүдэрсэн, хүнд хэцүү", "k": "몸이나 처지가 몹시 지치고 힘들다", "s": "타향살이가 몹시 고달프고 외로웠다.", "n": 1, "d": ["파란만장하다", "냉랭하다", "부정하다"]}, {"w": "고달프다", "p": "(형용사)", "cat": "adj", "m": "ядарч туйлдсан, зүдэрсэн, хүнд хэцүү", "k": "몸이나 처지가 몹시 지치고 힘들다", "s": "하루하루가 참 고달프다.", "n": 2, "d": ["파란만장하다", "냉랭하다", "부정하다"]}, {"w": "고달프다", "p": "(형용사)", "cat": "adj", "m": "ядарч туйлдсан, зүдэрсэн, хүнд хэцүү", "k": "몸이나 처지가 몹시 지치고 힘들다", "s": "몸은 고달프지만 마음은 뿌듯했다.", "n": 3, "d": ["파란만장하다", "냉랭하다", "부정하다"]}, {"w": "굴곡이 있다", "p": "(관용구)", "cat": "verb", "m": "өгсөх уруудахтай, амжилт бүтэлгүйтэлтэй (амьдрал)", "k": "인생이나 일에 좋고 나쁜 변화가 있다", "s": "그의 인생에는 굴곡이 있었다.", "n": 1, "d": ["성사시키다", "의가 상하다", "낙제하다"]}, {"w": "굴곡이 있다", "p": "(관용구)", "cat": "verb", "m": "өгсөх уруудахтай, амжилт бүтэлгүйтэлтэй (амьдрал)", "k": "인생이나 일에 좋고 나쁜 변화가 있다", "s": "굴곡이 있었지만 잘 이겨 냈다.", "n": 2, "d": ["성사시키다", "의가 상하다", "낙제하다"]}, {"w": "굴곡이 있다", "p": "(관용구)", "cat": "verb", "m": "өгсөх уруудахтай, амжилт бүтэлгүйтэлтэй (амьдрал)", "k": "인생이나 일에 좋고 나쁜 변화가 있다", "s": "누구의 삶에나 굴곡이 있는 법이다.", "n": 3, "d": ["성사시키다", "의가 상하다", "낙제하다"]}, {"w": "사법 시험", "p": "(명사)", "cat": "noun", "m": "хуульчийн улсын шалгалт (Bar exam)", "k": "법조인 자격을 얻기 위해 치르던 국가시험", "s": "그는 사법 시험을 준비하며 야학을 다녔다.", "n": 1, "d": ["영정", "조문객", "빈소"]}, {"w": "사법 시험", "p": "(명사)", "cat": "noun", "m": "хуульчийн улсын шалгалт (Bar exam)", "k": "법조인 자격을 얻기 위해 치르던 국가시험", "s": "사법 시험에 합격해 법조인이 되었다.", "n": 2, "d": ["영정", "조문객", "빈소"]}, {"w": "사법 시험", "p": "(명사)", "cat": "noun", "m": "хуульчийн улсын шалгалт (Bar exam)", "k": "법조인 자격을 얻기 위해 치르던 국가시험", "s": "사법 시험은 매우 어렵기로 유명했다.", "n": 3, "d": ["영정", "조문객", "빈소"]}, {"w": "펄펄", "p": "(부사)", "cat": "adv", "m": "буцлан (ус); халуу буцалж (халуурах); цас шамрах", "k": "물이 몹시 끓거나 열이 몹시 나는 모양; 눈이 흩날리는 모양", "s": "주전자의 물이 펄펄 끓었다.", "n": 1, "d": ["열망하다", "글로벌", "라운지"]}, {"w": "펄펄", "p": "(부사)", "cat": "adv", "m": "буцлан (ус); халуу буцалж (халуурах); цас шамрах", "k": "물이 몹시 끓거나 열이 몹시 나는 모양; 눈이 흩날리는 모양", "s": "아이가 열이 펄펄 나서 병원에 갔다.", "n": 2, "d": ["열망하다", "글로벌", "라운지"]}, {"w": "펄펄", "p": "(부사)", "cat": "adv", "m": "буцлан (ус); халуу буцалж (халуурах); цас шамрах", "k": "물이 몹시 끓거나 열이 몹시 나는 모양; 눈이 흩날리는 모양", "s": "함박눈이 펄펄 내렸다.", "n": 3, "d": ["열망하다", "글로벌", "라운지"]}, {"w": "열망하다", "p": "(동사)", "cat": "verb", "m": "халуун хүсэх, тэмүүлэх, ихэд эрмэлзэх", "k": "무엇을 몹시 간절히 바라다", "s": "그는 법조인이 되기를 열망했다.", "n": 1, "d": ["거리끼다", "꾸리다", "마다하다"]}, {"w": "열망하다", "p": "(동사)", "cat": "verb", "m": "халуун хүсэх, тэмүүлэх, ихэд эрмэлзэх", "k": "무엇을 몹시 간절히 바라다", "s": "자유를 열망하는 사람들이 모였다.", "n": 2, "d": ["거리끼다", "꾸리다", "마다하다"]}, {"w": "열망하다", "p": "(동사)", "cat": "verb", "m": "халуун хүсэх, тэмүүлэх, ихэд эрмэлзэх", "k": "무엇을 몹시 간절히 바라다", "s": "성공을 열망하며 밤낮으로 노력했다.", "n": 3, "d": ["거리끼다", "꾸리다", "마다하다"]}, {"w": "글로벌", "p": "(명사)", "cat": "noun", "m": "дэлхийн, даяар ертөнцийн (глобал)", "k": "세계를 무대로 하는 것. 세계적", "s": "글로벌 기업으로 성장하는 것이 목표다.", "n": 1, "d": ["묵념", "고인", "매장"]}, {"w": "글로벌", "p": "(명사)", "cat": "noun", "m": "дэлхийн, даяар ертөнцийн (глобал)", "k": "세계를 무대로 하는 것. 세계적", "s": "글로벌 시장을 겨냥한 제품이다.", "n": 2, "d": ["묵념", "고인", "매장"]}, {"w": "글로벌", "p": "(명사)", "cat": "noun", "m": "дэлхийн, даяар ертөнцийн (глобал)", "k": "세계를 무대로 하는 것. 세계적", "s": "글로벌 인재를 키우는 교육이 필요하다.", "n": 3, "d": ["묵념", "고인", "매장"]}, {"w": "라운지", "p": "(명사)", "cat": "noun", "m": "амралтын танхим (нисэх онгоцны буудал, зочид буудал)", "k": "공항이나 호텔에서 쉬거나 기다리는 공간", "s": "공항 라운지에서 비행기를 기다렸다.", "n": 1, "d": ["고인", "매장", "화장"]}, {"w": "라운지", "p": "(명사)", "cat": "noun", "m": "амралтын танхим (нисэх онгоцны буудал, зочид буудал)", "k": "공항이나 호텔에서 쉬거나 기다리는 공간", "s": "호텔 라운지에서 차를 마셨다.", "n": 2, "d": ["고인", "매장", "화장"]}, {"w": "라운지", "p": "(명사)", "cat": "noun", "m": "амралтын танхим (нисэх онгоцны буудал, зочид буудал)", "k": "공항이나 호텔에서 쉬거나 기다리는 공간", "s": "라운지에서 편히 쉬며 대기했다.", "n": 3, "d": ["고인", "매장", "화장"]}, {"w": "응하다", "p": "(동사)", "cat": "verb", "m": "хариу өгөх, зөвшөөрөх, дуулгавартай хандах", "k": "요구나 물음에 답하여 따르다", "s": "그는 인터뷰 요청에 흔쾌히 응했다.", "n": 1, "d": ["전전하다", "낙방하다", "여의다"]}, {"w": "응하다", "p": "(동사)", "cat": "verb", "m": "хариу өгөх, зөвшөөрөх, дуулгавартай хандах", "k": "요구나 물음에 답하여 따르다", "s": "면담 제안에 기꺼이 응하기로 했다.", "n": 2, "d": ["전전하다", "낙방하다", "여의다"]}, {"w": "응하다", "p": "(동사)", "cat": "verb", "m": "хариу өгөх, зөвшөөрөх, дуулгавартай хандах", "k": "요구나 물음에 답하여 따르다", "s": "도움 요청에 선뜻 응해 주었다.", "n": 3, "d": ["전전하다", "낙방하다", "여의다"]}, {"w": "전업", "p": "(명사)", "cat": "noun", "m": "мэргэжил/ажлаа солих", "k": "직업을 바꿈. 또는 바꾼 그 직업", "s": "그는 뒤늦게 법조인으로 전업했다.", "n": 1, "d": ["화장", "장묘", "수목장"]}, {"w": "전업", "p": "(명사)", "cat": "noun", "m": "мэргэжил/ажлаа солих", "k": "직업을 바꿈. 또는 바꾼 그 직업", "s": "안정된 직장을 떠나 전업을 결심했다.", "n": 2, "d": ["화장", "장묘", "수목장"]}, {"w": "전업", "p": "(명사)", "cat": "noun", "m": "мэргэжил/ажлаа солих", "k": "직업을 바꿈. 또는 바꾼 그 직업", "s": "전업 후 새로운 분야에서 자리 잡았다.", "n": 3, "d": ["화장", "장묘", "수목장"]}, {"w": "모색하다", "p": "(동사)", "cat": "verb", "m": "арга зам хайх, эрэлхийлэх", "k": "방법이나 길을 이리저리 찾아보다", "s": "해결책을 모색하기 위해 머리를 맞댔다.", "n": 1, "d": ["여의다", "굴곡이 있다", "열망하다"]}, {"w": "모색하다", "p": "(동사)", "cat": "verb", "m": "арга зам хайх, эрэлхийлэх", "k": "방법이나 길을 이리저리 찾아보다", "s": "새로운 길을 모색하는 중이다.", "n": 2, "d": ["여의다", "굴곡이 있다", "열망하다"]}, {"w": "모색하다", "p": "(동사)", "cat": "verb", "m": "арга зам хайх, эрэлхийлэх", "k": "방법이나 길을 이리저리 찾아보다", "s": "협력 방안을 함께 모색했다.", "n": 3, "d": ["여의다", "굴곡이 있다", "열망하다"]}, {"w": "눈에 흙이 들어가다", "p": "(관용구)", "cat": "verb", "m": "нүдэнд шороо орох — үхэж газарт орох (‘үхэх’ гэсэн санаа)", "k": "죽어서 땅에 묻히다. (‘죽다’를 이르는 말)", "s": "내 눈에 흙이 들어가기 전에는 안 된다.", "n": 1, "d": ["굴곡이 있다", "열망하다", "응하다"]}, {"w": "눈에 흙이 들어가다", "p": "(관용구)", "cat": "verb", "m": "нүдэнд шороо орох — үхэж газарт орох (‘үхэх’ гэсэн санаа)", "k": "죽어서 땅에 묻히다. (‘죽다’를 이르는 말)", "s": "눈에 흙이 들어가도 그 약속은 못 잊는다.", "n": 2, "d": ["굴곡이 있다", "열망하다", "응하다"]}, {"w": "눈에 흙이 들어가다", "p": "(관용구)", "cat": "verb", "m": "нүдэнд шороо орох — үхэж газарт орох (‘үхэх’ гэсэн санаа)", "k": "죽어서 땅에 묻히다. (‘죽다’를 이르는 말)", "s": "눈에 흙이 들어가는 날까지 지키겠다고 했다.", "n": 3, "d": ["굴곡이 있다", "열망하다", "응하다"]}, {"w": "목숨을 끊다", "p": "(관용구)", "cat": "verb", "m": "амь таслах — амиа алдах/хорооход хамаарах хэллэг", "k": "생명을 잃게 하다. ‘죽다·죽이다’를 이르는 말", "s": "전쟁은 수많은 사람의 목숨을 끊었다.", "n": 1, "d": ["열망하다", "응하다", "모색하다"]}, {"w": "목숨을 끊다", "p": "(관용구)", "cat": "verb", "m": "амь таслах — амиа алдах/хорооход хамаарах хэллэг", "k": "생명을 잃게 하다. ‘죽다·죽이다’를 이르는 말", "s": "사고가 끝내 그의 목숨을 끊고 말았다.", "n": 2, "d": ["열망하다", "응하다", "모색하다"]}, {"w": "목숨을 끊다", "p": "(관용구)", "cat": "verb", "m": "амь таслах — амиа алдах/хорооход хамаарах хэллэг", "k": "생명을 잃게 하다. ‘죽다·죽이다’를 이르는 말", "s": "병마가 젊은 목숨을 끊는 일이 안타깝다.", "n": 3, "d": ["열망하다", "응하다", "모색하다"]}, {"w": "숨이 멎다", "p": "(관용구)", "cat": "verb", "m": "амьсгаа тасрах — үхэх; эсвэл ихэд гайхах", "k": "숨이 멈추다. ‘죽다’ 또는 몹시 놀람을 이르는 말", "s": "그는 조용히 숨이 멎고 눈을 감았다.", "n": 1, "d": ["응하다", "모색하다", "눈에 흙이 들어가다"]}, {"w": "숨이 멎다", "p": "(관용구)", "cat": "verb", "m": "амьсгаа тасрах — үхэх; эсвэл ихэд гайхах", "k": "숨이 멈추다. ‘죽다’ 또는 몹시 놀람을 이르는 말", "s": "놀라운 광경에 숨이 멎는 듯했다.", "n": 2, "d": ["응하다", "모색하다", "눈에 흙이 들어가다"]}, {"w": "숨이 멎다", "p": "(관용구)", "cat": "verb", "m": "амьсгаа тасрах — үхэх; эсвэл ихэд гайхах", "k": "숨이 멈추다. ‘죽다’ 또는 몹시 놀람을 이르는 말", "s": "숨이 멎기 직전까지 가족을 걱정했다.", "n": 3, "d": ["응하다", "모색하다", "눈에 흙이 들어가다"]}, {"w": "최후를 맞다", "p": "(관용구)", "cat": "verb", "m": "эцсийн мөчөө угтах, амьдралаа дуусгах (үхэх)", "k": "생의 마지막 순간을 맞이하다. 죽다", "s": "그는 고향에서 조용히 최후를 맞았다.", "n": 1, "d": ["모색하다", "눈에 흙이 들어가다", "목숨을 끊다"]}, {"w": "최후를 맞다", "p": "(관용구)", "cat": "verb", "m": "эцсийн мөчөө угтах, амьдралаа дуусгах (үхэх)", "k": "생의 마지막 순간을 맞이하다. 죽다", "s": "영웅은 전장에서 최후를 맞았다.", "n": 2, "d": ["모색하다", "눈에 흙이 들어가다", "목숨을 끊다"]}, {"w": "최후를 맞다", "p": "(관용구)", "cat": "verb", "m": "эцсийн мөчөө угтах, амьдралаа дуусгах (үхэх)", "k": "생의 마지막 순간을 맞이하다. 죽다", "s": "편안하게 최후를 맞기를 바랐다.", "n": 3, "d": ["모색하다", "눈에 흙이 들어가다", "목숨을 끊다"]}, {"w": "한 줌의 재가 되다", "p": "(관용구)", "cat": "verb", "m": "нэг атга үнс болох — шатаж үнс болох (үхэж чандарлагдах)", "k": "불에 타 재만 남다. 죽어 화장되다", "s": "결국 그는 한 줌의 재가 되어 돌아왔다.", "n": 1, "d": ["눈에 흙이 들어가다", "목숨을 끊다", "숨이 멎다"]}, {"w": "한 줌의 재가 되다", "p": "(관용구)", "cat": "verb", "m": "нэг атга үнс болох — шатаж үнс болох (үхэж чандарлагдах)", "k": "불에 타 재만 남다. 죽어 화장되다", "s": "화려했던 삶도 한 줌의 재가 되었다.", "n": 2, "d": ["눈에 흙이 들어가다", "목숨을 끊다", "숨이 멎다"]}, {"w": "한 줌의 재가 되다", "p": "(관용구)", "cat": "verb", "m": "нэг атга үнс болох — шатаж үнс болох (үхэж чандарлагдах)", "k": "불에 타 재만 남다. 죽어 화장되다", "s": "한 줌의 재가 되어 자연으로 돌아갔다.", "n": 3, "d": ["눈에 흙이 들어가다", "목숨을 끊다", "숨이 멎다"]}, {"w": "대기만성", "p": "(사자성어)", "cat": "noun", "m": "том сав орой бүтдэг — агуу хүн орой амжилтад хүрдэг", "k": "큰 그릇은 늦게 이루어짐. 크게 될 사람은 늦게 성공함", "s": "그는 대기만성으로 늦게 빛을 보았다.", "n": 1, "d": ["의뢰인", "사법연수원", "야학"]}, {"w": "대기만성", "p": "(사자성어)", "cat": "noun", "m": "том сав орой бүтдэг — агуу хүн орой амжилтад хүрдэг", "k": "큰 그릇은 늦게 이루어짐. 크게 될 사람은 늦게 성공함", "s": "대기만성이라더니 마흔에 성공했다.", "n": 2, "d": ["의뢰인", "사법연수원", "야학"]}, {"w": "대기만성", "p": "(사자성어)", "cat": "noun", "m": "том сав орой бүтдэг — агуу хүн орой амжилтад хүрдэг", "k": "큰 그릇은 늦게 이루어짐. 크게 될 사람은 늦게 성공함", "s": "조급해 말라, 대기만성일 수도 있다.", "n": 3, "d": ["의뢰인", "사법연수원", "야학"]}, {"w": "전화위복", "p": "(사자성어)", "cat": "noun", "m": "гай зовлон эргээд аз жаргал болох", "k": "화가 도리어 복이 됨", "s": "실패가 전화위복이 되어 더 잘됐다.", "n": 1, "d": ["사법연수원", "야학", "사법 시험"]}, {"w": "전화위복", "p": "(사자성어)", "cat": "noun", "m": "гай зовлон эргээд аз жаргал болох", "k": "화가 도리어 복이 됨", "s": "위기를 전화위복의 기회로 삼았다.", "n": 2, "d": ["사법연수원", "야학", "사법 시험"]}, {"w": "전화위복", "p": "(사자성어)", "cat": "noun", "m": "гай зовлон эргээд аз жаргал болох", "k": "화가 도리어 복이 됨", "s": "전화위복이라고 오히려 더 성장했다.", "n": 3, "d": ["사법연수원", "야학", "사법 시험"]}, {"w": "파란만장", "p": "(사자성어)", "cat": "noun", "m": "олон бэрхшээл, өгсөх уруудахаар дүүрэн явдал", "k": "사람의 생활이나 일의 진행에 변화와 굴곡이 심함", "s": "그의 일생은 파란만장 그 자체였다.", "n": 1, "d": ["야학", "사법 시험", "글로벌"]}, {"w": "파란만장", "p": "(사자성어)", "cat": "noun", "m": "олон бэрхшээл, өгсөх уруудахаар дүүрэн явдал", "k": "사람의 생활이나 일의 진행에 변화와 굴곡이 심함", "s": "파란만장의 세월을 담담히 회고했다.", "n": 2, "d": ["야학", "사법 시험", "글로벌"]}, {"w": "파란만장", "p": "(사자성어)", "cat": "noun", "m": "олон бэрхшээл, өгсөх уруудахаар дүүрэн явдал", "k": "사람의 생활이나 일의 진행에 변화와 굴곡이 심함", "s": "소설은 파란만장의 이야기를 그렸다.", "n": 3, "d": ["야학", "사법 시험", "글로벌"]}, {"w": "고진감래", "p": "(사자성어)", "cat": "noun", "m": "гашуун барагдвал амтат ирнэ — зовлонгийн эцэст жаргал", "k": "쓴 것이 다하면 단 것이 옴. 고생 끝에 낙이 옴", "s": "고진감래라더니 마침내 결실을 보았다.", "n": 1, "d": ["사법 시험", "글로벌", "라운지"]}, {"w": "고진감래", "p": "(사자성어)", "cat": "noun", "m": "гашуун барагдвал амтат ирнэ — зовлонгийн эцэст жаргал", "k": "쓴 것이 다하면 단 것이 옴. 고생 끝에 낙이 옴", "s": "고생 끝에 고진감래를 맛보았다.", "n": 2, "d": ["사법 시험", "글로벌", "라운지"]}, {"w": "고진감래", "p": "(사자성어)", "cat": "noun", "m": "гашуун барагдвал амтат ирнэ — зовлонгийн эцэст жаргал", "k": "쓴 것이 다하면 단 것이 옴. 고생 끝에 낙이 옴", "s": "포기하지 않으면 고진감래가 온다.", "n": 3, "d": ["사법 시험", "글로벌", "라운지"]}, {"w": "백년해로", "p": "(사자성어)", "cat": "noun", "m": "эхнэр нөхөр зуун жил хамт хөгшрөх — эв найртай насаараа хамт", "k": "부부가 화목하게 함께 늙어 감", "s": "두 사람은 백년해로를 약속했다.", "n": 1, "d": ["글로벌", "라운지", "전업"]}, {"w": "백년해로", "p": "(사자성어)", "cat": "noun", "m": "эхнэр нөхөр зуун жил хамт хөгшрөх — эв найртай насаараа хамт", "k": "부부가 화목하게 함께 늙어 감", "s": "백년해로하며 행복하게 살기를 빌었다.", "n": 2, "d": ["글로벌", "라운지", "전업"]}, {"w": "백년해로", "p": "(사자성어)", "cat": "noun", "m": "эхнэр нөхөр зуун жил хамт хөгшрөх — эв найртай насаараа хамт", "k": "부부가 화목하게 함께 늙어 감", "s": "노부부는 백년해로의 본보기였다.", "n": 3, "d": ["글로벌", "라운지", "전업"]}, {"w": "자수성가", "p": "(사자성어)", "cat": "noun", "m": "өөрийн хүчээр амжилтад хүрэх, өөрөө бүтэх", "k": "물려받은 재산 없이 스스로의 힘으로 성공함", "s": "그는 맨손으로 자수성가한 사업가다.", "n": 1, "d": ["라운지", "전업", "대기만성"]}, {"w": "자수성가", "p": "(사자성어)", "cat": "noun", "m": "өөрийн хүчээр амжилтад хүрэх, өөрөө бүтэх", "k": "물려받은 재산 없이 스스로의 힘으로 성공함", "s": "자수성가하여 큰 회사를 일구었다.", "n": 2, "d": ["라운지", "전업", "대기만성"]}, {"w": "자수성가", "p": "(사자성어)", "cat": "noun", "m": "өөрийн хүчээр амжилтад хүрэх, өөрөө бүтэх", "k": "물려받은 재산 없이 스스로의 힘으로 성공함", "s": "자수성가의 과정은 결코 쉽지 않았다.", "n": 3, "d": ["라운지", "전업", "대기만성"]}];
+
+const TR={"냉랭하다": {"mn": "хүйтэн хөндий, дулаангүй (харьцаа)", "en": "cold, frigid (manner)", "de": "frostig, kühl (Haltung)", "zh": "冷淡，冷冰冰", "zht": "冷淡，冷冰冰", "yue": "冷淡，冷冰冰", "vi": "lạnh nhạt, lạnh lùng"}, "훈계조": {"mn": "сургамжилсан, зэмлэсэн өнгө аяс", "en": "a preachy, admonishing tone", "de": "belehrender Ton", "zh": "训诫的口气", "zht": "訓誡的口氣", "yue": "訓誡嘅口氣", "vi": "giọng răn dạy, dạy đời"}, "으스대다": {"mn": "онгирох, сайрхах, бардамнах", "en": "to show off, swagger", "de": "angeben, prahlen", "zh": "炫耀，摆架子", "zht": "炫耀，擺架子", "yue": "晒命，擺款", "vi": "khoe khoang, vênh váo"}, "중병": {"mn": "хүнд өвчин, ноцтой өвчин", "en": "a serious illness", "de": "schwere Krankheit", "zh": "重病", "zht": "重病", "yue": "重病", "vi": "bệnh nặng"}, "엄살": {"mn": "өвдсөн/зовсон дүр эсгэх, хэтрүүлэх", "en": "exaggerating one's pain/difficulty", "de": "Wehleidigkeit, Übertreiben", "zh": "装痛，撒娇叫苦", "zht": "裝痛，誇大喊苦", "yue": "扮痛，誇張叫苦", "vi": "làm bộ đau, kêu ca quá mức"}, "헐레벌떡": {"mn": "амьсгаа даран, яаран сандран", "en": "panting, out of breath (in a hurry)", "de": "atemlos, keuchend eilend", "zh": "气喘吁吁地", "zht": "氣喘吁吁地", "yue": "氣咳咳噉", "vi": "hớt hải, thở hồng hộc"}, "허둥지둥": {"mn": "сандран балмагдан, яаран сандран", "en": "in a fluster, hurriedly and flustered", "de": "kopflos hastend, durcheinander", "zh": "慌慌张张地", "zht": "慌慌張張地", "yue": "慌失失噉", "vi": "cuống quýt, luống cuống"}, "어질러지다": {"mn": "эмх замбараагаа алдах, тарай бутрай болох", "en": "to become messy/cluttered", "de": "unordentlich werden", "zh": "变得凌乱", "zht": "變得凌亂", "yue": "變到亂晒", "vi": "trở nên bừa bộn"}, "흉": {"mn": "согог, дутагдал; сорви; муу зан", "en": "a flaw, fault; a scar", "de": "Makel, Fehler; Narbe", "zh": "缺点，毛病；疤痕", "zht": "缺點，毛病；疤痕", "yue": "缺點，瑕疵；疤", "vi": "khuyết điểm, tật; vết sẹo"}, "삼가다": {"mn": "болгоомжлох, цээрлэх, хойш тавих", "en": "to refrain from, be prudent", "de": "sich enthalten, sich zurückhalten", "zh": "节制，谨慎，避免", "zht": "節制，謹慎，避免", "yue": "節制，謹慎，避免", "vi": "kiêng, thận trọng, tránh"}, "산모": {"mn": "төрсөн эх, амаржсан эх", "en": "a woman who has just given birth", "de": "Wöchnerin", "zh": "产妇", "zht": "產婦", "yue": "產婦", "vi": "sản phụ"}, "배냇저고리": {"mn": "нярай хүүхдийн анхны хувцас", "en": "a newborn's first jacket", "de": "erstes Babyhemdchen", "zh": "婴儿的第一件小衣", "zht": "嬰兒的第一件小衣", "yue": "BB第一件貼身衫", "vi": "áo sơ sinh đầu tiên"}, "부기": {"mn": "хаван, хавагнал", "en": "swelling", "de": "Schwellung", "zh": "浮肿，肿胀", "zht": "浮腫，腫脹", "yue": "腫脹，水腫", "vi": "sự sưng phù"}, "겹": {"mn": "давхарга, давхар (нугалаа)", "en": "a layer, fold, ply", "de": "Schicht, Lage", "zh": "层，叠", "zht": "層，疊", "yue": "層，疊", "vi": "lớp, tầng (chồng lên)"}, "금줄": {"mn": "хүүхэд төрсний дараа хаалганд татдаг ариун олс (муугаас хамгаалах)", "en": "a taboo/straw rope hung after a birth", "de": "Tabu-Seil (nach einer Geburt)", "zh": "产后挂的禁绳（辟邪）", "zht": "產後掛的禁繩（辟邪）", "yue": "產後掛嘅禁繩（辟邪）", "vi": "dây thừng kiêng kỵ (treo sau sinh)"}, "부정하다": {"mn": "бузартсан, цэвэр биш, ариун бус", "en": "unclean, impure, defiled", "de": "unrein, befleckt", "zh": "不洁，不净", "zht": "不潔，不淨", "yue": "唔潔淨，污穢", "vi": "ô uế, không sạch sẽ"}, "관혼상제": {"mn": "насанд хүрэх/хурим/оршуулга/тахилгын дөрвөн ёслол", "en": "the four ceremonial rites (coming-of-age, wedding, funeral, ancestral rite)", "de": "die vier konfuzianischen Zeremonien", "zh": "冠婚丧祭（四大礼仪）", "zht": "冠婚喪祭（四大禮儀）", "yue": "冠婚喪祭（四大禮儀）", "vi": "quan hôn tang tế (bốn nghi lễ)"}, "상갓집": {"mn": "гашуудалтай айл, оршуулга хийж буй айл", "en": "a house in mourning", "de": "Trauerhaus", "zh": "办丧事的人家", "zht": "辦喪事的人家", "yue": "辦喪事嘅人家", "vi": "nhà có tang"}, "태아": {"mn": "ураг, умайд буй хүүхэд", "en": "a fetus, unborn baby", "de": "Fötus, ungeborenes Kind", "zh": "胎儿", "zht": "胎兒", "yue": "胎兒", "vi": "thai nhi"}, "삼칠일": {"mn": "хүүхэд төрснөөс хойш 21 дэх өдөр", "en": "the 21st day after a baby's birth", "de": "der 21. Tag nach der Geburt", "zh": "婴儿出生第二十一天", "zht": "嬰兒出生第二十一天", "yue": "BB出世第二十一日", "vi": "ngày thứ 21 sau khi sinh"}, "숯": {"mn": "нүүрс (модны), түлш", "en": "charcoal", "de": "Holzkohle", "zh": "木炭", "zht": "木炭", "yue": "炭", "vi": "than củi"}, "영정": {"mn": "талийгаачийн хөрөг зураг (оршуулга/тахилгад)", "en": "a portrait of the deceased", "de": "Bildnis des Verstorbenen", "zh": "遗像", "zht": "遺像", "yue": "遺照", "vi": "di ảnh (ảnh thờ)"}, "조문객": {"mn": "эмгэнэл илэрхийлэхээр ирсэн зочин", "en": "a mourner, condoler", "de": "Trauergast, Kondolierender", "zh": "吊唁的客人", "zht": "弔唁的客人", "yue": "弔唁嘅賓客", "vi": "khách đến viếng"}, "빈소": {"mn": "чандар/шарилын өрөө, гашуудлын танхим", "en": "a funeral altar/mortuary room", "de": "Aufbahrungsraum", "zh": "灵堂", "zht": "靈堂", "yue": "靈堂", "vi": "nhà tang lễ, linh đường"}, "묵념": {"mn": "чимээгүй дурсан хүндэтгэл (толгой бөхийлгөх)", "en": "a silent tribute/prayer", "de": "stilles Gedenken, Schweigeminute", "zh": "默哀", "zht": "默哀", "yue": "默哀", "vi": "phút mặc niệm"}, "고인": {"mn": "талийгаач, нас барсан хүн", "en": "the deceased", "de": "der/die Verstorbene", "zh": "故人，逝者", "zht": "故人，逝者", "yue": "先人，逝者", "vi": "người quá cố"}, "매장": {"mn": "газарт булах оршуулга", "en": "burial", "de": "Erdbestattung", "zh": "土葬，埋葬", "zht": "土葬，埋葬", "yue": "土葬，埋葬", "vi": "chôn cất, địa táng"}, "화장": {"mn": "чандарлах оршуулга", "en": "cremation", "de": "Feuerbestattung, Einäscherung", "zh": "火葬", "zht": "火葬", "yue": "火葬", "vi": "hỏa táng"}, "장묘": {"mn": "оршуулга ба булш зохион байгуулах", "en": "funeral and burial (arrangements)", "de": "Bestattung und Grabpflege", "zh": "殡葬（丧葬与墓地）", "zht": "殯葬（喪葬與墓地）", "yue": "殯葬", "vi": "tang lễ và mộ phần"}, "수목장": {"mn": "модны дор чандар булах байгальлаг оршуулга", "en": "tree burial (natural burial)", "de": "Baumbestattung", "zh": "树葬", "zht": "樹葬", "yue": "樹葬", "vi": "an táng dưới gốc cây"}, "기리다": {"mn": "дурсан хүндлэх, магтан дурсах", "en": "to commemorate, honor", "de": "ehren, gedenken", "zh": "缅怀，颂扬", "zht": "緬懷，頌揚", "yue": "緬懷，頌揚", "vi": "tưởng nhớ, tôn vinh"}, "애통하다": {"mn": "гашуудан гунигтай, зүрх шимшрэм", "en": "to grieve deeply, be sorrowful", "de": "tief betrübt sein, trauern", "zh": "哀痛，悲痛", "zht": "哀痛，悲痛", "yue": "哀痛，悲痛", "vi": "đau buồn, thương tiếc"}, "종말": {"mn": "төгсгөл, эцсийн үе, сүйрэл", "en": "the end, demise", "de": "das Ende, Untergang", "zh": "终结，末日", "zht": "終結，末日", "yue": "終結，末日", "vi": "sự kết thúc, tận cùng"}, "심다": {"mn": "тарих, суулгах (мод, үр)", "en": "to plant", "de": "pflanzen, säen", "zh": "种植，栽种", "zht": "種植，栽種", "yue": "種，栽", "vi": "trồng, gieo"}, "간병하다": {"mn": "өвчтэй хүнийг асрах, сувилах", "en": "to nurse, care for the sick", "de": "pflegen (Kranke)", "zh": "看护，照料病人", "zht": "看護，照料病人", "yue": "看護，照顧病人", "vi": "chăm sóc người bệnh"}, "비웃음": {"mn": "тохуурхал, элэглэл, доог", "en": "ridicule, scorn, a sneer", "de": "Spott, Hohn", "zh": "嘲笑，讥笑", "zht": "嘲笑，譏笑", "yue": "嘲笑，恥笑", "vi": "sự chế giễu, cười nhạo"}, "뇌물": {"mn": "хээл хахууль", "en": "a bribe", "de": "Bestechung, Schmiergeld", "zh": "贿赂", "zht": "賄賂", "yue": "賄賂", "vi": "hối lộ"}, "성사시키다": {"mn": "хэрэг явдлыг бүтээх, амжилттай болгох", "en": "to bring about, make (a deal) happen", "de": "zustande bringen, verwirklichen", "zh": "促成，办成", "zht": "促成，辦成", "yue": "促成，搞掂", "vi": "làm cho thành công, dàn xếp xong"}, "의가 상하다": {"mn": "эвдрэлцэх, харилцаа муудах", "en": "a relationship sours", "de": "das Verhältnis leidet", "zh": "伤了和气，关系变坏", "zht": "傷了和氣，關係變壞", "yue": "傷咗和氣，關係變差", "vi": "tình cảm rạn nứt, mất hòa khí"}, "낙제하다": {"mn": "шалгалтад унах, тэнцэхгүй байх", "en": "to fail (an exam/grade)", "de": "durchfallen", "zh": "落第，不及格", "zht": "落第，不及格", "yue": "肥佬，不及格", "vi": "thi rớt, không đậu"}, "거리끼다": {"mn": "эргэлзэх, санаа зовних, тээнэгэлзэх", "en": "to hesitate, feel uneasy about", "de": "Bedenken haben, sich scheuen", "zh": "顾忌，介意", "zht": "顧忌，介意", "yue": "介意，有顧忌", "vi": "e ngại, áy náy"}, "꾸리다": {"mn": "аж амьдралаа авч явах; ачаа боох", "en": "to manage (a household); to pack", "de": "(Haushalt) führen; packen", "zh": "操持（生活）；打包", "zht": "操持（生活）；打包", "yue": "打理（生活）；執嘢", "vi": "lo liệu (cuộc sống); gói ghém"}, "수석": {"mn": "тэргүүн байр, нэгдүгээр байр (шалгалт/албан тушаал)", "en": "top rank, first place; head", "de": "erster Platz, Spitzenrang", "zh": "第一名，首席", "zht": "第一名，首席", "yue": "第一名，首席", "vi": "thủ khoa, hạng nhất"}, "마다하다": {"mn": "татгалзах, дургүйцэн зөвшөөрөхгүй", "en": "to refuse, decline", "de": "ablehnen, sich weigern", "zh": "拒绝，不肯", "zht": "拒絕，不肯", "yue": "拒絕，唔肯", "vi": "từ chối, chối từ"}, "의뢰인": {"mn": "үйлчлүүлэгч, даалгагч (өмгөөлөгчид хандсан хүн)", "en": "a client", "de": "Auftraggeber, Mandant", "zh": "委托人，当事人", "zht": "委託人，當事人", "yue": "委託人，當事人", "vi": "thân chủ, người ủy thác"}, "전전하다": {"mn": "нэг газраас нөгөөд тэнүүчлэх, тогтвор суурьшилгүй явах", "en": "to drift/wander from place to place", "de": "umherziehen, von Ort zu Ort ziehen", "zh": "辗转（各处漂泊）", "zht": "輾轉（各處漂泊）", "yue": "輾轉，四處漂泊", "vi": "lang bạt, nay đây mai đó"}, "사법연수원": {"mn": "хуульчийн дадлага сургалтын төв (Солонгосын)", "en": "the Judicial Research and Training Institute", "de": "Institut für juristische Ausbildung", "zh": "司法研修院", "zht": "司法研修院", "yue": "司法研修院", "vi": "Học viện Tư pháp (đào tạo luật)"}, "야학": {"mn": "үдшийн сургууль, шөнийн хичээл", "en": "night school", "de": "Abendschule", "zh": "夜校", "zht": "夜校", "yue": "夜校", "vi": "lớp học đêm, trường bổ túc tối"}, "파란만장하다": {"mn": "олон бэрхшээл, өгсөх уруудахаар дүүрэн (амьдрал)", "en": "full of ups and downs, turbulent", "de": "wechselvoll, ereignisreich", "zh": "波澜万丈，跌宕起伏", "zht": "波瀾萬丈，跌宕起伏", "yue": "波瀾壯闊，跌宕起伏", "vi": "đầy sóng gió, thăng trầm"}, "낙방하다": {"mn": "шалгалтад унах, тэнцэхгүй байх", "en": "to fail an exam", "de": "(bei einer Prüfung) durchfallen", "zh": "落榜，考试失败", "zht": "落榜，考試失敗", "yue": "落榜，考試失敗", "vi": "thi trượt, hỏng thi"}, "여의다": {"mn": "(эцэг эх, хайртай хүнээ) нас барж алдах", "en": "to lose (a loved one to death)", "de": "(einen Angehörigen) durch Tod verlieren", "zh": "（因死亡）失去亲人", "zht": "（因死亡）失去親人", "yue": "（因死亡）失去至親", "vi": "mất (người thân qua đời)"}, "고달프다": {"mn": "ядарч туйлдсан, зүдэрсэн, хүнд хэцүү", "en": "weary, exhausted, hard (life)", "de": "erschöpft, mühselig", "zh": "疲惫，艰辛", "zht": "疲憊，艱辛", "yue": "疲累，艱苦", "vi": "mệt mỏi, vất vả"}, "굴곡이 있다": {"mn": "өгсөх уруудахтай, амжилт бүтэлгүйтэлтэй (амьдрал)", "en": "to have ups and downs", "de": "Höhen und Tiefen haben", "zh": "有起伏，有波折", "zht": "有起伏，有波折", "yue": "有起有落，有波折", "vi": "có thăng trầm, khúc khuỷu"}, "사법 시험": {"mn": "хуульчийн улсын шалгалт (Bar exam)", "en": "the bar exam", "de": "juristisches Staatsexamen", "zh": "司法考试", "zht": "司法考試", "yue": "司法考試", "vi": "kỳ thi tư pháp (luật sư)"}, "펄펄": {"mn": "буцлан (ус); халуу буцалж (халуурах); цас шамрах", "en": "(boiling) vigorously; (fever) burning; (snow) fluttering", "de": "heftig kochend; glühend (Fieber); (Schnee) wirbelnd", "zh": "（水）滚滚地；（发烧）滚烫；（雪）纷飞", "zht": "（水）滾滾地；（發燒）滾燙；（雪）紛飛", "yue": "（水）滾滾；（發燒）好燙；（雪）紛飛", "vi": "(nước) sôi sùng sục; (sốt) hầm hập; (tuyết) bay lả tả"}, "열망하다": {"mn": "халуун хүсэх, тэмүүлэх, ихэд эрмэлзэх", "en": "to ardently desire, yearn for", "de": "sich sehnen nach, heiß ersehnen", "zh": "渴望，热切盼望", "zht": "渴望，熱切盼望", "yue": "渴望，熱切盼望", "vi": "khao khát, ao ước"}, "글로벌": {"mn": "дэлхийн, даяар ертөнцийн (глобал)", "en": "global", "de": "global, weltweit", "zh": "全球的，国际化", "zht": "全球的，國際化", "yue": "全球，國際化", "vi": "toàn cầu, quốc tế"}, "라운지": {"mn": "амралтын танхим (нисэх онгоцны буудал, зочид буудал)", "en": "a lounge", "de": "Lounge, Aufenthaltsraum", "zh": "休息室，贵宾厅", "zht": "休息室，貴賓廳", "yue": "貴賓室，休息室", "vi": "phòng chờ, sảnh nghỉ"}, "응하다": {"mn": "хариу өгөх, зөвшөөрөх, дуулгавартай хандах", "en": "to respond to, comply with", "de": "eingehen auf, entsprechen", "zh": "应，回应，答应", "zht": "應，回應，答應", "yue": "回應，答應", "vi": "đáp lại, hưởng ứng"}, "전업": {"mn": "мэргэжил/ажлаа солих", "en": "a change of occupation, career change", "de": "Berufswechsel", "zh": "转业，改行", "zht": "轉業，改行", "yue": "轉行", "vi": "chuyển nghề, đổi nghề"}, "모색하다": {"mn": "арга зам хайх, эрэлхийлэх", "en": "to seek, grope for (a way)", "de": "nach etw. suchen, sondieren", "zh": "摸索，谋求，寻找", "zht": "摸索，謀求，尋找", "yue": "摸索，謀求", "vi": "tìm kiếm, mò mẫm (cách)"}, "눈에 흙이 들어가다": {"mn": "нүдэнд шороо орох — үхэж газарт орох (‘үхэх’ гэсэн санаа)", "en": "to die (lit. earth entering the eyes)", "de": "sterben (wörtl. Erde kommt in die Augen)", "zh": "入土（指死亡）", "zht": "入土（指死亡）", "yue": "入土（指死亡）", "vi": "nhắm mắt xuôi tay (chỉ cái chết)"}, "목숨을 끊다": {"mn": "амь таслах — амиа алдах/хорооход хамаарах хэллэг", "en": "to end a life (a euphemism for death)", "de": "das Leben beenden (Euphemismus für Tod)", "zh": "结束生命（对‘死’的委婉说法）", "zht": "結束生命（對『死』的委婉說法）", "yue": "結束生命（『死』嘅婉轉講法）", "vi": "kết liễu sinh mạng (nói giảm về cái chết)"}, "숨이 멎다": {"mn": "амьсгаа тасрах — үхэх; эсвэл ихэд гайхах", "en": "one's breath stops (to die; or be stunned)", "de": "der Atem stockt (sterben; od. verblüfft sein)", "zh": "停止呼吸（指死亡；或惊呆）", "zht": "停止呼吸（指死亡；或驚呆）", "yue": "停止呼吸（指死亡；或嚇呆）", "vi": "tắt thở (chết; hoặc sững sờ)"}, "최후를 맞다": {"mn": "эцсийн мөчөө угтах, амьдралаа дуусгах (үхэх)", "en": "to meet one's end, die", "de": "sein Ende finden, sterben", "zh": "迎来最后（死去）", "zht": "迎來最後（死去）", "yue": "走到最後（死去）", "vi": "đi đến giây phút cuối, qua đời"}, "한 줌의 재가 되다": {"mn": "нэг атга үнс болох — шатаж үнс болох (үхэж чандарлагдах)", "en": "to become a handful of ashes (to die/be cremated)", "de": "zu einer Handvoll Asche werden", "zh": "化为一抔灰（死后火化）", "zht": "化為一抔灰（死後火化）", "yue": "化為一抔灰（火化）", "vi": "trở thành nắm tro tàn (hỏa táng)"}, "대기만성": {"mn": "том сав орой бүтдэг — агуу хүн орой амжилтад хүрдэг", "en": "great talents mature late", "de": "große Talente reifen spät", "zh": "大器晚成", "zht": "大器晚成", "yue": "大器晚成", "vi": "đại khí vãn thành (thành công muộn)"}, "전화위복": {"mn": "гай зовлон эргээд аз жаргал болох", "en": "turning misfortune into a blessing", "de": "Unglück in Glück verwandeln", "zh": "转祸为福", "zht": "轉禍為福", "yue": "轉禍為福", "vi": "chuyển họa thành phúc"}, "파란만장": {"mn": "олон бэрхшээл, өгсөх уруудахаар дүүрэн явдал", "en": "a life full of dramatic ups and downs", "de": "ein wechselvolles Leben", "zh": "波澜万丈", "zht": "波瀾萬丈", "yue": "波瀾壯闊", "vi": "ba đào sóng gió (đầy thăng trầm)"}, "고진감래": {"mn": "гашуун барагдвал амтат ирнэ — зовлонгийн эцэст жаргал", "en": "after hardship comes happiness", "de": "auf Leid folgt Freude", "zh": "苦尽甘来", "zht": "苦盡甘來", "yue": "苦盡甘來", "vi": "khổ tận cam lai"}, "백년해로": {"mn": "эхнэр нөхөр зуун жил хамт хөгшрөх — эв найртай насаараа хамт", "en": "growing old together (a happy marriage)", "de": "gemeinsam glücklich alt werden", "zh": "白头偕老", "zht": "白頭偕老", "yue": "白頭偕老", "vi": "bách niên giai lão"}, "자수성가": {"mn": "өөрийн хүчээр амжилтад хүрэх, өөрөө бүтэх", "en": "a self-made success", "de": "aus eigener Kraft Erfolg (Selfmade)", "zh": "白手起家", "zht": "白手起家", "yue": "白手興家", "vi": "tự lập nghiệp, tay trắng làm nên"}};
+const HJ={"냉랭하다": {"mn": "冷(찰 랭)=хүйтэн\n冷(찰 랭)=хүйтэн", "en": "冷(찰 랭)=cold\n冷(찰 랭)=cold", "de": "冷(찰 랭)=kalt\n冷(찰 랭)=kalt", "zh": "冷(찰 랭)=寒冷\n冷(찰 랭)=寒冷", "zht": "冷(찰 랭)=寒冷\n冷(찰 랭)=寒冷", "yue": "冷(찰 랭)=寒冷\n冷(찰 랭)=寒冷", "vi": "冷(찰 랭)=lạnh\n冷(찰 랭)=lạnh"}, "훈계조": {"mn": "訓(가르칠 훈)=сургах\n戒(경계할 계)=сануулах\n調(고를 조)=өнгө аяс", "en": "訓(가르칠 훈)=to teach, instruct\n戒(경계할 계)=to warn, admonish\n調(고를 조)=tone; to adjust", "de": "訓(가르칠 훈)=lehren\n戒(경계할 계)=warnen\n調(고를 조)=Ton; abstimmen", "zh": "訓(가르칠 훈)=训导\n戒(경계할 계)=告诫\n調(고를 조)=调子", "zht": "訓(가르칠 훈)=訓導\n戒(경계할 계)=告誡\n調(고를 조)=調子", "yue": "訓(가르칠 훈)=訓導\n戒(경계할 계)=告誡\n調(고를 조)=調子", "vi": "訓(가르칠 훈)=huấn (dạy)\n戒(경계할 계)=răn\n調(고를 조)=điệu"}, "으스대다": {"mn": "고유어", "en": "고유어", "de": "고유어", "zh": "고유어", "zht": "고유어", "yue": "고유어", "vi": "고유어"}, "중병": {"mn": "重(무거울 중)=хүнд\n病(병 병)=өвчин", "en": "重(무거울 중)=heavy\n病(병 병)=illness", "de": "重(무거울 중)=schwer\n病(병 병)=Krankheit", "zh": "重(무거울 중)=沉重\n病(병 병)=疾病", "zht": "重(무거울 중)=沉重\n病(병 병)=疾病", "yue": "重(무거울 중)=沉重\n病(병 병)=疾病", "vi": "重(무거울 중)=trọng (nặng)\n病(병 병)=bệnh"}, "엄살": {"mn": "고유어", "en": "고유어", "de": "고유어", "zh": "고유어", "zht": "고유어", "yue": "고유어", "vi": "고유어"}, "헐레벌떡": {"mn": "고유어", "en": "고유어", "de": "고유어", "zh": "고유어", "zht": "고유어", "yue": "고유어", "vi": "고유어"}, "허둥지둥": {"mn": "고유어", "en": "고유어", "de": "고유어", "zh": "고유어", "zht": "고유어", "yue": "고유어", "vi": "고유어"}, "어질러지다": {"mn": "고유어", "en": "고유어", "de": "고유어", "zh": "고유어", "zht": "고유어", "yue": "고유어", "vi": "고유어"}, "흉": {"mn": "고유어", "en": "고유어", "de": "고유어", "zh": "고유어", "zht": "고유어", "yue": "고유어", "vi": "고유어"}, "삼가다": {"mn": "고유어", "en": "고유어", "de": "고유어", "zh": "고유어", "zht": "고유어", "yue": "고유어", "vi": "고유어"}, "산모": {"mn": "産(낳을 산)=төрөх\n母(어미 모)=эх", "en": "産(낳을 산)=to give birth; produce\n母(어미 모)=mother", "de": "産(낳을 산)=gebären; erzeugen\n母(어미 모)=Mutter", "zh": "産(낳을 산)=生产\n母(어미 모)=母亲", "zht": "産(낳을 산)=生產\n母(어미 모)=母親", "yue": "産(낳을 산)=生產\n母(어미 모)=母親", "vi": "産(낳을 산)=sản (sinh)\n母(어미 모)=mẹ"}, "배냇저고리": {"mn": "고유어", "en": "고유어", "de": "고유어", "zh": "고유어", "zht": "고유어", "yue": "고유어", "vi": "고유어"}, "부기": {"mn": "浮(뜰 부)=хөвөх\n氣(기운 기)=хий", "en": "浮(뜰 부)=to float\n氣(기운 기)=air, energy", "de": "浮(뜰 부)=schwimmen\n氣(기운 기)=Luft, Energie", "zh": "浮(뜰 부)=浮起\n氣(기운 기)=气", "zht": "浮(뜰 부)=浮起\n氣(기운 기)=氣", "yue": "浮(뜰 부)=浮起\n氣(기운 기)=氣", "vi": "浮(뜰 부)=nổi\n氣(기운 기)=khí"}, "겹": {"mn": "고유어", "en": "고유어", "de": "고유어", "zh": "고유어", "zht": "고유어", "yue": "고유어", "vi": "고유어"}, "금줄": {"mn": "禁(금할 금)=хориглох  (+줄=олс)", "en": "禁(금할 금)=to forbid  (+줄=олс)", "de": "禁(금할 금)=verbieten  (+줄=олс)", "zh": "禁(금할 금)=禁止  (+줄=олс)", "zht": "禁(금할 금)=禁止  (+줄=олс)", "yue": "禁(금할 금)=禁止  (+줄=олс)", "vi": "禁(금할 금)=cấm  (+줄=олс)"}, "부정하다": {"mn": "不(아닐 부)=биш\n淨(깨끗할 정)=цэвэр  ※'부정(否定/不正)'과 다름", "en": "不(아닐 부)=not\n淨(깨끗할 정)=clean, pure  ※'부정(否定/不正)'과 다름", "de": "不(아닐 부)=nicht\n淨(깨끗할 정)=rein  ※'부정(否定/不正)'과 다름", "zh": "不(아닐 부)=不、否\n淨(깨끗할 정)=洁净  ※'부정(否定/不正)'과 다름", "zht": "不(아닐 부)=不、否\n淨(깨끗할 정)=潔淨  ※'부정(否定/不正)'과 다름", "yue": "不(아닐 부)=不、否\n淨(깨끗할 정)=潔淨  ※'부정(否定/不正)'과 다름", "vi": "不(아닐 부)=không\n淨(깨끗할 정)=tịnh (sạch)  ※'부정(否定/不正)'과 다름"}, "관혼상제": {"mn": "冠(갓 관)=нас\n婚(혼인 혼)=хурим\n喪(잃을 상)=оршуулга\n祭(제사 제)=тахилга", "en": "冠(갓 관)=coming-of-age (cap)\n婚(혼인 혼)=marriage\n喪(잃을 상)=mourning, funeral\n祭(제사 제)=ancestral rite", "de": "冠(갓 관)=Mannbarkeit\n婚(혼인 혼)=Heirat\n喪(잃을 상)=Trauer\n祭(제사 제)=Opferzeremonie", "zh": "冠(갓 관)=冠礼\n婚(혼인 혼)=婚姻\n喪(잃을 상)=丧事\n祭(제사 제)=祭祀", "zht": "冠(갓 관)=冠禮\n婚(혼인 혼)=婚姻\n喪(잃을 상)=喪事\n祭(제사 제)=祭祀", "yue": "冠(갓 관)=冠禮\n婚(혼인 혼)=婚姻\n喪(잃을 상)=喪事\n祭(제사 제)=祭祀", "vi": "冠(갓 관)=lễ đội mũ\n婚(혼인 혼)=hôn\n喪(잃을 상)=tang\n祭(제사 제)=tế"}, "상갓집": {"mn": "喪(잃을 상)=гашуудал  (+갓집=айл)", "en": "喪(잃을 상)=mourning, funeral  (+갓집=айл)", "de": "喪(잃을 상)=Trauer  (+갓집=айл)", "zh": "喪(잃을 상)=丧事  (+갓집=айл)", "zht": "喪(잃을 상)=喪事  (+갓집=айл)", "yue": "喪(잃을 상)=喪事  (+갓집=айл)", "vi": "喪(잃을 상)=tang  (+갓집=айл)"}, "태아": {"mn": "胎(아이밸 태)=умай\n兒(아이 아)=хүүхэд", "en": "胎(아이밸 태)=womb, fetus\n兒(아이 아)=child", "de": "胎(아이밸 태)=Mutterleib\n兒(아이 아)=Kind", "zh": "胎(아이밸 태)=胎儿\n兒(아이 아)=儿童", "zht": "胎(아이밸 태)=胎兒\n兒(아이 아)=兒童", "yue": "胎(아이밸 태)=胎兒\n兒(아이 아)=兒童", "vi": "胎(아이밸 태)=thai\n兒(아이 아)=trẻ con"}, "삼칠일": {"mn": "三(석 삼)=гурав\n七(일곱 칠)=долоо\n日(날 일)=өдөр", "en": "三(석 삼)=three\n七(일곱 칠)=seven\n日(날 일)=day", "de": "三(석 삼)=drei\n七(일곱 칠)=sieben\n日(날 일)=Tag", "zh": "三(석 삼)=数字三\n七(일곱 칠)=数字七\n日(날 일)=日", "zht": "三(석 삼)=數字三\n七(일곱 칠)=數字七\n日(날 일)=日", "yue": "三(석 삼)=數字三\n七(일곱 칠)=數字七\n日(날 일)=日", "vi": "三(석 삼)=ba\n七(일곱 칠)=bảy\n日(날 일)=ngày"}, "숯": {"mn": "고유어", "en": "고유어", "de": "고유어", "zh": "고유어", "zht": "고유어", "yue": "고유어", "vi": "고유어"}, "영정": {"mn": "影(그림자 영)=дүрс\n幀(그림 정)=зураг", "en": "影(그림자 영)=shadow, image\n幀(그림 정)=picture (scroll)", "de": "影(그림자 영)=Schatten, Bild\n幀(그림 정)=Bild", "zh": "影(그림자 영)=影像\n幀(그림 정)=画幅", "zht": "影(그림자 영)=影像\n幀(그림 정)=畫幅", "yue": "影(그림자 영)=影像\n幀(그림 정)=畫幅", "vi": "影(그림자 영)=ảnh\n幀(그림 정)=bức tranh"}, "조문객": {"mn": "弔(조상할 조)=эмгэнэл\n問(물을 문)=эргэх\n客(손 객)=зочин", "en": "弔(조상할 조)=to mourn, condole\n問(물을 문)=to ask, inquire\n客(손 객)=guest", "de": "弔(조상할 조)=kondolieren\n問(물을 문)=fragen\n客(손 객)=Gast", "zh": "弔(조상할 조)=吊唁\n問(물을 문)=询问\n客(손 객)=客人", "zht": "弔(조상할 조)=弔唁\n問(물을 문)=詢問\n客(손 객)=客人", "yue": "弔(조상할 조)=弔唁\n問(물을 문)=詢問\n客(손 객)=客人", "vi": "弔(조상할 조)=viếng\n問(물을 문)=hỏi\n客(손 객)=khách"}, "빈소": {"mn": "殯(빈소 빈)=шарил\n所(바 소)=газар", "en": "殯(빈소 빈)=lying-in-state\n所(바 소)=place", "de": "殯(빈소 빈)=Aufbahrung\n所(바 소)=Ort", "zh": "殯(빈소 빈)=殡殓\n所(바 소)=处所", "zht": "殯(빈소 빈)=殯殮\n所(바 소)=處所", "yue": "殯(빈소 빈)=殯殮\n所(바 소)=處所", "vi": "殯(빈소 빈)=quàn\n所(바 소)=nơi"}, "묵념": {"mn": "默(잠잠할 묵)=чимээгүй\n念(생각할 념)=дурсах", "en": "默(잠잠할 묵)=silent\n念(생각할 념)=to think of", "de": "默(잠잠할 묵)=still\n念(생각할 념)=gedenken", "zh": "默(잠잠할 묵)=沉默\n念(생각할 념)=思念", "zht": "默(잠잠할 묵)=沉默\n念(생각할 념)=思念", "yue": "默(잠잠할 묵)=沉默\n念(생각할 념)=思念", "vi": "默(잠잠할 묵)=mặc (lặng)\n念(생각할 념)=niệm"}, "고인": {"mn": "故(연고 고)=нас барсан\n人(사람 인)=хүн", "en": "故(연고 고)=deceased; cause\n人(사람 인)=person", "de": "故(연고 고)=verstorben; Grund\n人(사람 인)=Mensch", "zh": "故(연고 고)=已故\n人(사람 인)=人", "zht": "故(연고 고)=已故\n人(사람 인)=人", "yue": "故(연고 고)=已故\n人(사람 인)=人", "vi": "故(연고 고)=cố\n人(사람 인)=người"}, "매장": {"mn": "埋(묻을 매)=булах\n葬(장사지낼 장)=оршуулах", "en": "埋(묻을 매)=to bury\n葬(장사지낼 장)=to bury", "de": "埋(묻을 매)=vergraben\n葬(장사지낼 장)=bestatten", "zh": "埋(묻을 매)=埋葬\n葬(장사지낼 장)=埋葬", "zht": "埋(묻을 매)=埋葬\n葬(장사지낼 장)=埋葬", "yue": "埋(묻을 매)=埋葬\n葬(장사지낼 장)=埋葬", "vi": "埋(묻을 매)=chôn\n葬(장사지낼 장)=táng"}, "화장": {"mn": "火(불 화)=гал\n葬(장사지낼 장)=оршуулах  ※'화장(化粧, будалт)'과 다름", "en": "火(불 화)=fire\n葬(장사지낼 장)=to bury  ※'화장(化粧, будалт)'과 다름", "de": "火(불 화)=Feuer\n葬(장사지낼 장)=bestatten  ※'화장(化粧, будалт)'과 다름", "zh": "火(불 화)=火\n葬(장사지낼 장)=埋葬  ※'화장(化粧, будалт)'과 다름", "zht": "火(불 화)=火\n葬(장사지낼 장)=埋葬  ※'화장(化粧, будалт)'과 다름", "yue": "火(불 화)=火\n葬(장사지낼 장)=埋葬  ※'화장(化粧, будалт)'과 다름", "vi": "火(불 화)=hỏa\n葬(장사지낼 장)=táng  ※'화장(化粧, будалт)'과 다름"}, "장묘": {"mn": "葬(장사지낼 장)=оршуулах\n墓(무덤 묘)=булш", "en": "葬(장사지낼 장)=to bury\n墓(무덤 묘)=grave", "de": "葬(장사지낼 장)=bestatten\n墓(무덤 묘)=Grab", "zh": "葬(장사지낼 장)=埋葬\n墓(무덤 묘)=坟墓", "zht": "葬(장사지낼 장)=埋葬\n墓(무덤 묘)=墳墓", "yue": "葬(장사지낼 장)=埋葬\n墓(무덤 묘)=墳墓", "vi": "葬(장사지낼 장)=táng\n墓(무덤 묘)=mộ"}, "수목장": {"mn": "樹(나무 수)=мод\n木(나무 목)=мод\n葬(장사지낼 장)=оршуулах", "en": "樹(나무 수)=tree\n木(나무 목)=tree, wood\n葬(장사지낼 장)=to bury", "de": "樹(나무 수)=Baum\n木(나무 목)=Baum, Holz\n葬(장사지낼 장)=bestatten", "zh": "樹(나무 수)=树木\n木(나무 목)=树木\n葬(장사지낼 장)=埋葬", "zht": "樹(나무 수)=樹木\n木(나무 목)=樹木\n葬(장사지낼 장)=埋葬", "yue": "樹(나무 수)=樹木\n木(나무 목)=樹木\n葬(장사지낼 장)=埋葬", "vi": "樹(나무 수)=cây\n木(나무 목)=cây\n葬(장사지낼 장)=táng"}, "기리다": {"mn": "고유어", "en": "고유어", "de": "고유어", "zh": "고유어", "zht": "고유어", "yue": "고유어", "vi": "고유어"}, "애통하다": {"mn": "哀(슬플 애)=гашуудал\n痛(아플 통)=өвдөх", "en": "哀(슬플 애)=sorrow\n痛(아플 통)=pain", "de": "哀(슬플 애)=Trauer\n痛(아플 통)=Schmerz", "zh": "哀(슬플 애)=悲哀\n痛(아플 통)=疼痛", "zht": "哀(슬플 애)=悲哀\n痛(아플 통)=疼痛", "yue": "哀(슬플 애)=悲哀\n痛(아플 통)=疼痛", "vi": "哀(슬플 애)=bi ai\n痛(아플 통)=thống (đau)"}, "종말": {"mn": "終(마칠 종)=төгсгөл\n末(끝 말)=эцэс", "en": "終(마칠 종)=end\n末(끝 말)=end", "de": "終(마칠 종)=Ende\n末(끝 말)=Ende", "zh": "終(마칠 종)=终结\n末(끝 말)=末端", "zht": "終(마칠 종)=終結\n末(끝 말)=末端", "yue": "終(마칠 종)=終結\n末(끝 말)=末端", "vi": "終(마칠 종)=chung (cuối)\n末(끝 말)=cuối"}, "심다": {"mn": "고유어", "en": "고유어", "de": "고유어", "zh": "고유어", "zht": "고유어", "yue": "고유어", "vi": "고유어"}, "간병하다": {"mn": "看(볼 간)=харах\n病(병 병)=өвчин", "en": "看(볼 간)=to look after\n病(병 병)=illness", "de": "看(볼 간)=betrachten\n病(병 병)=Krankheit", "zh": "看(볼 간)=看护\n病(병 병)=疾病", "zht": "看(볼 간)=看護\n病(병 병)=疾病", "yue": "看(볼 간)=看護\n病(병 병)=疾病", "vi": "看(볼 간)=khán (xem)\n病(병 병)=bệnh"}, "비웃음": {"mn": "고유어", "en": "고유어", "de": "고유어", "zh": "고유어", "zht": "고유어", "yue": "고유어", "vi": "고유어"}, "뇌물": {"mn": "賂(뇌물 뢰)=хээл хахууль\n物(물건 물)=эд зүйл", "en": "賂(뇌물 뢰)=bribe\n物(물건 물)=thing", "de": "賂(뇌물 뢰)=Bestechung\n物(물건 물)=Ding", "zh": "賂(뇌물 뢰)=贿赂\n物(물건 물)=物品", "zht": "賂(뇌물 뢰)=賄賂\n物(물건 물)=物品", "yue": "賂(뇌물 뢰)=賄賂\n物(물건 물)=物品", "vi": "賂(뇌물 뢰)=lộ (hối lộ)\n物(물건 물)=vật"}, "성사시키다": {"mn": "成(이룰 성)=бүтээх\n事(일 사)=хэрэг", "en": "成(이룰 성)=to accomplish\n事(일 사)=affair, matter", "de": "成(이룰 성)=vollbringen\n事(일 사)=Angelegenheit", "zh": "成(이룰 성)=成就\n事(일 사)=事情", "zht": "成(이룰 성)=成就\n事(일 사)=事情", "yue": "成(이룰 성)=成就\n事(일 사)=事情", "vi": "成(이룰 성)=thành\n事(일 사)=việc"}, "의가 상하다": {"mn": "고유어 (관용구)", "en": "고유어 (관용구)", "de": "고유어 (관용구)", "zh": "고유어 (관용구)", "zht": "고유어 (관용구)", "yue": "고유어 (관용구)", "vi": "고유어 (관용구)"}, "낙제하다": {"mn": "落(떨어질 락)=унах\n第(차례 제)=шалгалт", "en": "落(떨어질 락)=to fall\n第(차례 제)=rank; examination", "de": "落(떨어질 락)=fallen\n第(차례 제)=Rang; Prüfung", "zh": "落(떨어질 락)=落下\n第(차례 제)=次第", "zht": "落(떨어질 락)=落下\n第(차례 제)=次第", "yue": "落(떨어질 락)=落下\n第(차례 제)=次第", "vi": "落(떨어질 락)=lạc (rơi)\n第(차례 제)=đệ (thứ)"}, "거리끼다": {"mn": "고유어", "en": "고유어", "de": "고유어", "zh": "고유어", "zht": "고유어", "yue": "고유어", "vi": "고유어"}, "꾸리다": {"mn": "고유어", "en": "고유어", "de": "고유어", "zh": "고유어", "zht": "고유어", "yue": "고유어", "vi": "고유어"}, "수석": {"mn": "首(머리 수)=тэргүүн\n席(자리 석)=суудал", "en": "首(머리 수)=head, first\n席(자리 석)=seat", "de": "首(머리 수)=Kopf, erster\n席(자리 석)=Sitz", "zh": "首(머리 수)=首位\n席(자리 석)=座位", "zht": "首(머리 수)=首位\n席(자리 석)=座位", "yue": "首(머리 수)=首位\n席(자리 석)=座位", "vi": "首(머리 수)=thủ (đầu)\n席(자리 석)=chỗ ngồi"}, "마다하다": {"mn": "고유어", "en": "고유어", "de": "고유어", "zh": "고유어", "zht": "고유어", "yue": "고유어", "vi": "고유어"}, "의뢰인": {"mn": "依(의지할 의)=түшиг\n賴(의뢰할 뢰)=даалгах\n人(사람 인)=хүн", "en": "依(의지할 의)=to rely on\n賴(의뢰할 뢰)=to rely, entrust\n人(사람 인)=person", "de": "依(의지할 의)=sich stützen\n賴(의뢰할 뢰)=anvertrauen\n人(사람 인)=Mensch", "zh": "依(의지할 의)=依靠\n賴(의뢰할 뢰)=依赖\n人(사람 인)=人", "zht": "依(의지할 의)=依靠\n賴(의뢰할 뢰)=依賴\n人(사람 인)=人", "yue": "依(의지할 의)=依靠\n賴(의뢰할 뢰)=依賴\n人(사람 인)=人", "vi": "依(의지할 의)=nương tựa\n賴(의뢰할 뢰)=lại (nhờ)\n人(사람 인)=người"}, "전전하다": {"mn": "轉(구를 전)=эргэх\n轉(구를 전)=эргэх", "en": "轉(구를 전)=to turn, shift\n轉(구를 전)=to turn, shift", "de": "轉(구를 전)=drehen\n轉(구를 전)=drehen", "zh": "轉(구를 전)=转变\n轉(구를 전)=转变", "zht": "轉(구를 전)=轉變\n轉(구를 전)=轉變", "yue": "轉(구를 전)=轉變\n轉(구를 전)=轉變", "vi": "轉(구를 전)=chuyển\n轉(구를 전)=chuyển"}, "사법연수원": {"mn": "司(맡을 사)=хууль\n法(법 법)=хууль\n硏(갈 연)=судлах\n修(닦을 수)=суралцах\n院(집 원)=байгууллага", "en": "司(맡을 사)=to manage; judicial\n法(법 법)=law\n硏(갈 연)=to research\n修(닦을 수)=to cultivate, study\n院(집 원)=institution", "de": "司(맡을 사)=verwalten\n法(법 법)=Gesetz\n硏(갈 연)=forschen\n修(닦을 수)=sich üben\n院(집 원)=Anstalt", "zh": "司(맡을 사)=掌管\n法(법 법)=法律\n硏(갈 연)=研究\n修(닦을 수)=修习\n院(집 원)=院所", "zht": "司(맡을 사)=掌管\n法(법 법)=法律\n硏(갈 연)=研究\n修(닦을 수)=修習\n院(집 원)=院所", "yue": "司(맡을 사)=掌管\n法(법 법)=法律\n硏(갈 연)=研究\n修(닦을 수)=修習\n院(집 원)=院所", "vi": "司(맡을 사)=tư (pháp)\n法(법 법)=pháp\n硏(갈 연)=nghiên\n修(닦을 수)=tu học\n院(집 원)=viện"}, "야학": {"mn": "夜(밤 야)=шөнө\n學(배울 학)=сурах", "en": "夜(밤 야)=night\n學(배울 학)=to learn", "de": "夜(밤 야)=Nacht\n學(배울 학)=lernen", "zh": "夜(밤 야)=夜晚\n學(배울 학)=学习", "zht": "夜(밤 야)=夜晚\n學(배울 학)=學習", "yue": "夜(밤 야)=夜晚\n學(배울 학)=學習", "vi": "夜(밤 야)=đêm\n學(배울 학)=học"}, "파란만장하다": {"mn": "波(물결 파)=давалгаа\n瀾(물결 란)=давалгаа\n萬(일만 만)=түм\n丈(길 장)=алд", "en": "波(물결 파)=wave\n瀾(물결 란)=billow\n萬(일만 만)=ten thousand\n丈(길 장)=zhang (length)", "de": "波(물결 파)=Welle\n瀾(물결 란)=Woge\n萬(일만 만)=zehntausend\n丈(길 장)=Längenmaß", "zh": "波(물결 파)=波浪\n瀾(물결 란)=波澜\n萬(일만 만)=万\n丈(길 장)=长度单位", "zht": "波(물결 파)=波浪\n瀾(물결 란)=波瀾\n萬(일만 만)=萬\n丈(길 장)=長度單位", "yue": "波(물결 파)=波浪\n瀾(물결 란)=波瀾\n萬(일만 만)=萬\n丈(길 장)=長度單位", "vi": "波(물결 파)=sóng\n瀾(물결 란)=sóng lớn\n萬(일만 만)=vạn\n丈(길 장)=trượng"}, "낙방하다": {"mn": "落(떨어질 락)=унах\n榜(방붙일 방)=жагсаалт", "en": "落(떨어질 락)=to fall\n榜(방붙일 방)=posted list (results)", "de": "落(떨어질 락)=fallen\n榜(방붙일 방)=Aushangliste", "zh": "落(떨어질 락)=落下\n榜(방붙일 방)=榜单", "zht": "落(떨어질 락)=落下\n榜(방붙일 방)=榜單", "yue": "落(떨어질 락)=落下\n榜(방붙일 방)=榜單", "vi": "落(떨어질 락)=lạc (rơi)\n榜(방붙일 방)=bảng yết"}, "여의다": {"mn": "고유어", "en": "고유어", "de": "고유어", "zh": "고유어", "zht": "고유어", "yue": "고유어", "vi": "고유어"}, "고달프다": {"mn": "고유어", "en": "고유어", "de": "고유어", "zh": "고유어", "zht": "고유어", "yue": "고유어", "vi": "고유어"}, "굴곡이 있다": {"mn": "屈(굽을 굴)=нугарах\n曲(굽을 곡)=матигар", "en": "屈(굽을 굴)=to bend\n曲(굽을 곡)=bent, crooked", "de": "屈(굽을 굴)=beugen\n曲(굽을 곡)=krumm", "zh": "屈(굽을 굴)=弯曲\n曲(굽을 곡)=弯曲", "zht": "屈(굽을 굴)=彎曲\n曲(굽을 곡)=彎曲", "yue": "屈(굽을 굴)=彎曲\n曲(굽을 곡)=彎曲", "vi": "屈(굽을 굴)=cong\n曲(굽을 곡)=cong"}, "사법 시험": {"mn": "司(맡을 사)=хууль\n法(법 법)=хууль\n試(시험 시)=шалгалт\n驗(시험 험)=шалгах", "en": "司(맡을 사)=to manage; judicial\n法(법 법)=law\n試(시험 시)=test\n驗(시험 험)=to examine", "de": "司(맡을 사)=verwalten\n法(법 법)=Gesetz\n試(시험 시)=Prüfung\n驗(시험 험)=prüfen", "zh": "司(맡을 사)=掌管\n法(법 법)=法律\n試(시험 시)=考试\n驗(시험 험)=检验", "zht": "司(맡을 사)=掌管\n法(법 법)=法律\n試(시험 시)=考試\n驗(시험 험)=檢驗", "yue": "司(맡을 사)=掌管\n法(법 법)=法律\n試(시험 시)=考試\n驗(시험 험)=檢驗", "vi": "司(맡을 사)=tư (pháp)\n法(법 법)=pháp\n試(시험 시)=thí (thi)\n驗(시험 험)=nghiệm"}, "펄펄": {"mn": "고유어", "en": "고유어", "de": "고유어", "zh": "고유어", "zht": "고유어", "yue": "고유어", "vi": "고유어"}, "열망하다": {"mn": "熱(더울 열)=халуун\n望(바랄 망)=хүсэх", "en": "熱(더울 열)=hot\n望(바랄 망)=to hope, wish", "de": "熱(더울 열)=heiß\n望(바랄 망)=hoffen", "zh": "熱(더울 열)=热\n望(바랄 망)=盼望", "zht": "熱(더울 열)=熱\n望(바랄 망)=盼望", "yue": "熱(더울 열)=熱\n望(바랄 망)=盼望", "vi": "熱(더울 열)=nhiệt\n望(바랄 망)=mong"}, "글로벌": {"mn": "외래어 (global)", "en": "외래어 (global)", "de": "외래어 (global)", "zh": "외래어 (global)", "zht": "외래어 (global)", "yue": "외래어 (global)", "vi": "외래어 (global)"}, "라운지": {"mn": "외래어 (lounge)", "en": "외래어 (lounge)", "de": "외래어 (lounge)", "zh": "외래어 (lounge)", "zht": "외래어 (lounge)", "yue": "외래어 (lounge)", "vi": "외래어 (lounge)"}, "응하다": {"mn": "應(응할 응)=хариулах", "en": "應(응할 응)=to respond", "de": "應(응할 응)=antworten", "zh": "應(응할 응)=回应", "zht": "應(응할 응)=回應", "yue": "應(응할 응)=回應", "vi": "應(응할 응)=ứng"}, "전업": {"mn": "轉(구를 전)=шилжих\n業(업 업)=ажил  ※'전업(專業, мэргэжлийн)'과 다름", "en": "轉(구를 전)=to turn, shift\n業(업 업)=work, occupation  ※'전업(專業, мэргэжлийн)'과 다름", "de": "轉(구를 전)=drehen\n業(업 업)=Arbeit, Gewerbe  ※'전업(專業, мэргэжлийн)'과 다름", "zh": "轉(구를 전)=转变\n業(업 업)=事业  ※'전업(專業, мэргэжлийн)'과 다름", "zht": "轉(구를 전)=轉變\n業(업 업)=事業  ※'전업(專業, мэргэжлийн)'과 다름", "yue": "轉(구를 전)=轉變\n業(업 업)=事業  ※'전업(專業, мэргэжлийн)'과 다름", "vi": "轉(구를 전)=chuyển\n業(업 업)=nghiệp  ※'전업(專業, мэргэжлийн)'과 다름"}, "모색하다": {"mn": "摸(더듬을 모)=тэмтрэх\n索(찾을 색)=хайх", "en": "摸(더듬을 모)=to grope\n索(찾을 색)=to search", "de": "摸(더듬을 모)=tasten\n索(찾을 색)=suchen", "zh": "摸(더듬을 모)=摸索\n索(찾을 색)=寻找", "zht": "摸(더듬을 모)=摸索\n索(찾을 색)=尋找", "yue": "摸(더듬을 모)=摸索\n索(찾을 색)=尋找", "vi": "摸(더듬을 모)=mò\n索(찾을 색)=tác (tìm)"}, "눈에 흙이 들어가다": {"mn": "고유어 (관용구)", "en": "고유어 (관용구)", "de": "고유어 (관용구)", "zh": "고유어 (관용구)", "zht": "고유어 (관용구)", "yue": "고유어 (관용구)", "vi": "고유어 (관용구)"}, "목숨을 끊다": {"mn": "고유어 (관용구)", "en": "고유어 (관용구)", "de": "고유어 (관용구)", "zh": "고유어 (관용구)", "zht": "고유어 (관용구)", "yue": "고유어 (관용구)", "vi": "고유어 (관용구)"}, "숨이 멎다": {"mn": "고유어 (관용구)", "en": "고유어 (관용구)", "de": "고유어 (관용구)", "zh": "고유어 (관용구)", "zht": "고유어 (관용구)", "yue": "고유어 (관용구)", "vi": "고유어 (관용구)"}, "최후를 맞다": {"mn": "最(가장 최)=хамгийн\n後(뒤 후)=сүүл  (+맞다)", "en": "最(가장 최)=most\n後(뒤 후)=after, behind  (+맞다)", "de": "最(가장 최)=am meisten\n後(뒤 후)=nach, hinter  (+맞다)", "zh": "最(가장 최)=最\n後(뒤 후)=后面  (+맞다)", "zht": "最(가장 최)=最\n後(뒤 후)=後面  (+맞다)", "yue": "最(가장 최)=最\n後(뒤 후)=後面  (+맞다)", "vi": "最(가장 최)=nhất\n後(뒤 후)=sau  (+맞다)"}, "한 줌의 재가 되다": {"mn": "고유어 (관용구)", "en": "고유어 (관용구)", "de": "고유어 (관용구)", "zh": "고유어 (관용구)", "zht": "고유어 (관용구)", "yue": "고유어 (관용구)", "vi": "고유어 (관용구)"}, "대기만성": {"mn": "大(큰 대)=том\n器(그릇 기)=сав\n晩(늦을 만)=орой\n成(이룰 성)=бүтэх", "en": "大(큰 대)=big\n器(그릇 기)=vessel; capacity\n晩(늦을 만)=late\n成(이룰 성)=to accomplish", "de": "大(큰 대)=groß\n器(그릇 기)=Gefäß\n晩(늦을 만)=spät\n成(이룰 성)=vollbringen", "zh": "大(큰 대)=大\n器(그릇 기)=器皿\n晩(늦을 만)=晚\n成(이룰 성)=成就", "zht": "大(큰 대)=大\n器(그릇 기)=器皿\n晩(늦을 만)=晚\n成(이룰 성)=成就", "yue": "大(큰 대)=大\n器(그릇 기)=器皿\n晩(늦을 만)=晚\n成(이룰 성)=成就", "vi": "大(큰 대)=lớn\n器(그릇 기)=vật chứa\n晩(늦을 만)=muộn\n成(이룰 성)=thành"}, "전화위복": {"mn": "轉(구를 전)=эргэх\n禍(재앙 화)=гай\n爲(할 위)=болгох\n福(복 복)=хишиг", "en": "轉(구를 전)=to turn, shift\n禍(재앙 화)=calamity\n爲(할 위)=to do, become\n福(복 복)=blessing, fortune", "de": "轉(구를 전)=drehen\n禍(재앙 화)=Unheil\n爲(할 위)=tun, werden\n福(복 복)=Segen, Glück", "zh": "轉(구를 전)=转变\n禍(재앙 화)=灾祸\n爲(할 위)=作为\n福(복 복)=福气", "zht": "轉(구를 전)=轉變\n禍(재앙 화)=災禍\n爲(할 위)=作為\n福(복 복)=福氣", "yue": "轉(구를 전)=轉變\n禍(재앙 화)=災禍\n爲(할 위)=作為\n福(복 복)=福氣", "vi": "轉(구를 전)=chuyển\n禍(재앙 화)=họa\n爲(할 위)=làm\n福(복 복)=phúc"}, "파란만장": {"mn": "波(물결 파)=давалгаа\n瀾(물결 란)=давалгаа\n萬(일만 만)=түм\n丈(길 장)=алд", "en": "波(물결 파)=wave\n瀾(물결 란)=billow\n萬(일만 만)=ten thousand\n丈(길 장)=zhang (length)", "de": "波(물결 파)=Welle\n瀾(물결 란)=Woge\n萬(일만 만)=zehntausend\n丈(길 장)=Längenmaß", "zh": "波(물결 파)=波浪\n瀾(물결 란)=波澜\n萬(일만 만)=万\n丈(길 장)=长度单位", "zht": "波(물결 파)=波浪\n瀾(물결 란)=波瀾\n萬(일만 만)=萬\n丈(길 장)=長度單位", "yue": "波(물결 파)=波浪\n瀾(물결 란)=波瀾\n萬(일만 만)=萬\n丈(길 장)=長度單位", "vi": "波(물결 파)=sóng\n瀾(물결 란)=sóng lớn\n萬(일만 만)=vạn\n丈(길 장)=trượng"}, "고진감래": {"mn": "苦(쓸 고)=гашуун\n盡(다할 진)=дуусах\n甘(달 감)=чихэрлэг\n來(올 래)=ирэх", "en": "苦(쓸 고)=bitter\n盡(다할 진)=to exhaust\n甘(달 감)=sweet\n來(올 래)=to come", "de": "苦(쓸 고)=bitter\n盡(다할 진)=erschöpfen\n甘(달 감)=süß\n來(올 래)=kommen", "zh": "苦(쓸 고)=苦\n盡(다할 진)=用尽\n甘(달 감)=甘甜\n來(올 래)=来到", "zht": "苦(쓸 고)=苦\n盡(다할 진)=用盡\n甘(달 감)=甘甜\n來(올 래)=來到", "yue": "苦(쓸 고)=苦\n盡(다할 진)=用盡\n甘(달 감)=甘甜\n來(올 래)=來到", "vi": "苦(쓸 고)=khổ (đắng)\n盡(다할 진)=tận (hết)\n甘(달 감)=ngọt\n來(올 래)=đến"}, "백년해로": {"mn": "百(일백 백)=зуу\n年(해 년)=жил\n偕(함께 해)=хамт\n老(늙을 로)=хөгших  ※원래 목록의 '백년해오'를 '백년해로'로 추정", "en": "百(일백 백)=hundred\n年(해 년)=year\n偕(함께 해)=together\n老(늙을 로)=to grow old  ※원래 목록의 '백년해오'를 '백년해로'로 추정", "de": "百(일백 백)=hundert\n年(해 년)=Jahr\n偕(함께 해)=zusammen\n老(늙을 로)=alt werden  ※원래 목록의 '백년해오'를 '백년해로'로 추정", "zh": "百(일백 백)=百\n年(해 년)=年\n偕(함께 해)=一同\n老(늙을 로)=年老  ※원래 목록의 '백년해오'를 '백년해로'로 추정", "zht": "百(일백 백)=百\n年(해 년)=年\n偕(함께 해)=一同\n老(늙을 로)=年老  ※원래 목록의 '백년해오'를 '백년해로'로 추정", "yue": "百(일백 백)=百\n年(해 년)=年\n偕(함께 해)=一同\n老(늙을 로)=年老  ※원래 목록의 '백년해오'를 '백년해로'로 추정", "vi": "百(일백 백)=trăm\n年(해 년)=năm\n偕(함께 해)=cùng nhau\n老(늙을 로)=lão (già)  ※원래 목록의 '백년해오'를 '백년해로'로 추정"}, "자수성가": {"mn": "自(스스로 자)=өөрөө\n手(손 수)=гар\n成(이룰 성)=босгох\n家(집 가)=гэр  ※원래 목록의 '자수성사'를 '자수성가'로 추정", "en": "自(스스로 자)=self\n手(손 수)=hand\n成(이룰 성)=to accomplish\n家(집 가)=house, family  ※원래 목록의 '자수성사'를 '자수성가'로 추정", "de": "自(스스로 자)=selbst\n手(손 수)=Hand\n成(이룰 성)=vollbringen\n家(집 가)=Haus, Familie  ※원래 목록의 '자수성사'를 '자수성가'로 추정", "zh": "自(스스로 자)=自己\n手(손 수)=手\n成(이룰 성)=成就\n家(집 가)=家庭  ※원래 목록의 '자수성사'를 '자수성가'로 추정", "zht": "自(스스로 자)=自己\n手(손 수)=手\n成(이룰 성)=成就\n家(집 가)=家庭  ※원래 목록의 '자수성사'를 '자수성가'로 추정", "yue": "自(스스로 자)=自己\n手(손 수)=手\n成(이룰 성)=成就\n家(집 가)=家庭  ※원래 목록의 '자수성사'를 '자수성가'로 추정", "vi": "自(스스로 자)=tự\n手(손 수)=tay\n成(이룰 성)=thành\n家(집 가)=nhà  ※원래 목록의 '자수성사'를 '자수성가'로 추정"}};
+const UISTR={"tab_card": ["Карт", "Cards", "Karten", "卡片", "卡片", "卡片", "Thẻ"], "tab_quiz": ["MC тест", "MC Quiz", "MC-Quiz", "选择题", "選擇題", "選擇題", "Trắc nghiệm"], "tab_fill": ["TOPIK тест", "Fill-in", "Lückentext", "填空题", "填空題", "填空題", "Điền từ"], "tab_list": ["Жагсаалт", "List", "Liste", "词汇表", "詞彙表", "詞彙表", "Danh sách"], "stat_all": ["Нийт", "Total", "Gesamt", "全部", "全部", "全部", "Tổng"], "stat_known": ["Мэдэх", "Known", "Bekannt", "已掌握", "已掌握", "識咗", "Đã biết"], "stat_unknown": ["Мэдэхгүй", "Unknown", "Unbekannt", "未掌握", "未掌握", "未識", "Chưa biết"], "stat_prog": ["Явц", "Progress", "Fortschritt", "进度", "進度", "進度", "Tiến độ"], "install": ["Суулгах", "Install", "Installieren", "安装", "安裝", "安裝", "Cài đặt"], "fc_all": ["Бүгд", "All", "Alle", "全部", "全部", "全部", "Tất cả"], "fc_unknown": ["Мэдэхгүй", "Unknown", "Unbekannt", "未掌握", "未掌握", "未識", "Chưa biết"], "fc_front": ["Солонгос үг", "Korean word", "Koreanisch", "韩语词", "韓語詞", "韓文詞", "Từ tiếng Hàn"], "fc_back": ["Орчуулга", "Meaning", "Bedeutung", "释义", "釋義", "釋義", "Nghĩa"], "fc_tap": ["👆 дарж орчуулга харах", "👆 tap to see meaning", "👆 tippen für Bedeutung", "👆 点按查看释义", "👆 點按查看釋義", "👆 撳一下睇釋義", "👆 chạm để xem nghĩa"], "ab_no": ["Мэдэхгүй", "Don't know", "Weiß nicht", "不会", "不會", "唔識", "Không biết"], "ab_skip": ["Алгасах", "Skip", "Überspringen", "跳过", "跳過", "跳過", "Bỏ qua"], "ab_ok": ["Мэдэх", "Know", "Weiß", "会", "會", "識", "Biết"], "nav_prev": ["‹ Өмнөх", "‹ Prev", "‹ Zurück", "‹ 上一个", "‹ 上一個", "‹ 上一個", "‹ Trước"], "nav_shuffle": ["⇄ Холих", "⇄ Shuffle", "⇄ Mischen", "⇄ 打乱", "⇄ 打亂", "⇄ 打亂", "⇄ Xáo trộn"], "nav_next": ["Дараах ›", "Next ›", "Weiter ›", "下一个 ›", "下一個 ›", "下一個 ›", "Tiếp ›"], "done_restart": ["Дахин эхлэх", "Restart", "Neu starten", "重新开始", "重新開始", "重新開始", "Bắt đầu lại"], "done_fc_t": ["Дууслаа!", "Done!", "Fertig!", "完成！", "完成！", "完成！", "Hoàn thành!"], "quiz_prompt": ["Утгыг нь сонго", "Choose the meaning", "Bedeutung wählen", "选择释义", "選擇釋義", "揀個釋義", "Chọn nghĩa"], "q_next": ["Дараах →", "Next →", "Weiter →", "下一题 →", "下一題 →", "下一題 →", "Câu tiếp →"], "q_done_t": ["MC тест дууслаа!", "Quiz done!", "Quiz beendet!", "测验完成！", "測驗完成！", "測驗完成！", "Xong trắc nghiệm!"], "q_done_restart": ["Дахин тест өгөх", "Retake", "Wiederholen", "再测一次", "再測一次", "再測一次", "Làm lại"], "fill_spk": ["🔊 Өгүүлбэр сонсох", "🔊 Listen", "🔊 Satz anhören", "🔊 朗读句子", "🔊 朗讀句子", "🔊 讀句子", "🔊 Nghe câu"], "fill_hint_btn": ["💡 Тайлбар харах", "💡 Show hint", "💡 Hinweis", "💡 提示", "💡 提示", "💡 提示", "💡 Gợi ý"], "fill_next": ["Дараах →", "Next →", "Weiter →", "下一题 →", "下一題 →", "下一題 →", "Câu tiếp →"], "fill_restart": ["🔄 Дахин эхлэх", "🔄 Restart", "🔄 Neu", "🔄 重新开始", "🔄 重新開始", "🔄 重新開始", "🔄 Bắt đầu lại"], "fill_done_t": ["TOPIK тест дууслаа!", "Test done!", "Test fertig!", "测验完成！", "測驗完成！", "測驗完成！", "Xong bài!"], "reset": ["🗑 Бүх дэвшлийг цэвэрлэх", "🗑 Reset all progress", "🗑 Fortschritt löschen", "🗑 清除所有进度", "🗑 清除所有進度", "🗑 清除所有進度", "🗑 Xóa toàn bộ tiến độ"], "lf_all": ["Бүгд", "All", "Alle", "全部", "全部", "全部", "Tất cả"], "lf_known": ["Мэдэх", "Known", "Bekannt", "已掌握", "已掌握", "識咗", "Đã biết"], "lf_unknown": ["Мэдэхгүй", "Unknown", "Unbekannt", "未掌握", "未掌握", "未識", "Chưa biết"], "lf_new": ["Шинэ", "New", "Neu", "新词", "新詞", "新詞", "Từ mới"], "hint_lbl": ["뜻", "Meaning", "Bedeutung", "释义", "釋義", "釋義", "Nghĩa"], "empty_none": ["Үг олдсонгүй", "No words found", "Keine Wörter", "未找到单词", "未找到單字", "搵唔到字", "Không tìm thấy từ"], "empty_uk": ["Мэдэхгүй үг байхгүй байна. Карт дээр ✗ тэмдэглэнэ үү", "No 'unknown' words. Mark ✗ on cards", "Keine 'unbekannten' Wörter. Markiere ✗", "没有未掌握的词，请在卡片上标 ✗", "沒有未掌握的詞，請在卡片標 ✗", "冇未識嘅字，喺卡片㩒 ✗", "Chưa có từ 'chưa biết'. Đánh ✗ trên thẻ"], "reset_confirm": ["Бүх тэмдэглэгээ (мэдэх / мэдэхгүй) устах болно. Үргэлжлүүлэх үү?", "All marks (known / unknown) will be erased. Continue?", "Alle Markierungen werden gelöscht. Fortfahren?", "将清除所有标记（已掌握/未掌握），继续？", "將清除所有標記，繼續？", "會清除所有標記，繼續？", "Sẽ xóa mọi đánh dấu. Tiếp tục?"], "list_none": ["Тохирох үг олдсонгүй", "No matching words", "Keine passenden Wörter", "没有匹配的词", "沒有相符的詞", "冇相符嘅字", "Không có từ phù hợp"], "srch_ph": ["Үг хайх...", "Search words...", "Wörter suchen...", "搜索单词...", "搜尋單字...", "搜尋單字...", "Tìm từ..."], "fc_srch_ph": ["🔍 Картаас үг хайх...", "🔍 Search cards...", "🔍 Karten suchen...", "🔍 搜索卡片...", "🔍 搜尋卡片...", "🔍 搜尋卡片...", "🔍 Tìm thẻ..."]};
+const LANGS=[["mn", "Монгол"], ["en", "English"], ["de", "Deutsch"], ["zh", "中文(简体)"], ["zht", "中文(繁體)"], ["yue", "廣東話"], ["vi", "Tiếng Việt"]];
+const LIDX={"mn": 0, "en": 1, "de": 2, "zh": 3, "zht": 4, "yue": 5, "vi": 6};
+let LANG=(function(){try{return localStorage.getItem('ewha-lang')||'mn';}catch(e){return 'mn';}})();
+if(!(LANG in LIDX))LANG='mn';
+function meaning(w){var t=TR[w];if(!t)return '';return t[LANG]||t.mn||'';}
+function hanjaOf(w){var t=HJ[w];if(t&&t[LANG])return t[LANG];var v=VOCAB.find(function(x){return x.word===w;});return v?v.hanja:'';}
+function U(k){var a=UISTR[k];if(!a)return k;return a[LIDX[LANG]]||a[0];}
+const TOTAL=VOCAB.length;
+
+const STORAGE_KEY='ewha6-je7-status-v1';
+let status={};
+try{const raw=localStorage.getItem(STORAGE_KEY);if(raw)status=JSON.parse(raw)||{};}catch(e){status={};}
+function saveStatus(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(status));}catch(e){}}
+let deck=[...VOCAB], fcIdx=0, fcFlipped=false;
+let fcSetFilter='all', fcSearchTerm='';
+let qDeck=[], qIdx=0, qScore=0, qAns=false;
+let fillDeck=[], fillIdx=0, fillCorrect=0, fillAns=false;
+let lFilt='all', lSearch='';
+
+function gst(w){return status[w]||'new';}
+function sst(w,s){status[w]=s;saveStatus();updStats();}
+function updStats(){
+  const kn=Object.values(status).filter(v=>v==='known').length;
+  const uk=Object.values(status).filter(v=>v==='unknown').length;
+  document.getElementById('s-kn').textContent=kn;
+  document.getElementById('s-uk').textContent=uk;
+  document.getElementById('s-pct').textContent=Math.round(kn/TOTAL*100)+'%';
+  const rev=kn+uk;
+  document.getElementById('prog-txt').textContent=rev+'/'+TOTAL;
+  document.getElementById('pfill').style.width=(rev/TOTAL*100)+'%';
+}
+function shuf(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+// ---- Text-to-Speech (Korean) ----
+function enc(s){return encodeURIComponent(s).replace(/'/g,'%27');}
+let koVoice=null, ttsOK=('speechSynthesis' in window);
+function pickVoice(){
+  if(!ttsOK)return;
+  try{const vs=window.speechSynthesis.getVoices()||[];
+    koVoice=vs.find(v=>v.lang==='ko-KR')||vs.find(v=>(v.lang||'').toLowerCase().indexOf('ko')===0)||null;
+  }catch(e){}
+}
+if(ttsOK){pickVoice();try{window.speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}}
+function speak(text,ev){
+  if(ev&&ev.stopPropagation)ev.stopPropagation();
+  if(!ttsOK||!text)return;
+  try{window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='ko-KR'; if(koVoice)u.voice=koVoice; u.rate=0.9; u.pitch=1.0;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function speakEnc(e64,ev){speak(decodeURIComponent(e64),ev);}
+function speakWord(ev){if(deck[fcIdx])speak(deck[fcIdx].word,ev);}
+function speakQWord(ev){if(qDeck[qIdx])speak(qDeck[qIdx].word,ev);}
+function speakFillSent(ev){if(fillDeck[fillIdx])speak(fillDeck[fillIdx].s,ev);}
+
+function goTab(t,el){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  ['card','quiz','fill','list'].forEach(id=>document.getElementById('pg-'+id).classList.toggle('hidden',id!==t));
+  if(t==='quiz') startQ();
+  if(t==='fill') startFill();
+  if(t==='list') renderList();
+}
+
+function rebuildDeck(){
+  let base;
+  if(fcSetFilter==='s1') base=VOCAB.filter(v=>v.set===3);
+  else if(fcSetFilter==='s2') base=VOCAB.filter(v=>v.set===4);
+  else if(fcSetFilter==='uk') base=VOCAB.filter(v=>gst(v.word)==='unknown');
+  else base=[...VOCAB];
+  const t=fcSearchTerm;
+  if(t) base=base.filter(v=>v.word.toLowerCase().includes(t)||(v.mongolian||'').toLowerCase().includes(t)||meaning(v.word).toLowerCase().includes(t)||v.korean_def.toLowerCase().includes(t));
+  deck=base; fcIdx=0;
+  document.getElementById('fc-done').classList.remove('on');
+  showFC();
+}
+function setDeck(f,btn){
+  document.querySelectorAll('.fc-set').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  fcSetFilter=f;
+  rebuildDeck();
+}
+function fcSearch(v){
+  fcSearchTerm=v.toLowerCase().trim();
+  document.getElementById('fc-search-clear').classList.toggle('on',fcSearchTerm.length>0);
+  rebuildDeck();
+}
+function clearFcSearch(){
+  fcSearchTerm='';
+  document.getElementById('fc-search').value='';
+  document.getElementById('fc-search-clear').classList.remove('on');
+  rebuildDeck();
+}
+function showFC(){
+  document.getElementById('fc-done').classList.remove('on');
+  const emptyEl=document.getElementById('fc-empty');
+  const sceneEl=document.querySelector('.scene');
+  const btnsEl=document.getElementById('fc-btns');
+  const navEl=document.getElementById('fc-nav');
+  if(!deck.length){
+    emptyEl.style.display='flex'; sceneEl.style.display='none';
+    btnsEl.style.display='none'; navEl.style.display='none';
+    document.getElementById('fc-cnt').textContent='/ 0';
+    const inp=document.getElementById('fc-num-input');
+    if(inp){inp.value='';inp.max=0;}
+    const filt=document.querySelector('.fc-set.on');
+    if(fcSearchTerm){
+      document.getElementById('fc-empty-txt').textContent='"'+fcSearchTerm+'" — '+U('empty_none');
+    } else if(fcSetFilter==='uk'){
+      document.getElementById('fc-empty-txt').textContent=U('empty_uk');
+    } else {
+      document.getElementById('fc-empty-txt').textContent=U('empty_none');
+    }
+    return;
+  }
+  emptyEl.style.display='none'; sceneEl.style.display='';
+  navEl.style.display='';
+  if(fcIdx>=deck.length){showFCDone();return;}
+  const d=deck[fcIdx];
+  fcFlipped=false;
+  document.getElementById('fc-card').classList.remove('flip');
+  document.getElementById('fc-w').textContent=d.word;
+  document.getElementById('fc-p').textContent=d.pos;
+  document.getElementById('bk-m').textContent=meaning(d.word);
+  document.getElementById('bk-h').innerHTML=hanjaOf(d.word).replace(/\n/g,'<br>');
+  document.getElementById('bk-k').textContent=d.korean_def;
+  const sentences = SENTS[d.word] || [d.example];
+  function escReg2(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+  function highlightWord(sent, word){
+    let targets = [word];
+    if(word.includes(' ')){
+      targets = word.split(' ').filter(p=>p.length>1);
+    }
+    let result = sent;
+    for(const w of targets){
+      let stem=w;
+      if(w.endsWith('하다')) stem=w.slice(0,-2);
+      else if(w.endsWith('되다')) stem=w.slice(0,-2);
+      else if(w.endsWith('이다')) stem=w.slice(0,-2);
+      else if(w.length>1 && w.endsWith('다')) stem=w.slice(0,-1);
+      const esc=escReg2(stem);
+      const reg=new RegExp(esc+'[가-힣]*','g');
+      if(reg.test(result)){
+        result=result.replace(new RegExp(esc+'[가-힣]*','g'), m=>`<span class="hl">${m}</span>`);
+        break;
+      }
+    }
+    return result;
+  }
+  const exHtml = sentences.map((s,i)=>
+    `<div class="ex-sent-item"><button class="spk" onclick="speakEnc('${enc(s)}',event)" aria-label="өгүүлбэр сонсох">🔊</button><span class="ex-sent-num">${i+1}</span><span class="ex-sent-txt">${highlightWord(s, d.word)}</span></div>`
+  ).join('');
+  document.getElementById('bk-e').innerHTML=exHtml;
+  document.getElementById('fc-cnt').textContent='/ '+deck.length;
+  document.getElementById('fc-btns').style.display='none';
+  document.getElementById('fc-prev').disabled=fcIdx===0;
+  document.getElementById('fc-next').disabled=fcIdx===deck.length-1;
+  const inp=document.getElementById('fc-num-input');
+  if(inp){inp.value=fcIdx+1;inp.max=deck.length;}
+}
+function flipCard(){
+  fcFlipped=!fcFlipped;
+  document.getElementById('fc-card').classList.toggle('flip',fcFlipped);
+  if(fcFlipped) document.getElementById('fc-btns').style.display='flex';
+}
+function markFC(ok){sst(deck[fcIdx].word,ok?'known':'unknown');nextFC();}
+function nextFC(){if(fcIdx<deck.length-1){fcIdx++;showFC();}else showFCDone();}
+function prevFC(){if(fcIdx>0){fcIdx--;showFC();}}
+function shuffleFC(){deck=shuf(deck);fcIdx=0;showFC();}
+function jumpToCard(val){
+  const n=parseInt(val);
+  if(isNaN(n)||n<1||!deck.length) return;
+  fcIdx=Math.min(n,deck.length)-1;
+  document.getElementById('fc-card').classList.remove('flip');
+  fcFlipped=false;
+  document.getElementById('fc-btns').style.display='none';
+  showFC();
+}
+function showFCDone(){
+  const kn=Object.values(status).filter(v=>v==='known').length;
+  document.getElementById('fc-done-s').textContent=TOTAL+' үгнээс '+kn+' үгийг мэдэж байна ('+Math.round(kn/TOTAL*100)+'%). Мэдэхгүй үгсийг давтаарай!';
+  document.getElementById('fc-done').classList.add('on');
+}
+function restartFC(){
+  fcSetFilter='all'; fcSearchTerm='';
+  document.getElementById('fc-search').value='';
+  document.getElementById('fc-search-clear').classList.remove('on');
+  document.querySelectorAll('.fc-set').forEach(b=>b.classList.remove('on'));
+  document.querySelector('.fc-set').classList.add('on');
+  deck=[...VOCAB];fcIdx=0;
+  document.getElementById('fc-done').classList.remove('on');showFC();
+}
+
+function startQ(){
+  qDeck=shuf([...VOCAB]);qIdx=0;qScore=0;qAns=false;
+  document.getElementById('q-done').classList.remove('on');
+  document.getElementById('qbox').style.display='';
+  document.getElementById('q-opts').style.display='';
+  showQ();
+}
+function showQ(){
+  if(qIdx>=qDeck.length){
+    document.getElementById('qbox').style.display='none';
+    document.getElementById('q-opts').style.display='none';
+    document.getElementById('q-next').classList.remove('on');
+    document.getElementById('q-expl').classList.remove('on');
+    document.getElementById('q-done-s').textContent=qDeck.length+'개 중 '+qScore+'개 정답! ('+Math.round(qScore/qDeck.length*100)+'%) '+(qScore>=qDeck.length*.8?'🌟 훌륭해요!':qScore>=qDeck.length*.6?'👍 잘했어요!':'💪 더 연습해봐요!');
+    document.getElementById('q-done').classList.add('on');
+    return;
+  }
+  qAns=false;
+  document.getElementById('qpf').style.width=(qIdx/qDeck.length*100)+'%';
+  const c=qDeck[qIdx];
+  document.getElementById('q-w').textContent=c.word;
+  document.getElementById('q-p').textContent=c.pos;
+  document.getElementById('q-expl').classList.remove('on');
+  document.getElementById('q-next').classList.remove('on');
+  const pool=shuf(VOCAB.filter(v=>v.word!==c.word)).slice(0,3);
+  const opts=shuf([...pool,c]);
+  document.getElementById('q-opts').innerHTML=opts.map(o=>`<button class="qopt" data-w="${encodeURIComponent(o.word)}" onclick="ansQ('${encodeURIComponent(o.word)}','${encodeURIComponent(c.word)}',this)">${meaning(o.word)}</button>`).join('');
+}
+function ansQ(cho64,cor64,el){
+  if(qAns)return; qAns=true;
+  const cho=decodeURIComponent(cho64), cor=decodeURIComponent(cor64);
+  document.querySelectorAll('.qopt').forEach(b=>b.disabled=true);
+  if(cho===cor){el.classList.add('ok');qScore++;sst(cor,'known');}
+  else{el.classList.add('no');sst(cor,'unknown');document.querySelectorAll('.qopt').forEach(b=>{if(decodeURIComponent(b.dataset.w||'')===cor)b.classList.add('ok');});}
+  const d=VOCAB.find(v=>v.word===cor);
+  document.getElementById('q-expl').innerHTML='<b>'+d.word+'</b> '+d.pos+' — '+d.korean_def+'<br><i>'+d.example+'</i>';
+  document.getElementById('q-expl').classList.add('on');
+  document.getElementById('q-next').classList.add('on');
+}
+function qNext(){qIdx++;showQ();}
+
+function startFill(){
+  fillDeck=shuf([...FILL_RAW]).slice(0,30);
+  fillIdx=0;fillCorrect=0;fillAns=false;
+  document.getElementById('fill-done').classList.remove('on');
+  document.getElementById('fill-q').style.display='';
+  document.getElementById('fill-restart').classList.remove('on');
+  showFill();
+}
+function showFill(){
+  if(fillIdx>=fillDeck.length){
+    document.getElementById('fill-q').style.display='none';
+    document.getElementById('fill-restart').classList.add('on');
+    document.getElementById('fill-done-s').textContent=fillDeck.length+'개 문제 중 '+fillCorrect+'개 정답! ('+Math.round(fillCorrect/fillDeck.length*100)+'%) '+(fillCorrect>=fillDeck.length*.8?'🌟 훌륭해요!':fillCorrect>=fillDeck.length*.6?'👍 잘했어요!':'💪 더 연습하세요!');
+    document.getElementById('fill-done').classList.add('on');
+    return;
+  }
+  fillAns=false;
+  const item=fillDeck[fillIdx];
+  document.getElementById('fill-ptxt').textContent=(fillIdx+1)+' / '+fillDeck.length;
+  document.getElementById('fill-sc').textContent='✓ '+fillCorrect+' / '+fillIdx;
+  document.getElementById('fill-next').style.display='none';
+  document.getElementById('fill-hint').classList.remove('on');
+  const catLabel={'noun':'명사류','verb':'동사류','adj':'형용사류','adv':'부사류','det':'관형사류'}[item.cat]||item.cat;
+  document.getElementById('fill-meta').innerHTML='<span class="fill-pos">'+item.p+'</span><span class="fill-cat-badge">'+catLabel+' 중에서</span><span class="fill-num">'+item.n+'/3번째</span>';
+  const sent=item.s;
+  function escReg(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+  function findAndBlank(word,sentence){
+    let stem=word;
+    if(word.endsWith('하다')) stem=word.slice(0,-2);
+    else if(word.endsWith('되다')) stem=word.slice(0,-2);
+    else if(word.endsWith('이다')) stem=word.slice(0,-2);
+    else if(word.endsWith('다')) stem=word.slice(0,-1);
+    const escStem=escReg(stem);
+    const reg=new RegExp(escStem+'[가-힣]*');
+    const m=sentence.match(reg);
+    if(m&&m[0].length>=stem.length&&m[0].length<=word.length+8){
+      return {form:m[0],display:sentence.replace(reg,'<span class="blank" id="bl">______</span>')};
+    }
+    const bi=sentence.indexOf(word);
+    if(bi>=0){
+      let ei=bi+word.length;
+      while(ei<sentence.length&&/[가-힣]/.test(sentence[ei])&&ei-bi<word.length+6) ei++;
+      return {form:sentence.slice(bi,ei),display:sentence.slice(0,bi)+'<span class="blank" id="bl">______</span>'+sentence.slice(ei)};
+    }
+    return {form:word,display:'<span class="blank" id="bl">______</span> — '+sentence};
+  }
+  const {form:foundForm,display:displaySent}=findAndBlank(item.w,sent);
+  document.getElementById('fill-q').dataset.form=foundForm;
+  document.getElementById('fill-sent').innerHTML=displaySent;
+  document.getElementById('fill-hint').innerHTML='💡 '+U('hint_lbl')+': <b>'+item.k+'</b><br>'+meaning(item.w);
+  const opts=shuf([item.w,...item.d.slice(0,3)]);
+  document.getElementById('fill-ch').innerHTML=opts.map(o=>`<button class="fill-ch" onclick="ansFill('${encodeURIComponent(o)}','${encodeURIComponent(item.w)}',this)">${o}</button>`).join('');
+}
+function ansFill(cho64,cor64,el){
+  if(fillAns)return; fillAns=true;
+  const cho=decodeURIComponent(cho64), cor=decodeURIComponent(cor64);
+  document.querySelectorAll('.fill-ch').forEach(b=>b.disabled=true);
+  const bl=document.getElementById('bl');
+  const actualForm=document.getElementById('fill-q').dataset.form||cor;
+  if(cho===cor){el.classList.add('ok');fillCorrect++;sst(cor,'known');}
+  else{el.classList.add('no');sst(cor,'unknown');document.querySelectorAll('.fill-ch').forEach(b=>{if(b.textContent===cor)b.classList.add('ok');});}
+  if(bl){bl.textContent=actualForm;bl.classList.add('rev');}
+  document.getElementById('fill-hint').classList.add('on');
+  document.getElementById('fill-next').style.display='block';
+}
+function showHint(){document.getElementById('fill-hint').classList.add('on');}
+function nextFill(){fillIdx++;showFill();}
+
+function onSrch(v){lSearch=v.toLowerCase().trim();renderList();}
+function listFilt(f,btn){
+  lFilt=f;
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  renderList();
+}
+function renderList(){
+  let items=VOCAB;
+  if(lFilt==='known') items=items.filter(v=>gst(v.word)==='known');
+  else if(lFilt==='unknown') items=items.filter(v=>gst(v.word)==='unknown');
+  else if(lFilt==='new') items=items.filter(v=>gst(v.word)==='new');
+  else if(lFilt==='s1') items=items.filter(v=>v.set===3);
+  else if(lFilt==='s2') items=items.filter(v=>v.set===4);
+  if(lSearch) items=items.filter(v=>v.word.toLowerCase().includes(lSearch)||(v.mongolian||'').toLowerCase().includes(lSearch)||meaning(v.word).toLowerCase().includes(lSearch)||v.korean_def.toLowerCase().includes(lSearch));
+  document.getElementById('wlist').innerHTML=items.map(d=>{
+    const s=gst(d.word);
+    const cls=s==='known'?'known':s==='unknown'?'unknown':'';
+    const icon=s==='known'?'✓':s==='unknown'?'✗':'';
+    const ws=SENTS[d.word]||[];
+    const exHtml=ws.map((sent,i)=>`<div class="ex-item"><div class="ex-num">${i+1}번째 예문 <button class="spk" onclick="speakEnc('${enc(sent)}',event)" aria-label="өгүүлбэр сонсох">🔊</button></div><div class="ex-sent">${sent}</div></div>`).join('');
+    const safeId='wi_'+d.word.replace(/[^a-zA-Z0-9가-힣]/g,'_');
+    return `<div class="wi ${cls}" id="${safeId}">
+      <div class="wi-head" onclick="toggleWI('${safeId}')">
+        <div class="wi-wc"><div class="wi-word">${d.word} <button class="spk" onclick="speakEnc('${enc(d.word)}',event)" aria-label="дуудлага сонсох">🔊</button></div><div class="wi-pos">${d.pos}</div></div>
+        <div class="wi-ic"><div class="wi-mong">${meaning(d.word)}</div><div class="wi-kdef">${d.korean_def}</div></div>
+        <div class="wi-st ${cls}" onclick="event.stopPropagation();cycleWI('${encodeURIComponent(d.word)}',this)">${icon}</div>
+      </div>
+      <div class="wi-body">
+        <div class="wi-hanja">📖 ${hanjaOf(d.word).replace(/\n/g,'<br>')}</div>
+        <div class="ex-list">${exHtml}</div>
+      </div>
+    </div>`;
+  }).join('')||'<div style="text-align:center;padding:2rem;color:var(--muted)">'+U('list_none')+'</div>';
+}
+function toggleWI(id){
+  const wi=document.getElementById(id);
+  const isOpen=wi.classList.contains('open');
+  document.querySelectorAll('.wi.open').forEach(w=>w.classList.remove('open'));
+  if(!isOpen) wi.classList.add('open');
+}
+function cycleWI(w64,iconEl){
+  const w=decodeURIComponent(w64);
+  const s=gst(w), next=s==='new'?'known':s==='known'?'unknown':'new';
+  sst(w,next);
+  const cls=next==='known'?'known':next==='unknown'?'unknown':'';
+  iconEl.className='wi-st '+(cls||'');
+  iconEl.textContent=next==='known'?'✓':next==='unknown'?'✗':'';
+  const wi=iconEl.closest('.wi');
+  wi.className='wi '+(cls||'');
+}
+
+function resetProgress(){
+  if(!confirm(U('reset_confirm'))) return;
+  status={};saveStatus();updStats();renderList();
+  if(fcSetFilter==='uk') rebuildDeck();
+}
+
+updStats();
+
+// ===== LANGUAGE / THEME / RESUME =====
+function applyLang(){
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k=el.getAttribute('data-i18n'); el.textContent=U(k);
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
+    var k=el.getAttribute('data-i18n-ph'); el.placeholder=U(k);
+  });
+  var ls=document.getElementById('langSel'); if(ls)ls.value=LANG;
+  try{document.documentElement.setAttribute('lang',LANG==='zht'||LANG==='yue'?'zh-Hant':(LANG==='zh'?'zh-Hans':LANG));}catch(e){}
+}
+function refreshViews(){
+  showFC();
+  if(!document.getElementById('pg-list').classList.contains('hidden')) renderList();
+  if(!document.getElementById('pg-quiz').classList.contains('hidden')&&qDeck.length&&qIdx<qDeck.length&&!qAns) showQ();
+  if(!document.getElementById('pg-fill').classList.contains('hidden')&&fillDeck.length&&fillIdx<fillDeck.length&&!fillAns) showFill();
+}
+function setLang(code){
+  if(!(code in LIDX))code='mn';
+  LANG=code; try{localStorage.setItem('ewha-lang',code);}catch(e){}
+  applyLang(); refreshViews();
+}
+function toggleDark(){
+  var dark=document.documentElement.getAttribute('data-theme')==='dark';
+  setDark(!dark);
+}
+function setDark(on){
+  document.documentElement.setAttribute('data-theme',on?'dark':'light');
+  var b=document.getElementById('darkBtn'); if(b)b.textContent=on?'☀️':'🌙';
+  var tc=document.querySelector('meta[name=theme-color]'); if(tc)tc.setAttribute('content',on?'#0f172a':'#e11d48');
+  try{localStorage.setItem('ewha-theme',on?'dark':'light');}catch(e){}
+}
+// resume position
+var POS_KEY='ewha6-je7-pos-v1'; var curTab='card';
+function savePos(){try{localStorage.setItem(POS_KEY,JSON.stringify({tab:curTab,set:fcSetFilter,idx:fcIdx}));}catch(e){}}
+var _origGoTab=goTab;
+goTab=function(t,el){curTab=t;_origGoTab(t,el);savePos();};
+var _origShowFC=showFC;
+showFC=function(){_origShowFC();savePos();};
+function restorePos(){
+  var p=null;try{p=JSON.parse(localStorage.getItem(POS_KEY)||'null');}catch(e){}
+  if(p&&p.set&&['all','s1','s2','uk'].indexOf(p.set)>=0){
+    fcSetFilter=p.set;
+    var map={all:0,s1:1,s2:2,uk:3};var btns=document.querySelectorAll('.fc-set');
+    btns.forEach(function(b){b.classList.remove('on');});
+    if(btns[map[p.set]])btns[map[p.set]].classList.add('on');
+    rebuildDeck();
+    if(deck.length){fcIdx=Math.min(Math.max(0,p.idx|0),deck.length-1);}
+    _origShowFC();
+    if(p.tab&&p.tab!=='card'){
+      var tabs=document.querySelectorAll('.tab');var ti={card:0,quiz:1,fill:2,list:3}[p.tab];
+      if(tabs[ti]){tabs.forEach(function(b){b.classList.remove('on');});tabs[ti].classList.add('on');curTab=p.tab;
+        ['card','quiz','fill','list'].forEach(function(id){document.getElementById('pg-'+id).classList.toggle('hidden',id!==p.tab);});
+        if(p.tab==='quiz')startQ();if(p.tab==='fill')startFill();if(p.tab==='list')renderList();}
+    }
+  } else {
+    _origShowFC();
+  }
+}
+// boot
+(function(){
+  var th='light';try{th=localStorage.getItem('ewha-theme')||'light';}catch(e){}
+  setDark(th==='dark');
+  applyLang();
+  restorePos();
+})();
+
+
+// ---- PWA: service worker + install prompt ----
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('service-worker.js').catch(()=>{});});
+}
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',(e)=>{
+  e.preventDefault();deferredPrompt=e;
+  const b=document.getElementById('installBtn');if(b)b.style.display='inline-flex';
+});
+function doInstall(){
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.finally(()=>{deferredPrompt=null;const b=document.getElementById('installBtn');if(b)b.style.display='none';});
+}
+window.addEventListener('appinstalled',()=>{const b=document.getElementById('installBtn');if(b)b.style.display='none';});</script>
+</body>
+</html>

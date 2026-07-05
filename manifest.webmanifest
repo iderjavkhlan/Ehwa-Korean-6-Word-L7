@@ -1,0 +1,16 @@
+{
+  "name": "이화한국어 6급 제7과 어휘",
+  "short_name": "6급 7과",
+  "description": "이화한국어 6급 제7과 단어 학습 (한국어 · 다국어, 발음 듣기 · 다크 모드)",
+  "lang": "mn",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0f4f8",
+  "theme_color": "#e11d48",
+  "icons": [
+    { "src": "icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any maskable" },
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+  ]
+}
